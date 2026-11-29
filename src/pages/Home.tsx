@@ -25,7 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Link } from "react-router";
-import { IMAGES, LOGO, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
+import { IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
 import { InstallAppButton } from "../components/InstallApp";
@@ -51,52 +51,82 @@ const SAMPLE = {
 function SampleQuestion() {
   const [picked, setPicked] = useState<number | null>(null);
   return (
-    <div className="surface w-full max-w-sm p-5 sm:p-6">
-      <div className="mb-4 flex items-center justify-between text-xs font-semibold text-white/50">
-        <span className="flex items-center gap-1.5"><Sparkles className="size-3.5 text-amber-brand" aria-hidden /> Örnek e-Sınav sorusu</span>
-        <span className="flex items-center gap-1 rounded-full bg-white/5 px-2 py-1"><Timer className="size-3.5" aria-hidden /> 44:12</span>
-      </div>
-      <div className="mb-4 flex items-center gap-4">
-        <TrafficSign name="dur" size={72} />
-        <p className="font-semibold leading-snug">{SAMPLE.text}</p>
-      </div>
-      <ul className="flex flex-col gap-2">
-        {SAMPLE.options.map((o, i) => {
-          const state = picked === null ? "idle" : i === SAMPLE.answer ? "correct" : picked === i ? "wrong" : "dim";
-          return (
-            <li key={o}>
-              <motion.button
-                type="button"
-                whileTap={{ scale: 0.98 }}
-                transition={spring}
-                disabled={picked !== null}
-                onClick={() => setPicked(i)}
-                className={cx(
-                  "flex min-h-11 w-full items-center gap-3 rounded-xl border px-3 text-left text-sm font-medium transition-colors",
-                  state === "idle" && "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]",
-                  state === "correct" && "border-signal-green/60 bg-signal-green/15 text-white",
-                  state === "wrong" && "border-brand-400/60 bg-brand-500/15",
-                  state === "dim" && "border-white/5 opacity-50",
-                )}
+    <div className="surface group relative w-full max-w-md rounded-3xl border border-white/20 bg-ink-950/80 p-6 sm:p-7 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.85)]">
+      {/* Glow ambient highlight */}
+      <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500/20 to-amber-brand/20 blur-xl opacity-50 group-hover:opacity-80 transition-opacity" />
+
+      <div className="relative">
+        <div className="mb-4 flex items-center justify-between text-xs font-semibold text-white/50">
+          <span className="flex items-center gap-1.5 font-bold text-amber-brand">
+            <Sparkles className="size-3.5 text-amber-brand" aria-hidden /> Canlı e-Sınav Simülatörü
+          </span>
+          <span className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-white/70">
+            <Timer className="size-3.5 text-brand-400" aria-hidden /> 44:12
+          </span>
+        </div>
+
+        <div className="mb-5 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
+          <TrafficSign name="dur" size={64} />
+          <p className="text-sm font-semibold leading-snug text-white sm:text-base">{SAMPLE.text}</p>
+        </div>
+
+        <ul className="flex flex-col gap-2.5">
+          {SAMPLE.options.map((o, i) => {
+            const state = picked === null ? "idle" : i === SAMPLE.answer ? "correct" : picked === i ? "wrong" : "dim";
+            return (
+              <li key={o}>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.98 }}
+                  transition={spring}
+                  disabled={picked !== null}
+                  onClick={() => setPicked(i)}
+                  className={cx(
+                    "flex min-h-12 w-full items-center gap-3 rounded-2xl border px-3.5 text-left text-sm font-medium transition-all",
+                    state === "idle" && "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.08]",
+                    state === "correct" && "border-signal-green/70 bg-signal-green/20 font-semibold text-white",
+                    state === "wrong" && "border-brand-400/70 bg-brand-500/20 text-white",
+                    state === "dim" && "border-white/5 opacity-45",
+                  )}
+                >
+                  <span
+                    className={cx(
+                      "grid size-8 shrink-0 place-items-center rounded-xl text-xs font-extrabold transition-colors",
+                      state === "correct"
+                        ? "bg-signal-green text-white"
+                        : state === "wrong"
+                          ? "bg-brand-500 text-white"
+                          : "bg-white/10 text-white/80",
+                    )}
+                  >
+                    {"ABCD"[i]}
+                  </span>
+                  <span className="flex-1">{o}</span>
+                  {state === "correct" && <CheckCircle2 className="size-5 shrink-0 text-signal-green" aria-label="Doğru" />}
+                  {state === "wrong" && <XCircle className="size-5 shrink-0 text-brand-400" aria-label="Yanlış" />}
+                </motion.button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div aria-live="polite">
+          {picked !== null && (
+            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={softSpring} className="mt-4 flex flex-col gap-3">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 text-xs leading-relaxed text-white/80">
+                <span className="mb-0.5 block font-bold text-signal-green">Mevzuat Açıklaması:</span>
+                {SAMPLE.explanation}
+              </div>
+              <Link
+                to="/sinav"
+                className="inline-flex items-center justify-between rounded-xl border border-amber-brand/30 bg-amber-brand/15 px-3.5 py-2.5 text-xs font-bold text-amber-brand transition-colors hover:bg-amber-brand/25"
               >
-                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/10 text-xs font-bold">{"ABCD"[i]}</span>
-                <span className="flex-1">{o}</span>
-                {state === "correct" && <CheckCircle2 className="size-5 text-signal-green" aria-label="Doğru" />}
-                {state === "wrong" && <XCircle className="size-5 text-brand-400" aria-label="Yanlış" />}
-              </motion.button>
-            </li>
-          );
-        })}
-      </ul>
-      <div aria-live="polite">
-        {picked !== null && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={softSpring} className="mt-4 flex flex-col gap-3">
-            <p className="rounded-xl bg-white/5 p-3 text-xs leading-relaxed text-white/70">{SAMPLE.explanation}</p>
-            <Link to="/sinav" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-brand hover:underline">
-              {QUESTION_COUNT_LABEL} soruyla devam et <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </motion.div>
-        )}
+                <span>500 MEB sorusuyla sınava hazırlan</span>
+                <ArrowRight className="size-3.5" aria-hidden />
+              </Link>
+            </motion.div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -160,55 +190,14 @@ function Hero() {
           </motion.ul>
         </motion.div>
 
-        {/* Sağ Taraf: "ve logoda olsa sağ tarafta bir yerde o görsel üzerinde" */}
+        {/* Sağ Taraf: Canlı Örnek Test Ekranı */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.2 }}
-          className="flex flex-col items-center lg:items-end justify-center"
+          className="flex flex-col items-center lg:items-end justify-center w-full"
         >
-          <div className="group relative flex flex-col items-center gap-5 rounded-3xl border border-white/20 bg-ink-950/75 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.85)] text-center max-w-md w-full">
-            {/* Arka planda yumuşak ışık haresi */}
-            <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500/25 to-amber-brand/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity" />
-
-            {/* Resmî Batu Logo — Büyük ve Net */}
-            <div className="relative pt-2">
-              <img
-                src={LOGO.md}
-                srcSet={`${LOGO.md} 560w, ${LOGO.lg} 1200w`}
-                sizes="(min-width:640px) 320px, 260px"
-                alt="Batu Sürücü Kursu"
-                className="h-20 sm:h-24 w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-
-            <div className="relative flex flex-col items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-signal-green/30 bg-signal-green/15 px-3 py-1 text-xs font-bold text-signal-green">
-                <span className="size-2 rounded-full bg-signal-green animate-pulse" /> MEB Onaylı Kurum
-              </span>
-              <p className="text-sm font-semibold text-white/90">
-                Kırşehir'in Öncü Sürücü Eğitim Merkezi
-              </p>
-            </div>
-
-            {/* Donanım Özellikleri Kartları */}
-            <div className="relative grid grid-cols-2 gap-2.5 w-full pt-2 text-left">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-colors group-hover:border-white/20">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
-                  <Car className="size-4 text-brand-400 shrink-0" />
-                  <span>2024 Model Filo</span>
-                </div>
-                <p className="mt-1 text-[11px] text-white/55">Çift pedallı araçlar</p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-colors group-hover:border-white/20">
-                <div className="flex items-center gap-2 text-xs font-bold text-white">
-                  <ShieldCheck className="size-4 text-signal-green shrink-0" />
-                  <span>Birebir Ders</span>
-                </div>
-                <p className="mt-1 text-[11px] text-white/55">Sınav parkurunda</p>
-              </div>
-            </div>
-          </div>
+          <SampleQuestion />
         </motion.div>
       </div>
     </section>
@@ -405,20 +394,6 @@ function ExamFeature() {
           </motion.li>
         ))}
       </motion.ul>
-      <Reveal className="mt-6">
-        <div className="surface flex flex-col items-center justify-between gap-6 p-6 sm:p-8 lg:flex-row">
-          <div className="flex flex-col gap-2">
-            <span className="eyebrow w-fit"><Sparkles className="size-3.5 text-amber-brand" /> Canlı Soru Deneyimi</span>
-            <h3 className="text-xl font-bold sm:text-2xl">Hemen bir MEB çıkmış soru çöz</h3>
-            <p className="max-w-xl text-sm leading-relaxed text-white/60">
-              Gerçek sınav formatında hazırlanmış sorularımızın kalitesini test et. Şıkkını seç, anında mevzuat açıklamalı cevabı gör.
-            </p>
-          </div>
-          <div className="w-full max-w-sm shrink-0">
-            <SampleQuestion />
-          </div>
-        </div>
-      </Reveal>
       <Reveal className="mt-4">
         <a
           href={MEB_LINKS.deneme}
