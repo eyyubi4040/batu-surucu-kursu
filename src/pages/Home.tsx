@@ -25,7 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Link } from "react-router";
-import { LOGO, SITE } from "../config/site";
+import { LOGO, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
 import { InstallAppButton } from "../components/InstallApp";
@@ -93,7 +93,7 @@ function SampleQuestion() {
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={softSpring} className="mt-4 flex flex-col gap-3">
             <p className="rounded-xl bg-white/5 p-3 text-xs leading-relaxed text-white/70">{SAMPLE.explanation}</p>
             <Link to="/sinav" className="inline-flex items-center gap-1.5 text-sm font-bold text-amber-brand hover:underline">
-              200+ soruyla devam et <ArrowRight className="size-4" aria-hidden />
+              {QUESTION_COUNT_LABEL} soruyla devam et <ArrowRight className="size-4" aria-hidden />
             </Link>
           </motion.div>
         )}
@@ -208,7 +208,7 @@ function Stats() {
 
 function ExamFeature() {
   const cards = [
-    { icon: ClipboardList, t: "12 Deneme Sınavı", d: "Gerçek e-sınav formatı: 50 soru, 45 dakika, 70 baraj puanı. Konu dağılımı MEB ile birebir.", big: true },
+    { icon: ClipboardList, t: "20 Deneme Sınavı", d: "Gerçek e-sınav formatı: 50 soru, 45 dakika, 70 baraj puanı. Konu dağılımı MEB ile birebir.", big: true },
     { icon: Target, t: "Konu Testleri", d: "Trafik, ilk yardım, motor ve trafik adabı — zayıf olduğun konuya odaklan." },
     { icon: XCircle, t: "Yanlış Defteri", d: "Yanlış yaptığın her soru otomatik kaydedilir, tekrar testinde karşına çıkar." },
     { icon: WifiOff, t: "İnternetsiz Çalışır", d: "Uygulamayı yükle, otobüste bile çevrimdışı soru çöz." },
@@ -218,7 +218,7 @@ function ExamFeature() {
     <section className="container-x pt-28">
       <SectionHeading
         eyebrow="Ücretsiz e-Sınav Sistemi"
-        title={<>Çıkmış soru tarzında <span className="text-gradient">200+ soru</span>, gerçek sınav deneyimi</>}
+        title={<>Çıkmış soru tarzında <span className="text-gradient">{QUESTION_COUNT_LABEL} soru</span>, gerçek sınav deneyimi</>}
         description="MEB e-sınav formatında hazırlanmış soru bankamızla sınav gününden önce yüzlerce kez prova yap. Kayıt gerekmez, hemen başla."
       />
       <motion.ul
@@ -269,6 +269,25 @@ function ExamFeature() {
           </motion.li>
         ))}
       </motion.ul>
+      <Reveal className="mt-4">
+        <a
+          href={MEB_LINKS.deneme}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="surface group flex flex-col items-start gap-4 p-5 transition-colors hover:border-white/25 sm:flex-row sm:items-center"
+        >
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/30">
+            <ShieldCheck className="size-6" aria-hidden />
+          </span>
+          <span className="flex-1">
+            <span className="block font-bold">MEB'in resmî e-Sınav denemesini de çöz</span>
+            <span className="block text-sm text-white/55">Bizim sorularla hazırlan, gerçek sınav ekranını MEB'in kendi deneme uygulamasında gör.</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-300">
+            esinavdeneme.meb.gov.tr <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          </span>
+        </a>
+      </Reveal>
     </section>
   );
 }
@@ -474,7 +493,7 @@ const FAQ = [
   { q: "Ehliyet e-sınavı kaç sorudan oluşuyor?", a: "MEB e-sınavı 50 sorudan oluşur ve süre 45 dakikadır. Başarılı sayılmak için 100 üzerinden en az 70 puan (35 doğru) almanız gerekir. Sorular Trafik ve Çevre (23), İlk Yardım (12), Araç Tekniği (9) ve Trafik Adabı (6) konularından gelir." },
   { q: "Kayıt için hangi belgeler gerekiyor?", a: "T.C. kimlik kartı, en az ilkokul mezuniyetini gösteren öğrenim belgesi, sürücü olur sağlık raporu ve biyometrik fotoğraf yeterlidir. Belgelerin hazırlanmasında kayıt sırasında size yol gösteriyoruz." },
   { q: "Kaç sınav hakkım var?", a: "Teorik (e-sınav) ve direksiyon sınavları için ayrı ayrı 4'er hakkınız bulunur. Deneme sistemimizle ilk hakkınızda geçmeniz için hazırlanırsınız." },
-  { q: "Buradaki sorular gerçek sınavda çıkar mı?", a: "Soru bankamız, geçmiş MEB e-sınavlarında sorulan konu ve soru kalıplarına göre hazırlanmıştır. Aynı formatta çalışmak, sınavda karşılaşacağınız soru tiplerine tamamen hâkim olmanızı sağlar." },
+  { q: "Buradaki sorular gerçek sınavda çıkar mı?", a: "Soru bankamız, MEB e-sınavlarında en sık sorulan konu ve soru kalıplarına göre hazırlanmış özgün sorulardan oluşur; aynı formatta çalışmak sınavdaki soru tiplerine hâkim olmanızı sağlar. MEB'in resmî deneme kitapçıklarını da e-Sınav merkezimizdeki bağlantıdan çözebilirsiniz." },
   { q: "Ödeme seçenekleri neler?", a: "Peşin ve taksitli ödeme seçeneklerimiz mevcuttur. Güncel fiyat ve kampanyalar için bizi arayın veya ön kayıt formunu doldurun, sizi hemen arayalım." },
 ];
 

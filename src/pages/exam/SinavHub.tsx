@@ -17,7 +17,10 @@ import {
   Handshake,
   TrafficCone,
   Zap,
+  Landmark,
+  ExternalLink,
 } from "lucide-react";
+import { MEB_LINKS } from "../../config/site";
 import { CATEGORY_META, EXAM_RULES, type Category } from "../../data/types";
 import { ALL_QUESTIONS, byCategory, CATEGORIES, DENEME_COUNT, DISJOINT_EXAMS } from "../../data/questions";
 import { bestScore, resetProgress, useProgress } from "../../lib/progress";
@@ -35,8 +38,8 @@ const MODE_LABEL = { deneme: "Deneme", konu: "Konu testi", hizli: "Hızlı test"
 
 export default function SinavHub() {
   usePageMeta(
-    "e-Sınav Çıkmış Sorular & Deneme Sınavları",
-    "Ehliyet e-sınavı çıkmış soru tarzında ücretsiz deneme sınavları: 50 soru, 45 dakika, çözümlü sorular ve yanlış analizi.",
+    "e-Sınav Soru Bankası & Deneme Sınavları",
+    "Ehliyet e-sınavına MEB formatında ücretsiz deneme sınavlarıyla hazırlan: 50 soru, 45 dakika, çözümlü sorular, yanlış analizi ve MEB resmî deneme bağlantısı.",
   );
   const p = useProgress();
   const wrongCount = Object.keys(p.wrong).length;
@@ -65,7 +68,7 @@ export default function SinavHub() {
     <>
       <PageHero
         eyebrow="Ücretsiz · Kayıt gerektirmez"
-        title={<>e-Sınav <span className="text-gradient">Çıkmış Sorular</span> & Deneme Merkezi</>}
+        title={<>e-Sınav <span className="text-gradient">Soru Bankası</span> & Deneme Merkezi</>}
         description={`MEB e-sınav formatında ${ALL_QUESTIONS.length} çözümlü soru. ${EXAM_RULES.totalQuestions} soru, ${EXAM_RULES.durationMinutes} dakika, ${EXAM_RULES.passScore} baraj puanı — gerçek sınavın birebir provası.`}
       >
         <div className="mt-2 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
@@ -158,6 +161,31 @@ export default function SinavHub() {
           />
           <QuickCard to="/sinav/yanlislarim" icon={History} title="Yanlış Defteri" text="Yanlışlarını çözümleriyle birlikte incele." accent="#2563eb" />
         </section>
+
+        {/* MEB resmî deneme */}
+        <Reveal>
+          <a
+            href={MEB_LINKS.deneme}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="surface group relative flex flex-col gap-5 overflow-hidden p-6 transition-colors hover:border-white/25 sm:flex-row sm:items-center sm:p-8"
+          >
+            <div className="pointer-events-none absolute -top-20 -right-20 size-64 rounded-full bg-sky-500/15 blur-3xl" aria-hidden />
+            <span className="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/30">
+              <Landmark className="size-7" aria-hidden />
+            </span>
+            <span className="relative flex-1">
+              <span className="mb-1 inline-block rounded-full bg-sky-500/15 px-2.5 py-1 text-[11px] font-bold text-sky-300">Resmî kaynak</span>
+              <span className="block text-xl font-extrabold">MEB e-Sınav Deneme Uygulaması</span>
+              <span className="block text-sm text-white/55">
+                Sınav gününden önce Millî Eğitim Bakanlığı'nın resmî deneme kitapçıklarını, gerçek e-sınav ekranında çöz. Sorular MEB'e aittir ve MEB'in sitesinde açılır.
+              </span>
+            </span>
+            <span className="relative inline-flex h-12 items-center gap-2 self-start rounded-xl bg-sky-500 px-5 text-sm font-bold text-white sm:self-center">
+              MEB Denemesine Git <ExternalLink className="size-4" aria-hidden />
+            </span>
+          </a>
+        </Reveal>
 
         {/* Denemeler */}
         <section aria-labelledby="denemeler">

@@ -40,3 +40,12 @@ export const LOGO = {
 
 export const whatsappLink = (text = "Merhaba, ehliyet kursu hakkında bilgi almak istiyorum.") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+
+/** MEB'in resmî e-sınav deneme uygulaması (sorular MEB'e aittir, kendi sitesinde çözülür) */
+export const MEB_LINKS = {
+  deneme: "https://esinavdeneme.meb.gov.tr/",
+  odsgm: "https://odsgm.meb.gov.tr/",
+};
+
+/** Ana sayfada gösterilen soru bankası büyüklüğü (src/data altındaki toplam soru) */
+export const QUESTION_COUNT_LABEL = "500";
