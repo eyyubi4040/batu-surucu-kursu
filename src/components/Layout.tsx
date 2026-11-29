@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { LOGO, SITE, whatsappLink } from "../config/site";
 import { ButtonLink, cx, spring } from "./ui";
-import { InstallAppButton } from "./InstallApp";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { StoreBadges } from "./StoreBadges";
 
@@ -309,9 +308,6 @@ function Footer() {
             <li><Link className="hover:text-white" to="/sinav/konu/trafik">Trafik İşaretleri</Link></li>
             <li><Link className="hover:text-white" to="/sinav/yanlislarim">Yanlışlarım</Link></li>
           </ul>
-          <div className="mt-6">
-            <InstallAppButton compact />
-          </div>
         </div>
         <div>
           <h3 className="mb-4 text-sm font-bold tracking-wide text-white/40 uppercase">İletişim</h3>
