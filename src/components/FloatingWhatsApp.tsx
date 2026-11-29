@@ -14,7 +14,7 @@ export function FloatingWhatsApp() {
   const defaultText = `Merhaba ${SITE.name}, ehliyet kursu ve ön kayıt hakkında bilgi almak istiyorum.`;
 
   return (
-    <aside aria-label="Hızlı WhatsApp İletişim" className="fixed right-4 bottom-20 z-40 lg:right-6 lg:bottom-6">
+    <aside aria-label="Hızlı WhatsApp İletişim" className="fixed right-4 bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] z-40 lg:right-7 lg:bottom-7">
       <motion.a
         href={whatsappLink(defaultText)}
         target="_blank"

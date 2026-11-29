@@ -136,7 +136,7 @@ function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 80]);
   return (
-    <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-28 pb-20 sm:pt-36 sm:pb-24">
+    <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(7.5rem+env(safe-area-inset-top,0px))] pb-20 sm:pt-36 sm:pb-24">
       {/* 1. Tüm üst kısmı kapsayan sinematik arka plan görseli */}
       <div className="absolute inset-0 z-0">
         <motion.div style={{ y }} className="size-full">

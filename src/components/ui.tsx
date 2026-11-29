@@ -9,7 +9,7 @@ export const softSpring = { type: "spring", stiffness: 150, damping: 20 } as con
 const MotionLink = motion.create(Link);
 
 type Variant = "primary" | "secondary" | "ghost" | "amber";
-type Size = "md" | "lg";
+type Size = "sm" | "md" | "lg";
 
 const base =
   "relative inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50";
@@ -22,6 +22,7 @@ const variants: Record<Variant, string> = {
     "bg-amber-brand text-ink-950 shadow-[0_8px_24px_-8px_rgba(255,180,0,.6),inset_0_1px_0_rgba(255,255,255,.4)] hover:brightness-110",
 };
 const sizes: Record<Size, string> = {
+  sm: "h-9 px-3.5 text-xs",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-base sm:h-14 sm:px-8",
 };

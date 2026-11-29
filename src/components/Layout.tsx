@@ -60,13 +60,13 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-[max(0.75rem,env(safe-area-inset-top,0.75rem))] transition-all">
       <div
         className={cx(
-          "mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-3 transition-all duration-300 sm:h-[72px] sm:px-4",
+          "mx-auto flex h-14 sm:h-[72px] max-w-7xl items-center justify-between rounded-2xl border px-3 transition-all duration-300 sm:px-4",
           scrolled || open
-            ? "border-white/10 bg-ink-900/75 shadow-[0_16px_48px_-16px_rgba(0,0,0,.8)] backdrop-blur-xl"
-            : "border-transparent bg-transparent",
+            ? "border-white/10 bg-ink-900/85 shadow-[0_16px_48px_-16px_rgba(0,0,0,.8)] backdrop-blur-xl"
+            : "border-white/10 bg-ink-950/50 backdrop-blur-md shadow-lg",
         )}
       >
         <Link
@@ -80,7 +80,7 @@ function Header() {
           className="flex items-center cursor-pointer transition-opacity hover:opacity-90"
           aria-label="Batu Sürücü Kursu ana sayfa"
         >
-          <Logo className="h-11 sm:h-12" />
+          <Logo className="h-9 sm:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Ana menü">
@@ -121,18 +121,18 @@ function Header() {
           >
             <Phone className="size-4 text-brand-400" aria-hidden /> {SITE.phone}
           </a>
-          <ButtonLink to="/on-kayit" className="hidden sm:inline-flex">
+          <ButtonLink to="/on-kayit" size="sm" className="px-3.5 py-1.5 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm">
             Ön Kayıt Ol
           </ButtonLink>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
+            className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/5 sm:size-11 lg:hidden cursor-pointer"
             aria-expanded={open}
             aria-controls="mobil-menu"
             aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="size-4 sm:size-5" /> : <Menu className="size-4 sm:size-5" />}
           </button>
         </div>
       </div>
@@ -198,10 +198,10 @@ function MobileTabBar() {
   const { pathname } = useLocation();
   return (
     <nav
-      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-900/85 backdrop-blur-xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-950/95 shadow-[0_-8px_24px_rgba(0,0,0,0.7)] backdrop-blur-xl lg:hidden pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))]"
       aria-label="Hızlı erişim"
     >
-      <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
+      <ul className="mx-auto grid h-14 max-w-md grid-cols-5 items-center">
         {TABS.map((t) => (
           <li key={t.to} className="flex">
             <NavLink
