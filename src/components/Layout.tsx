@@ -19,6 +19,7 @@ import { LOGO, SITE, whatsappLink } from "../config/site";
 import { ButtonLink, cx, spring } from "./ui";
 import { InstallAppButton } from "./InstallApp";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
+import { StoreBadges } from "./StoreBadges";
 
 const NAV = [
   { to: "/", label: "Ana Sayfa" },
@@ -322,10 +323,45 @@ function Footer() {
           </ul>
         </div>
       </div>
+
+      {/* Mobil Uygulama & Mağaza Rozetleri Vitrini */}
+      <div className="container-x pb-12">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-ink-900/90 via-ink-850/80 to-ink-900/90 p-6 sm:p-8 backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="flex flex-col gap-1.5 text-center md:text-left">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-brand flex items-center justify-center md:justify-start gap-1.5">
+              <Smartphone className="size-3.5" /> Batu Kurs Mobil Deneyimi
+            </span>
+            <h4 className="text-lg font-bold text-white">e-Sınav Hazırlığı Cebinizde</h4>
+            <p className="text-xs text-white/60 max-w-md">
+              iOS ve Android cihazlarınızda çevrimdışı deneme çözme, soru analizleri ve anlık sınav simülasyonu.
+            </p>
+          </div>
+          <StoreBadges />
+        </div>
+      </div>
+
       <div className="border-t border-white/5">
-        <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/40 sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row">
           <p>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır. MEB onaylı özel motorlu taşıt sürücüleri kursu.</p>
-          <p className="flex items-center gap-1.5"><Smartphone className="size-3.5" aria-hidden /> Uygulama olarak da kullanılabilir</p>
+          
+          <div className="flex items-center gap-2 text-white/60">
+            <span>Tasarım:</span>
+            <a
+              href="https://kirsehirwebdesign.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-transform hover:scale-105"
+              title="Kırşehir Web Design — Web Tasarım & Dijital Çözümler"
+            >
+              <img
+                src="/kirsehirwebdesign-logo-trans.png"
+                alt="Kırşehir Web Design"
+                className="h-5 sm:h-6 w-auto object-contain brightness-125 drop-shadow"
+                width={120}
+                height={24}
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

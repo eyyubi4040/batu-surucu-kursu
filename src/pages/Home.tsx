@@ -28,7 +28,7 @@ import { Link } from "react-router";
 import { IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
-import { InstallAppButton } from "../components/InstallApp";
+import { StoreBadges } from "../components/StoreBadges";
 import {
   ButtonLink,
   Reveal,
@@ -576,8 +576,8 @@ function AppPromo() {
               <li key={t} className="flex items-center gap-2"><CheckCircle2 className="size-4 text-signal-green" aria-hidden />{t}</li>
             ))}
           </ul>
-          <div className="flex flex-wrap gap-3">
-            <InstallAppButton />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <StoreBadges />
             <ButtonLink to="/sinav" variant="secondary" size="lg">Tarayıcıda Dene</ButtonLink>
           </div>
         </Reveal>
