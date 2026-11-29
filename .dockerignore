@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+.env*
+assets
+logo-source.png
+scripts/build-assets.ts
+*.md
+!README.md

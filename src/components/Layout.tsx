@@ -1,0 +1,311 @@
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  BookOpenCheck,
+  Car,
+  Home,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Phone,
+  Smartphone,
+  X,
+  Clock,
+  CircleUserRound,
+} from "lucide-react";
+import { LOGO, SITE, whatsappLink } from "../config/site";
+import { ButtonLink, cx, spring } from "./ui";
+import { InstallAppButton } from "./InstallApp";
+
+const NAV = [
+  { to: "/", label: "Ana Sayfa" },
+  { to: "/kurumsal", label: "Kurumsal" },
+  { to: "/ehliyet-siniflari", label: "Ehliyet Sınıfları" },
+  { to: "/sinav", label: "e-Sınav Çöz" },
+  { to: "/iletisim", label: "İletişim" },
+];
+
+export function Logo({ className = "h-11" }: { className?: string }) {
+  return (
+    <img
+      src={LOGO.sm}
+      srcSet={`${LOGO.sm} 280w, ${LOGO.md} 560w`}
+      sizes="140px"
+      alt="Batu Sürücü Kursu"
+      width={280}
+      height={146}
+      className={cx("w-auto object-contain", className)}
+      decoding="async"
+    />
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+      <div
+        className={cx(
+          "mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border px-3 transition-all duration-300 sm:h-[72px] sm:px-4",
+          scrolled || open
+            ? "border-white/10 bg-ink-900/75 shadow-[0_16px_48px_-16px_rgba(0,0,0,.8)] backdrop-blur-xl"
+            : "border-transparent bg-transparent",
+        )}
+      >
+        <Link to="/" className="flex items-center" aria-label="Batu Sürücü Kursu ana sayfa">
+          <Logo className="h-11 sm:h-12" />
+        </Link>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Ana menü">
+          {NAV.map((n) => (
+            <NavLink
+              key={n.to}
+              to={n.to}
+              end={n.to === "/"}
+              className={({ isActive }) =>
+                cx(
+                  "relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
+                  isActive ? "text-white" : "text-white/60 hover:text-white",
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span layoutId="nav-pill" transition={spring} className="absolute inset-0 rounded-xl bg-white/[0.07]" />
+                  )}
+                  <span className="relative">{n.label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={SITE.phoneHref}
+            className="hidden h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-white/80 hover:text-white xl:flex"
+          >
+            <Phone className="size-4 text-brand-400" aria-hidden /> {SITE.phone}
+          </a>
+          <ButtonLink to="/on-kayit" className="hidden sm:inline-flex">
+            Ön Kayıt Ol
+          </ButtonLink>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/5 lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobil-menu"
+            aria-label={open ? "Menüyü kapat" : "Menüyü aç"}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            id="mobil-menu"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={spring}
+            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/10 bg-ink-900/95 p-3 backdrop-blur-xl lg:hidden"
+            aria-label="Mobil menü"
+          >
+            <ul className="flex flex-col">
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <NavLink
+                    to={n.to}
+                    end={n.to === "/"}
+                    className={({ isActive }) =>
+                      cx("flex h-12 items-center rounded-xl px-4 font-semibold", isActive ? "bg-white/[0.07] text-white" : "text-white/70")
+                    }
+                  >
+                    {n.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <ButtonLink to="/on-kayit">Ön Kayıt Ol</ButtonLink>
+              <ButtonLink to={SITE.phoneHref} variant="secondary">
+                <Phone className="size-4" aria-hidden /> Ara
+              </ButtonLink>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+const TABS = [
+  { to: "/", label: "Ana Sayfa", icon: Home, end: true },
+  { to: "/ehliyet-siniflari", label: "Sınıflar", icon: Car },
+  { to: "/sinav", label: "e-Sınav", icon: BookOpenCheck, primary: true },
+  { to: "/on-kayit", label: "Kayıt", icon: CircleUserRound },
+  { to: "/iletisim", label: "İletişim", icon: MapPin },
+];
+
+function MobileTabBar() {
+  return (
+    <nav
+      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-900/85 backdrop-blur-xl lg:hidden"
+      aria-label="Hızlı erişim"
+    >
+      <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
+        {TABS.map((t) => (
+          <li key={t.to} className="flex">
+            <NavLink
+              to={t.to}
+              end={t.end}
+              className={({ isActive }) =>
+                cx(
+                  "flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors",
+                  isActive ? "text-white" : "text-white/50",
+                )
+              }
+            >
+              {({ isActive }) =>
+                t.primary ? (
+                  <>
+                    <span
+                      className={cx(
+                        "-mt-6 grid size-12 place-items-center rounded-2xl border-4 border-ink-900 bg-brand-500 shadow-[0_8px_20px_-6px_rgba(225,29,46,.8)]",
+                        isActive && "bg-brand-400",
+                      )}
+                    >
+                      <t.icon className="size-5 text-white" aria-hidden />
+                    </span>
+                    {t.label}
+                  </>
+                ) : (
+                  <>
+                    <t.icon className={cx("size-5", isActive && "text-brand-400")} aria-hidden />
+                    {t.label}
+                  </>
+                )
+              }
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="relative mt-24 border-t border-white/10 bg-ink-950 pb-24 lg:pb-0">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col gap-4">
+          <Logo className="h-16 self-start" />
+          <p className="text-sm text-white/55">
+            {SITE.city}'in güvenilir sürücü kursu. Uzman eğitmenler, modern araç filosu ve ücretsiz e-sınav hazırlık sistemiyle ehliyetine bir adım daha yakınsın.
+          </p>
+          <div className="flex gap-2">
+            <a
+              href={SITE.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+            </a>
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid size-11 place-items-center rounded-xl border border-white/10 bg-white/5 hover:bg-white/10"
+              aria-label="WhatsApp"
+            >
+              <MessageCircle className="size-5" />
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 className="mb-4 text-sm font-bold tracking-wide text-white/40 uppercase">Kurs</h3>
+          <ul className="flex flex-col gap-3 text-sm text-white/70">
+            <li><Link className="hover:text-white" to="/kurumsal">Hakkımızda</Link></li>
+            <li><Link className="hover:text-white" to="/ehliyet-siniflari">Ehliyet Sınıfları</Link></li>
+            <li><Link className="hover:text-white" to="/on-kayit">Ön Kayıt</Link></li>
+            <li><Link className="hover:text-white" to="/iletisim">İletişim</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-4 text-sm font-bold tracking-wide text-white/40 uppercase">e-Sınav</h3>
+          <ul className="flex flex-col gap-3 text-sm text-white/70">
+            <li><Link className="hover:text-white" to="/sinav">Deneme Sınavları</Link></li>
+            <li><Link className="hover:text-white" to="/sinav/hizli">Hızlı Test</Link></li>
+            <li><Link className="hover:text-white" to="/sinav/konu/trafik">Trafik İşaretleri</Link></li>
+            <li><Link className="hover:text-white" to="/sinav/yanlislarim">Yanlışlarım</Link></li>
+          </ul>
+          <div className="mt-6">
+            <InstallAppButton compact />
+          </div>
+        </div>
+        <div>
+          <h3 className="mb-4 text-sm font-bold tracking-wide text-white/40 uppercase">İletişim</h3>
+          <ul className="flex flex-col gap-3 text-sm text-white/70">
+            <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden />{SITE.address}</li>
+            <li><a className="flex gap-3 hover:text-white" href={SITE.phoneHref}><Phone className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden />{SITE.phone}</a></li>
+            <li><a className="flex gap-3 hover:text-white" href={`mailto:${SITE.email}`}><Mail className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden />{SITE.email}</a></li>
+            <li className="flex gap-3"><Clock className="mt-0.5 size-4 shrink-0 text-brand-400" aria-hidden />{SITE.hours[0].day}: {SITE.hours[0].time}</li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/5">
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/40 sm:flex-row">
+          <p>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır. MEB onaylı özel motorlu taşıt sürücüleri kursu.</p>
+          <p className="flex items-center gap-1.5"><Smartphone className="size-3.5" aria-hidden /> Uygulama olarak da kullanılabilir</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
+  return null;
+}
+
+export function Layout() {
+  return (
+    <>
+      <a href="#icerik" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-ink-900">
+        İçeriğe geç
+      </a>
+      <ScrollToTop />
+      <Header />
+      <main id="icerik">
+        <Outlet />
+      </main>
+      <Footer />
+      <MobileTabBar />
+    </>
+  );
+}

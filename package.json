@@ -1,0 +1,39 @@
+{
+  "name": "batu-surucu-kursu",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Batu Sürücü Kursu — Ehliyet kursu web sitesi, MEB e-Sınav çıkmış soru simülatörü ve PWA mobil uygulama",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:api": "bun --watch server/index.ts",
+    "build": "vite build",
+    "typecheck": "tsc -b --noEmit",
+    "start": "bun server/index.ts",
+    "preview": "bun run build && bun server/index.ts",
+    "assets": "bun run scripts/build-assets.ts && bun run C:/Users/EyCodex/.gemini/config/scripts/upload-assets.ts .",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^9.0.0",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
