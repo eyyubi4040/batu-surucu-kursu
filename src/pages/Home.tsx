@@ -106,26 +106,37 @@ function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 80]);
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 sm:pt-36 lg:min-h-[100svh] lg:pb-28">
-      <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-      <motion.div style={{ y }} className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute -top-40 -left-40 size-[620px] rounded-full bg-brand-500/25 blur-[140px]" />
-        <div className="absolute top-40 -right-40 size-[520px] rounded-full bg-amber-brand/10 blur-[140px]" />
-      </motion.div>
-      {/* Yol şeridi */}
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 opacity-10 lg:block" aria-hidden>
-        <div className="road-lines animate-road h-full w-1" />
+    <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-28 pb-20 sm:pt-36 sm:pb-24">
+      {/* 1. Tüm üst kısmı kapsayan sinematik arka plan görseli */}
+      <div className="absolute inset-0 z-0">
+        <motion.div style={{ y }} className="size-full">
+          <img
+            src={IMAGES.heroBgCockpit}
+            alt="Batu Sürücü Kursu Direksiyon Eğitimi ve Sürüş Deneyimi"
+            width={2000}
+            height={1200}
+            fetchPriority="high"
+            className="size-full object-cover object-center scale-105"
+          />
+        </motion.div>
+        {/* Karartma degrade katmanları - Metin okunabilirliği ve sinematik derinlik */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-ink-950/70" />
+        <div className="absolute inset-0 bg-ink-950/25" />
+        <div className="grid-bg pointer-events-none absolute inset-0 opacity-20" aria-hidden />
       </div>
 
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+      {/* 2. Hero İçerik Alanı */}
+      <div className="container-x relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        {/* Sol Taraf: Güçlü Başlık & Değer Önerisi */}
         <motion.div variants={staggerParent} initial="hidden" animate="show" className="flex flex-col items-start gap-6">
-          <motion.span variants={staggerChild} className="eyebrow">
+          <motion.span variants={staggerChild} className="eyebrow border-white/20 bg-ink-950/60 backdrop-blur-md">
             <BadgeCheck className="size-3.5" aria-hidden /> {SITE.city} · MEB onaylı sürücü kursu
           </motion.span>
-          <motion.h1 variants={staggerChild} className="text-[2.6rem] font-extrabold sm:text-6xl lg:text-7xl">
+          <motion.h1 variants={staggerChild} className="text-[2.6rem] font-extrabold sm:text-6xl lg:text-7xl drop-shadow-md">
             Ehliyetini <span className="text-gradient">ilk denemede</span> al.
           </motion.h1>
-          <motion.p variants={staggerChild} className="max-w-xl text-base text-white/65 sm:text-lg">
+          <motion.p variants={staggerChild} className="max-w-xl text-base text-white/75 sm:text-lg drop-shadow-sm">
             Uzman eğitmenler, yeni model eğitim araçları ve cebindeki <b className="text-white">ücretsiz e-sınav simülatörü</b>
             {" "}ile sınava hazır hissetmeden direksiyona oturmazsın.
           </motion.p>
@@ -133,11 +144,11 @@ function Hero() {
             <ButtonLink to="/on-kayit" size="lg">
               Ücretsiz Ön Kayıt <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
-            <ButtonLink to="/sinav" size="lg" variant="secondary">
+            <ButtonLink to="/sinav" size="lg" variant="secondary" className="bg-ink-950/60 backdrop-blur-md">
               <BookOpenCheck className="size-5 text-amber-brand" aria-hidden /> e-Sınav Çöz
             </ButtonLink>
           </motion.div>
-          <motion.ul variants={staggerChild} className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/60">
+          <motion.ul variants={staggerChild} className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/70">
             <li className="flex items-center gap-2">
               <span className="flex text-amber-brand" aria-hidden>
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}
@@ -149,67 +160,56 @@ function Hero() {
           </motion.ul>
         </motion.div>
 
-        <div className="relative w-full">
-          {/* Hero Fotoğraf Vitrini - Büyük ve Geniş */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ ...softSpring, delay: 0.15 }}
-            className="group relative w-full overflow-hidden rounded-3xl border border-white/10 bg-ink-850 p-2.5 shadow-[0_30px_90px_rgba(0,0,0,0.65)]"
-          >
-            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] w-full overflow-hidden rounded-2xl">
+        {/* Sağ Taraf: "ve logoda olsa sağ tarafta bir yerde o görsel üzerinde" */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ ...softSpring, delay: 0.2 }}
+          className="flex flex-col items-center lg:items-end justify-center"
+        >
+          <div className="group relative flex flex-col items-center gap-5 rounded-3xl border border-white/20 bg-ink-950/75 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.85)] text-center max-w-md w-full">
+            {/* Arka planda yumuşak ışık haresi */}
+            <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500/25 to-amber-brand/20 blur-xl opacity-60 group-hover:opacity-100 transition-opacity" />
+
+            {/* Resmî Batu Logo — Büyük ve Net */}
+            <div className="relative pt-2">
               <img
-                src={IMAGES.heroCampus}
-                alt="Batu Sürücü Kursu Eğitim Kampüsü ve Araç Filosu"
-                width={1920}
-                height={1280}
-                fetchPriority="high"
-                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                src={LOGO.md}
+                srcSet={`${LOGO.md} 560w, ${LOGO.lg} 1200w`}
+                sizes="(min-width:640px) 320px, 260px"
+                alt="Batu Sürücü Kursu"
+                className="h-20 sm:h-24 w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:scale-105"
               />
-              {/* Kontrast degrade katmanları */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/25 to-transparent" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/45 via-transparent to-transparent" />
+            </div>
 
-              {/* Logo — Görsel Üzerinde Sağ Üstte */}
-              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 flex items-center gap-2 rounded-2xl border border-white/20 bg-ink-950/85 px-4 py-2.5 backdrop-blur-md shadow-2xl">
-                <img
-                  src={LOGO.md}
-                  srcSet={`${LOGO.md} 560w, ${LOGO.lg} 1200w`}
-                  sizes="200px"
-                  alt="Batu Sürücü Kursu"
-                  className="h-11 sm:h-13 w-auto drop-shadow-md"
-                />
-              </div>
+            <div className="relative flex flex-col items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-signal-green/30 bg-signal-green/15 px-3 py-1 text-xs font-bold text-signal-green">
+                <span className="size-2 rounded-full bg-signal-green animate-pulse" /> MEB Onaylı Kurum
+              </span>
+              <p className="text-sm font-semibold text-white/90">
+                Kırşehir'in Öncü Sürücü Eğitim Merkezi
+              </p>
+            </div>
 
-              {/* Sol Üst Durum Rozeti */}
-              <div className="absolute top-4 left-4 sm:top-5 sm:left-5 flex items-center gap-2 rounded-xl border border-white/15 bg-ink-950/75 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md">
-                <span className="size-2 rounded-full bg-signal-green animate-pulse" />
-                <span>MEB Onaylı Kurs</span>
-              </div>
-
-              {/* Alt Geniş Bilgi Çubuğu */}
-              <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:bottom-4 sm:left-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink-900/90 p-3.5 sm:p-4 backdrop-blur-xl">
-                <div className="flex items-center gap-3">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-500/20 text-brand-400">
-                    <Car className="size-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white">2024 Model Çift Pedallı Eğitim Filosu</h4>
-                    <p className="text-xs text-white/60">Birebir Direksiyon Dersi · Özel Çalışma Parkuru</p>
-                  </div>
+            {/* Donanım Özellikleri Kartları */}
+            <div className="relative grid grid-cols-2 gap-2.5 w-full pt-2 text-left">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-colors group-hover:border-white/20">
+                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <Car className="size-4 text-brand-400 shrink-0" />
+                  <span>2024 Model Filo</span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="rounded-lg bg-amber-brand/20 px-3 py-1 text-xs font-bold text-amber-brand">
-                    {SITE.city}
-                  </span>
-                  <span className="hidden rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold text-white/80 sm:inline-block">
-                    Klima & Çift Ayna
-                  </span>
+                <p className="mt-1 text-[11px] text-white/55">Çift pedallı araçlar</p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition-colors group-hover:border-white/20">
+                <div className="flex items-center gap-2 text-xs font-bold text-white">
+                  <ShieldCheck className="size-4 text-signal-green shrink-0" />
+                  <span>Birebir Ders</span>
                 </div>
+                <p className="mt-1 text-[11px] text-white/55">Sınav parkurunda</p>
               </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
