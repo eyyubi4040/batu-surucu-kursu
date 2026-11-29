@@ -150,7 +150,7 @@ export default function SinavHub() {
 
         {/* Hızlı erişim */}
         <section className="grid gap-3 md:grid-cols-3" aria-label="Hızlı erişim">
-          <QuickCard to="/sinav/hizli" icon={Shuffle} title="Hızlı Test" text="Tüm konulardan rastgele 20 soru, anında çözüm." accent="#ffb400" />
+          <QuickCard to="/sinav/hizli" icon={Shuffle} title="Hızlı Test" text="Tüm konulardan rastgele 20 soruyla kendini sına." accent="#ffb400" />
           <QuickCard
             to={wrongCount ? "/sinav/tekrar" : "/sinav/yanlislarim"}
             icon={RotateCcw}
@@ -243,7 +243,7 @@ export default function SinavHub() {
         <section aria-labelledby="konular">
           <Reveal className="mb-6 flex flex-col gap-2">
             <h2 id="konular" className="text-2xl font-extrabold sm:text-3xl">Konu Testleri</h2>
-            <p className="text-white/55">Anında cevap ve çözüm gösteren pratik modu. Eksik olduğun konuyu kapat.</p>
+            <p className="text-white/55">Konuya özel soruları çöz; testi bitirdiğinde tüm cevap ve çözümleri incele.</p>
           </Reveal>
           <motion.ul
             variants={staggerParent}

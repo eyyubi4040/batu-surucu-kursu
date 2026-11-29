@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -141,7 +141,7 @@ export default function ExamRunner({ mode }: Props) {
         correct++;
         bc.c++;
       } else if (a !== undefined) wrong++;
-      if (isExam) recordAnswer(q.id, a === q.answer, mode);
+      if (a !== undefined) recordAnswer(q.id, a === q.answer, mode);
     });
     const attempt: Attempt = {
       id: crypto.randomUUID?.() ?? String(Date.now()),
@@ -181,11 +181,9 @@ export default function ExamRunner({ mode }: Props) {
   const pick = useCallback(
     (opt: number) => {
       if (finished) return;
-      if (!isExam && answers[index] !== undefined) return; // pratik modda cevap kilitlenir
       setAnswers((a) => ({ ...a, [index]: opt }));
-      if (!isExam) recordAnswer(questions[index].id, opt === questions[index].answer, mode);
     },
-    [answers, finished, index, isExam, mode, questions],
+    [finished, index],
   );
 
   // Klavye kısayolları
@@ -204,15 +202,7 @@ export default function ExamRunner({ mode }: Props) {
   }, [finished, go, index, pick]);
 
   const q = questions[index];
-  const revealed = !isExam && answers[index] !== undefined;
   const progressPct = total ? (answeredCount / total) * 100 : 0;
-
-  const practiceStats = useMemo(() => {
-    let c = 0;
-    let w = 0;
-    Object.entries(answers).forEach(([i, a]) => (questions[+i]?.answer === a ? c++ : w++));
-    return { c, w };
-  }, [answers, questions]);
 
   if (invalid || total === 0) {
     return (
@@ -243,7 +233,7 @@ export default function ExamRunner({ mode }: Props) {
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-bold">{title}</p>
             <p className="text-xs text-white/50">
-              {isExam ? `${answeredCount}/${total} cevaplandı` : `${practiceStats.c} doğru · ${practiceStats.w} yanlış`}
+              {answeredCount}/{total} cevaplandı
             </p>
           </div>
           <div
@@ -283,7 +273,7 @@ export default function ExamRunner({ mode }: Props) {
               exit={{ opacity: 0, x: dir * -24 }}
               transition={spring}
             >
-              <QuestionView q={q} index={index} total={total} picked={answers[index]} reveal={revealed} onPick={pick} />
+              <QuestionView q={q} index={index} total={total} picked={answers[index]} reveal={false} onPick={pick} />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -291,12 +281,10 @@ export default function ExamRunner({ mode }: Props) {
         {/* Masaüstü yan panel */}
         <aside className="hidden lg:block">
           <div className="surface sticky top-24 flex flex-col gap-4 p-4">
-            <QuestionGrid questions={questions} answers={answers} flagged={flagged} current={index} reveal={!isExam} onGo={go} />
-            {isExam && (
-              <Button type="button" onClick={() => confirmRef.current?.showModal()} className="w-full">
-                Sınavı Bitir
-              </Button>
-            )}
+            <QuestionGrid questions={questions} answers={answers} flagged={flagged} current={index} reveal={false} onGo={go} />
+            <Button type="button" onClick={() => confirmRef.current?.showModal()} className="w-full">
+              {isExam ? "Sınavı Bitir" : "Testi Bitir"}
+            </Button>
           </div>
         </aside>
       </div>
@@ -307,33 +295,31 @@ export default function ExamRunner({ mode }: Props) {
           <Button type="button" variant="secondary" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Önceki soru">
             <ArrowLeft className="size-4" aria-hidden /> <span className="hidden sm:inline">Önceki</span>
           </Button>
-          {isExam && (
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() =>
-                setFlagged((f) => {
-                  const n = new Set(f);
-                  if (n.has(index)) n.delete(index);
-                  else n.add(index);
-                  return n;
-                })
-              }
-              aria-pressed={flagged.has(index)}
-              className={cx(flagged.has(index) && "text-amber-brand")}
-            >
-              <Flag className={cx("size-4", flagged.has(index) && "fill-current")} aria-hidden />
-              <span className="hidden sm:inline">{flagged.has(index) ? "İşaretli" : "Sonra bak"}</span>
-            </Button>
-          )}
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() =>
+              setFlagged((f) => {
+                const n = new Set(f);
+                if (n.has(index)) n.delete(index);
+                else n.add(index);
+                return n;
+              })
+            }
+            aria-pressed={flagged.has(index)}
+            className={cx(flagged.has(index) && "text-amber-brand")}
+          >
+            <Flag className={cx("size-4", flagged.has(index) && "fill-current")} aria-hidden />
+            <span className="hidden sm:inline">{flagged.has(index) ? "İşaretli" : "Sonra bak"}</span>
+          </Button>
           <div className="flex-1" />
           {index === total - 1 ? (
-            <Button type="button" onClick={() => (isExam ? confirmRef.current?.showModal() : finish())}>
-              {isExam ? "Sınavı Bitir" : "Sonuçları Gör"} <Trophy className="size-4" aria-hidden />
+            <Button type="button" onClick={() => confirmRef.current?.showModal()}>
+              {isExam ? "Sınavı Bitir" : "Testi Bitir"} <Trophy className="size-4" aria-hidden />
             </Button>
           ) : (
-            <Button type="button" onClick={() => go(index + 1)} variant={isExam || revealed ? "primary" : "secondary"}>
-              {!isExam && !revealed ? "Atla" : "Sonraki"} <ArrowRight className="size-4" aria-hidden />
+            <Button type="button" onClick={() => go(index + 1)} variant="primary">
+              Sonraki <ArrowRight className="size-4" aria-hidden />
             </Button>
           )}
         </div>
@@ -360,12 +346,10 @@ export default function ExamRunner({ mode }: Props) {
                   <X className="size-5" />
                 </button>
               </div>
-              <QuestionGrid questions={questions} answers={answers} flagged={flagged} current={index} reveal={!isExam} onGo={go} />
-              {isExam && (
-                <Button type="button" onClick={() => { setGridOpen(false); confirmRef.current?.showModal(); }} className="mt-4 w-full">
-                  Sınavı Bitir
-                </Button>
-              )}
+              <QuestionGrid questions={questions} answers={answers} flagged={flagged} current={index} reveal={false} onGo={go} />
+              <Button type="button" onClick={() => { setGridOpen(false); confirmRef.current?.showModal(); }} className="mt-4 w-full">
+                {isExam ? "Sınavı Bitir" : "Testi Bitir"}
+              </Button>
             </motion.div>
           </motion.div>
         )}
@@ -373,11 +357,11 @@ export default function ExamRunner({ mode }: Props) {
 
       <ConfirmDialog
         ref={confirmRef}
-        title="Sınavı bitirmek istiyor musun?"
+        title={isExam ? "Sınavı bitirmek istiyor musun?" : "Testi bitirmek istiyor musun?"}
         text={
           total - answeredCount > 0
             ? `${total - answeredCount} boş sorun var. Boş sorular yanlış sayılmaz ama puan da getirmez.`
-            : "Tüm soruları cevapladın. Sonuçlarını görmeye hazırsın!"
+            : "Tüm soruları cevapladın. Sonuçlarını ve cevap anahtarını görmeye hazırsın!"
         }
         confirm="Bitir ve Sonucu Gör"
         onConfirm={finish}
