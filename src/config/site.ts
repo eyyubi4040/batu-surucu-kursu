@@ -38,6 +38,14 @@ export const LOGO = {
   og: `${CDN}/og-image.jpg`,
 };
 
+export const IMAGES = {
+  heroDriver: `${CDN}/images/hero-driver.webp`,
+  trainingFleet: `${CDN}/images/training-fleet.webp`,
+  motorcycleCourse: `${CDN}/images/motorcycle-course.webp`,
+  drivingClassroom: `${CDN}/images/driving-classroom.webp`,
+  examStudy: `${CDN}/images/exam-study.webp`,
+} as const;
+
 export const whatsappLink = (text = "Merhaba, ehliyet kursu hakkında bilgi almak istiyorum.") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
 

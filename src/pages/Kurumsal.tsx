@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { Award, Car, Eye, HeartHandshake, Rocket, ShieldCheck, Users } from "lucide-react";
-import { LOGO, SITE } from "../config/site";
+import { IMAGES, LOGO, SITE } from "../config/site";
 import { PageHero, Reveal, SectionHeading, spring, staggerChild, staggerParent, usePageMeta } from "../components/ui";
 import { CtaBanner } from "./Home";
 
@@ -20,9 +20,42 @@ export default function Kurumsal() {
         description={`${SITE.name}, MEB onaylı özel motorlu taşıt sürücüleri kursu olarak binlerce kursiyeri güvenli sürücü olarak trafiğe kazandırdı.`}
       />
       <div className="container-x grid items-center gap-10 lg:grid-cols-2">
-        <Reveal className="surface relative grid place-items-center overflow-hidden p-10">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(225,29,46,.25),transparent_65%)]" aria-hidden />
-          <img src={LOGO.md} srcSet={`${LOGO.md} 560w, ${LOGO.lg} 1200w`} sizes="(min-width:1024px) 520px, 90vw" alt="Batu Sürücü Kursu" width={560} height={292} loading="lazy" className="relative w-full max-w-md" />
+        <Reveal className="group relative flex flex-col gap-4">
+          <div className="surface relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-2xl">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+              <img
+                src={IMAGES.drivingClassroom}
+                alt="Batu Sürücü Kursu Akıllı Sınıfı"
+                width={1200}
+                height={750}
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+              <img
+                src={LOGO.md}
+                alt="Batu Sürücü Kursu"
+                className="absolute top-4 left-4 h-9 w-auto drop-shadow-md"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur-xs">
+                Modern Teori ve Simülasyon Sınıfları
+              </span>
+            </div>
+          </div>
+          <div className="surface relative overflow-hidden rounded-3xl border border-white/10 p-2">
+            <div className="relative aspect-[21/9] overflow-hidden rounded-2xl">
+              <img
+                src={IMAGES.trainingFleet}
+                alt="Batu Sürücü Kursu Eğitim Filosu"
+                width={1400}
+                height={600}
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-3 rounded-full bg-brand-500/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                2024 Model Çift Pedallı Eğitim Filomuz
+              </span>
+            </div>
+          </div>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-6">
           <h2 className="text-3xl font-extrabold sm:text-4xl">Biz kimiz?</h2>

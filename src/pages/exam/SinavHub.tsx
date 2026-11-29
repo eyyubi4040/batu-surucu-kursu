@@ -20,7 +20,7 @@ import {
   Landmark,
   ExternalLink,
 } from "lucide-react";
-import { MEB_LINKS } from "../../config/site";
+import { IMAGES, MEB_LINKS } from "../../config/site";
 import { CATEGORY_META, EXAM_RULES, type Category } from "../../data/types";
 import { ALL_QUESTIONS, byCategory, CATEGORIES, DENEME_COUNT, DISJOINT_EXAMS } from "../../data/questions";
 import { bestScore, resetProgress, useProgress } from "../../lib/progress";
@@ -161,6 +161,34 @@ export default function SinavHub() {
           />
           <QuickCard to="/sinav/yanlislarim" icon={History} title="Yanlış Defteri" text="Yanlışlarını çözümleriyle birlikte incele." accent="#2563eb" />
         </section>
+
+        {/* Görsel Motivasyon Kartı */}
+        <Reveal>
+          <div className="surface group relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-2xl">
+            <div className="relative aspect-[21/9] sm:aspect-[24/8] overflow-hidden rounded-2xl">
+              <img
+                src={IMAGES.examStudy}
+                alt="e-Sınav Hazırlığı"
+                width={1200}
+                height={400}
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/60 to-transparent" />
+              <div className="absolute inset-y-0 left-0 flex max-w-lg flex-col justify-center gap-2 p-6 sm:p-8">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-500/20 px-3 py-1 text-xs font-bold text-brand-300">
+                  <Sparkles className="size-3.5 text-amber-brand" /> 500 MEB Tarzı Soru · 20 Deneme
+                </span>
+                <h3 className="text-xl font-extrabold text-white sm:text-2xl">
+                  Sınav gününden önce yüzlerce kez prova yap
+                </h3>
+                <p className="line-clamp-2 text-xs text-white/70 sm:text-sm">
+                  Mobil cihazında, tablette ve bilgisayarda internet olmadan da soru çöz; yanlış defteriyle eksiklerini kapat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
 
         {/* MEB resmî deneme */}
         <Reveal>

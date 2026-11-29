@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { IMAGES } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { ButtonLink, PageHero, Reveal, spring, staggerChild, staggerParent, usePageMeta } from "../components/ui";
 import { CtaBanner } from "./Home";
@@ -14,6 +15,55 @@ export default function EhliyetSiniflari() {
         description="Tüm sınıflarda MEB müfredatına uygun teorik eğitim, sınav güzergâhında direksiyon dersleri ve ücretsiz e-sınav hazırlık sistemi."
       />
       <div className="container-x">
+        {/* Görsel Sınıf Vitrini */}
+        <div className="mb-10 grid gap-6 md:grid-cols-2">
+          <div className="surface group relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-xl">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+              <img
+                src={IMAGES.trainingFleet}
+                alt="B Sınıfı Otomobil Eğitimi"
+                width={1400}
+                height={780}
+                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
+              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-white">B Sınıfı Otomobil Eğitimi</h3>
+                  <p className="text-xs text-white/65">Manuel & Otomatik Vites Seçenekleri</p>
+                </div>
+                <span className="rounded-full bg-brand-500/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                  Çift Pedallı
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="surface group relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-xl">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+              <img
+                src={IMAGES.motorcycleCourse}
+                alt="A ve A2 Motosiklet Eğitimi"
+                width={1200}
+                height={675}
+                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
+              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-white">A / A1 / A2 Motosiklet Eğitimi</h3>
+                  <p className="text-xs text-white/65">Tam Korumalı Ekipman & Özel Slalom Parkuru</p>
+                </div>
+                <span className="rounded-full bg-amber-brand/90 px-3 py-1 text-xs font-bold text-ink-950 backdrop-blur-xs">
+                  Özel Pist
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <motion.ul
           variants={staggerParent}
           initial="hidden"

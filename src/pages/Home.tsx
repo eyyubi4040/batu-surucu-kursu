@@ -25,7 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Link } from "react-router";
-import { LOGO, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
+import { IMAGES, LOGO, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
 import { InstallAppButton } from "../components/InstallApp";
@@ -150,28 +150,43 @@ function Hero() {
         </motion.div>
 
         <div className="relative flex flex-col items-center gap-6">
-          <motion.img
-            initial={{ opacity: 0, scale: 0.92 }}
+          {/* Hero Fotoğraf Vitrini */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ...softSpring, delay: 0.15 }}
-            src={LOGO.md}
-            srcSet={`${LOGO.md} 560w, ${LOGO.lg} 1200w`}
-            sizes="(min-width: 1024px) 520px, 90vw"
-            alt="Batu Sürücü Kursu logosu"
-            width={560}
-            height={292}
-            fetchPriority="high"
-            className="animate-float w-full max-w-[520px] drop-shadow-[0_30px_60px_rgba(225,29,46,.35)]"
-          />
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...softSpring, delay: 0.3 }} className="w-full max-w-sm">
+            className="group relative w-full overflow-hidden rounded-3xl border border-white/10 bg-ink-850 p-2 shadow-2xl"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+              <img
+                src={IMAGES.heroDriver}
+                alt="Batu Sürücü Kursu Direksiyon Dersi"
+                width={1600}
+                height={1000}
+                fetchPriority="high"
+                className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
+              <img
+                src={LOGO.md}
+                alt="Batu Sürücü Kursu"
+                className="absolute top-4 left-4 h-9 w-auto drop-shadow-md"
+              />
+              <div className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-ink-900/85 p-3 backdrop-blur-md">
+                <div className="flex items-center gap-2 text-xs font-semibold">
+                  <span className="size-2 rounded-full bg-signal-green animate-pulse" />
+                  <span>2024 Model Çift Pedallı Araçlar</span>
+                </div>
+                <span className="rounded-md bg-amber-brand/20 px-2 py-0.5 text-[11px] font-bold text-amber-brand">
+                  Birebir Direksiyon Dersi
+                </span>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...softSpring, delay: 0.3 }} className="w-full">
             <SampleQuestion />
           </motion.div>
-          <div className="pointer-events-none absolute top-8 -left-2 hidden rotate-[-10deg] opacity-80 xl:block" aria-hidden>
-            <TrafficSign name="yaya-gecidi-uyari" size={64} decorative />
-          </div>
-          <div className="pointer-events-none absolute right-0 bottom-40 hidden rotate-[8deg] opacity-80 xl:block" aria-hidden>
-            <TrafficSign name="hiz-siniri-50" size={60} decorative />
-          </div>
         </div>
       </div>
     </section>
@@ -202,6 +217,91 @@ function Stats() {
           </motion.li>
         ))}
       </motion.ul>
+    </section>
+  );
+}
+
+function FleetAndFacilities() {
+  return (
+    <section className="container-x pt-28" aria-labelledby="filo-tesisler">
+      <SectionHeading
+        eyebrow="Donanım & Tesislerimiz"
+        title={<>Direksiyon sınavına <span className="text-gradient">en modern araçlarla</span> hazırlan</>}
+        description="Batu Sürücü Kursu'nda eski veya yıpranmış araçlar bulunmaz. Tümü düzenli bakımlı, klimalı ve MEB standartlarında çift pedallı güvenlik donanımına sahiptir."
+      />
+      <div className="grid gap-6 md:grid-cols-3">
+        {/* Card 1: Filo */}
+        <div className="surface group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-2 transition-colors hover:border-white/20">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
+            <img
+              src={IMAGES.trainingFleet}
+              alt="Batu Sürücü Kursu Eğitim Araç Filosu"
+              width={1400}
+              height={960}
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 rounded-full bg-brand-500/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
+              2024 Model Filo
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col p-4 sm:p-5">
+            <h3 className="text-lg font-bold">Çift Pedallı Güvenli Araçlar</h3>
+            <p className="mt-1 text-sm leading-relaxed text-white/60">
+              Eğitmen kontrollü çift debriyaj ve fren sistemiyle trafikte heyecan ve panik yapmadan, tam emniyetle öğrenirsiniz.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 2: Özel Pist */}
+        <div className="surface group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-2 transition-colors hover:border-white/20">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
+            <img
+              src={IMAGES.motorcycleCourse}
+              alt="Motosiklet ve Araç Direksiyon Eğitim Parkuru"
+              width={1200}
+              height={825}
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 rounded-full bg-amber-brand/90 px-3 py-1 text-xs font-bold text-ink-950 backdrop-blur-xs">
+              Özel Eğitim Parkuru
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col p-4 sm:p-5">
+            <h3 className="text-lg font-bold">L Park & Slalom Pisti</h3>
+            <p className="mt-1 text-sm leading-relaxed text-white/60">
+              Trafiğe kapalı özel alanda L park, 25 metre geri gitme, yokuşta kalkış ve motosiklet slalom manevralarını eksiksiz prova edin.
+            </p>
+          </div>
+        </div>
+
+        {/* Card 3: Akıllı Sınıflar */}
+        <div className="surface group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-2 transition-colors hover:border-white/20">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
+            <img
+              src={IMAGES.drivingClassroom}
+              alt="Teknolojik Akıllı Teori Sınıfı"
+              width={1200}
+              height={825}
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 rounded-full bg-signal-green/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
+              Akıllı Sınıflar
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col p-4 sm:p-5">
+            <h3 className="text-lg font-bold">İnteraktif Teori Eğitimi</h3>
+            <p className="mt-1 text-sm leading-relaxed text-white/60">
+              Büyük ekranlar ve görsel animasyonlar eşliğinde ilk yardım, motor tekniği ve trafik adabı dersleriyle sınava eksiksiz hazırlık.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -246,7 +346,21 @@ function ExamFeature() {
             <h3 className={cx("font-bold", c.big ? "text-2xl sm:text-3xl" : "text-lg")}>{c.t}</h3>
             <p className="text-sm text-white/60 sm:text-base">{c.d}</p>
             {c.big && (
-              <div className="relative mt-auto flex flex-col gap-6 pt-6">
+              <div className="relative mt-auto flex flex-col gap-5 pt-4">
+                <div className="relative aspect-[16/8] overflow-hidden rounded-2xl border border-white/10">
+                  <img
+                    src={IMAGES.examStudy}
+                    alt="Batu Sürücü Kursu e-Sınav Çalışma Deneyimi"
+                    width={1200}
+                    height={600}
+                    loading="lazy"
+                    className="size-full object-cover"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/85 via-transparent to-transparent" />
+                  <span className="absolute bottom-2.5 left-3 rounded-full bg-black/75 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-xs">
+                    📱 Telefon, tablet ve bilgisayarda kesintisiz prova
+                  </span>
+                </div>
                 <div className="grid grid-cols-4 gap-2 text-center text-xs">
                   {[
                     ["23", "Trafik"],
@@ -541,6 +655,7 @@ export default function Home() {
     <>
       <Hero />
       <Stats />
+      <FleetAndFacilities />
       <ExamFeature />
       <Licenses />
       <Process />
