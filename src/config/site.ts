@@ -39,6 +39,8 @@ export const LOGO = {
 };
 
 export const IMAGES = {
+  heroCampus: `${CDN}/images/hero-campus.webp`,
+  heroAction: `${CDN}/images/hero-action.webp`,
   heroDriver: `${CDN}/images/hero-driver.webp`,
   trainingFleet: `${CDN}/images/training-fleet.webp`,
   motorcycleCourse: `${CDN}/images/motorcycle-course.webp`,

@@ -149,43 +149,65 @@ function Hero() {
           </motion.ul>
         </motion.div>
 
-        <div className="relative flex flex-col items-center gap-6">
-          {/* Hero Fotoğraf Vitrini */}
+        <div className="relative w-full">
+          {/* Hero Fotoğraf Vitrini - Büyük ve Geniş */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ ...softSpring, delay: 0.15 }}
-            className="group relative w-full overflow-hidden rounded-3xl border border-white/10 bg-ink-850 p-2 shadow-2xl"
+            className="group relative w-full overflow-hidden rounded-3xl border border-white/10 bg-ink-850 p-2.5 shadow-[0_30px_90px_rgba(0,0,0,0.65)]"
           >
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3] min-h-[440px] sm:min-h-[500px] lg:min-h-[540px] w-full overflow-hidden rounded-2xl">
               <img
-                src={IMAGES.heroDriver}
-                alt="Batu Sürücü Kursu Direksiyon Dersi"
-                width={1600}
-                height={1000}
+                src={IMAGES.heroCampus}
+                alt="Batu Sürücü Kursu Eğitim Kampüsü ve Araç Filosu"
+                width={1920}
+                height={1280}
                 fetchPriority="high"
                 className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
-              <img
-                src={LOGO.md}
-                alt="Batu Sürücü Kursu"
-                className="absolute top-4 left-4 h-9 w-auto drop-shadow-md"
-              />
-              <div className="absolute right-3 bottom-3 left-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-ink-900/85 p-3 backdrop-blur-md">
-                <div className="flex items-center gap-2 text-xs font-semibold">
-                  <span className="size-2 rounded-full bg-signal-green animate-pulse" />
-                  <span>2024 Model Çift Pedallı Araçlar</span>
+              {/* Kontrast degrade katmanları */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/95 via-ink-950/25 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/45 via-transparent to-transparent" />
+
+              {/* Logo — Görsel Üzerinde Sağ Üstte */}
+              <div className="absolute top-4 right-4 sm:top-5 sm:right-5 flex items-center gap-2 rounded-2xl border border-white/20 bg-ink-950/85 px-4 py-2.5 backdrop-blur-md shadow-2xl">
+                <img
+                  src={LOGO.md}
+                  srcSet={`${LOGO.md} 560w, ${LOGO.lg} 1200w`}
+                  sizes="200px"
+                  alt="Batu Sürücü Kursu"
+                  className="h-11 sm:h-13 w-auto drop-shadow-md"
+                />
+              </div>
+
+              {/* Sol Üst Durum Rozeti */}
+              <div className="absolute top-4 left-4 sm:top-5 sm:left-5 flex items-center gap-2 rounded-xl border border-white/15 bg-ink-950/75 px-3 py-1.5 text-xs font-semibold text-white/90 backdrop-blur-md">
+                <span className="size-2 rounded-full bg-signal-green animate-pulse" />
+                <span>MEB Onaylı Kurs</span>
+              </div>
+
+              {/* Alt Geniş Bilgi Çubuğu */}
+              <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:bottom-4 sm:left-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink-900/90 p-3.5 sm:p-4 backdrop-blur-xl">
+                <div className="flex items-center gap-3">
+                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-500/20 text-brand-400">
+                    <Car className="size-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white">2024 Model Çift Pedallı Eğitim Filosu</h4>
+                    <p className="text-xs text-white/60">Birebir Direksiyon Dersi · Özel Çalışma Parkuru</p>
+                  </div>
                 </div>
-                <span className="rounded-md bg-amber-brand/20 px-2 py-0.5 text-[11px] font-bold text-amber-brand">
-                  Birebir Direksiyon Dersi
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="rounded-lg bg-amber-brand/20 px-3 py-1 text-xs font-bold text-amber-brand">
+                    {SITE.city}
+                  </span>
+                  <span className="hidden rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold text-white/80 sm:inline-block">
+                    Klima & Çift Ayna
+                  </span>
+                </div>
               </div>
             </div>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ ...softSpring, delay: 0.3 }} className="w-full">
-            <SampleQuestion />
           </motion.div>
         </div>
       </div>
@@ -383,6 +405,20 @@ function ExamFeature() {
           </motion.li>
         ))}
       </motion.ul>
+      <Reveal className="mt-6">
+        <div className="surface flex flex-col items-center justify-between gap-6 p-6 sm:p-8 lg:flex-row">
+          <div className="flex flex-col gap-2">
+            <span className="eyebrow w-fit"><Sparkles className="size-3.5 text-amber-brand" /> Canlı Soru Deneyimi</span>
+            <h3 className="text-xl font-bold sm:text-2xl">Hemen bir MEB çıkmış soru çöz</h3>
+            <p className="max-w-xl text-sm leading-relaxed text-white/60">
+              Gerçek sınav formatında hazırlanmış sorularımızın kalitesini test et. Şıkkını seç, anında mevzuat açıklamalı cevabı gör.
+            </p>
+          </div>
+          <div className="w-full max-w-sm shrink-0">
+            <SampleQuestion />
+          </div>
+        </div>
+      </Reveal>
       <Reveal className="mt-4">
         <a
           href={MEB_LINKS.deneme}
