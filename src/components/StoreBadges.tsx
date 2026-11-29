@@ -163,12 +163,13 @@ export function StoreBadges({ className }: { className?: string }) {
           <div className="mt-5 flex flex-col gap-3 text-xs leading-relaxed text-white/80">
             {activeTab === "ios" ? (
               <ol className="flex flex-col gap-2.5">
-                <li className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5">
+                <li className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5">
                   <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-amber-brand/20 font-bold text-amber-brand text-xs">
                     1
                   </span>
-                  <div className="flex-1">
-                    Safari'de alt çubuktaki <b className="text-white">Paylaş</b> (<Share className="inline size-3.5 text-amber-brand" />) simgesine dokunun.
+                  <div className="flex-1 leading-normal">
+                    <b className="text-white">Chrome kullanıyorsanız:</b> Adres çubuğundaki <b className="text-white">Paylaş</b> (<Share className="inline size-3.5 text-amber-brand" />) veya sağ alttaki <b className="text-white">üç noktaya (•••)</b> dokunun.<br />
+                    <b className="text-white">Safari kullanıyorsanız:</b> Alt ortadaki <b className="text-white">Paylaş</b> (<Share className="inline size-3.5 text-amber-brand" />) simgesine dokunun.
                   </div>
                 </li>
                 <li className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5">
@@ -176,7 +177,7 @@ export function StoreBadges({ className }: { className?: string }) {
                     2
                   </span>
                   <div className="flex-1">
-                    Menüyü kaydırıp <b className="text-white">Ana Ekrana Ekle</b> (<SquarePlus className="inline size-3.5 text-amber-brand" />) seçeneğini seçin.
+                    Açılan menüde aşağı kaydırıp <b className="text-white">"Ana Ekrana Ekle"</b> (<SquarePlus className="inline size-3.5 text-amber-brand" />) seçeneğine dokunun.
                   </div>
                 </li>
                 <li className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5">
@@ -184,7 +185,7 @@ export function StoreBadges({ className }: { className?: string }) {
                     3
                   </span>
                   <div className="flex-1">
-                    Sağ üstteki <b className="text-white">Ekle</b> butonuna dokunun. Uygulama ana ekranınıza kurulacaktır!
+                    Sağ üst köşedeki <b className="text-white">"Ekle"</b> butonuna dokunun. Batu Kurs uygulamanız ana ekranda hazır!
                   </div>
                 </li>
               </ol>
