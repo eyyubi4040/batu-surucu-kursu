@@ -41,7 +41,7 @@ export const adab2Questions: Question[] = [
   {
     id: "ae-004",
     category: "adab",
-    text: "Arkadan gelen bir sürücü çok yakın takip ederek sürekli selektör yapıyor ve korna çalıyor. Bu durumda sürücünün aşağıdakilerden hangisini yapması doğrudur?",
+    text: "Şekildeki güvenli takip mesafesi (2 saniye / 88-89 kuralı) kuralına uymayıp arkadan selektör ve kornayla taciz eden sürücüye karşı ne yapılması doğrudur?",
     options: [
       "Tepki vermeden sakinliğini koruyup uygun olduğunda güvenli şekilde yol vermesi",
       "Ani fren yaparak arkadaki sürücüyü uyarması",
@@ -49,7 +49,8 @@ export const adab2Questions: Question[] = [
       "El kol hareketleriyle tepkisini göstermesi",
     ],
     answer: 0,
-    explanation: "Agresif sürücüye karşılık vermek çatışmayı ve kaza riskini büyütür; sakin kalıp güvenli bir anda yol vermek en doğru davranıştır.",
+    explanation: "Agresif sürücüye karşılık vermek çatışmayı ve kaza riskini büyütür; güvenli takip mesafesini korumak, sakin kalıp güvenli bir anda yol vermek en doğru davranıştır.",
+    visual: "adab-takip-mesafesi",
     year: 2021,
   },
   {

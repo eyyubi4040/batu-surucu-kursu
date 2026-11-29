@@ -51,6 +51,54 @@ export const SIGN_KEYS = [
 
 export type SignKey = (typeof SIGN_KEYS)[number];
 
+export const VISUAL_KEYS = [
+  ...SIGN_KEYS,
+  // Gösterge Paneli İkaz Işıkları & Araç Tekniği
+  "gosterge-yag",
+  "gosterge-sarj",
+  "gosterge-hararet",
+  "gosterge-fren",
+  "gosterge-motor",
+  "gosterge-lastik",
+  "gosterge-kizdirma",
+  "gosterge-yakit",
+  "gosterge-uzun-far",
+  "gosterge-kisa-far",
+  "gosterge-sis",
+  "gosterge-rezistans",
+  "gosterge-abs",
+  "sema-motor-zamanlari",
+  "sema-aku-kutup",
+  "sema-lastik-asinma",
+  "sema-yag-cubugu",
+  // İlk Yardım Pozisyonları & Hayat Kurtarma Manevraları
+  "pozisyon-koma",
+  "pozisyon-sok",
+  "pozisyon-gogus",
+  "pozisyon-bas-cene",
+  "pozisyon-omurilik",
+  "manevra-rentek",
+  "manevra-heimlich",
+  "uygulama-turnike",
+  "uygulama-kalp-masaji",
+  "uygulama-ucgen-sargi",
+  // Trafik & Kavşaklar & Polis & Yol Çizgileri
+  "kavsak-kontrolsuz",
+  "kavsak-ananyol-tali",
+  "kavsak-gecis-ustunlugu",
+  "kavsak-donel",
+  "polis-dur",
+  "polis-gec",
+  "polis-gece-dur",
+  "yol-cizgisi-kesik",
+  // Trafik Adabı
+  "adab-fermuar",
+  "adab-yaya-saygi",
+  "adab-takip-mesafesi",
+] as const;
+
+export type VisualKey = (typeof VISUAL_KEYS)[number];
+
 export interface Question {
   /** Benzersiz kimlik. Örn: "tr-001", "iy-014", "mt-007", "ad-003" */
   id: string;
@@ -63,8 +111,9 @@ export interface Question {
   answer: 0 | 1 | 2 | 3;
   /** Kısa, öğretici çözüm açıklaması (1-2 cümle) */
   explanation: string;
-  /** Opsiyonel trafik işareti görseli */
+  /** Trafik işareti veya sınav görseli (geriye uyumluluk için sign de desteklenir) */
   sign?: SignKey;
+  visual?: VisualKey;
   /** Sorunun sorulduğu e-sınav dönemi (yıl) */
   year?: number;
 }

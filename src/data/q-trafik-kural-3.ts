@@ -49,11 +49,17 @@ export const trafikKural3Questions: Question[] = [
   {
     id: "tm-006",
     category: "trafik",
-    text: "Yayaların ve araç kullananların diğer yaya ve araç kullananlara göre yolu kullanma sırasındaki öncelik hakkına ne ad verilir?",
-    options: ["Geçiş üstünlüğü", "Geçiş hakkı", "Kavşak hakkı", "Seyir üstünlüğü"],
+    text: "Şekildeki gibi kollarını iki yana açmış olan trafik polisinin işareti hangi anlama gelir?",
+    options: [
+      "Bütün yönlerdeki trafiğe DUR",
+      "Kollar istikametindeki trafiğe GEÇ, ön ve arka cephedeki trafiğe DUR",
+      "Yolun tamamen trafiğe kapalı olduğunu",
+      "Hızlanma işareti olduğunu",
+    ],
     answer: 1,
-    explanation: "Yolu kullanırken araçların veya yayaların birbirlerine göre sahip olduğu öncelik sırasına geçiş hakkı denir.",
-    year: 2021,
+    explanation: "Trafik polisinin kollarını iki yana açması (veya kollarını indirmesi), kolların baktığı istikametteki araçlara yolun açık (GEÇ), ön ve arka cephesindeki araçlara ise kapalı (DUR) olduğunu bildirir.",
+    visual: "polis-gec",
+    year: 2024,
   },
   {
     id: "tm-007",

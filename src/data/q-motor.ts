@@ -18,10 +18,11 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-002",
     category: "motor",
-    text: "Dört zamanlı bir motorda iş (güç) elde edilen zaman hangisidir?",
+    text: "Şekildeki 4 zamanlı motor çalışma şemasında, silindir içinde bujinin kıvılcım çakmasıyla güç üretilen (iş) zamanı hangisidir?",
     options: ["Ateşleme (iş) zamanı", "Emme zamanı", "Sıkıştırma zamanı", "Egzoz zamanı"],
     answer: 0,
     explanation: "Yanma sonucu oluşan basınç pistonu aşağı iterek iş zamanında güç üretir; diğer üç zaman bu güçle gerçekleşir.",
+    visual: "sema-motor-zamanlari",
     year: 2021,
   },
   {
@@ -73,7 +74,7 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-007",
     category: "motor",
-    text: "Motor çalışırken hararet göstergesi aşırı yükselirse sürücünün ilk yapması gereken nedir?",
+    text: "Seyir hâlindeyken gösterge panelinde şekildeki kırmızı ikaz lambası yanarsa sürücünün derhâl yapması gereken nedir?",
     options: [
       "Güvenli bir yerde durup motorun soğumasını beklemek",
       "Radyatör kapağını hemen açıp soğuk su eklemek",
@@ -82,6 +83,7 @@ export const motorQuestions: Question[] = [
     ],
     answer: 0,
     explanation: "Hararet durumunda araç güvenli yerde durdurulmalı, motor soğumadan radyatör kapağı açılmamalıdır; aksi hâlde kaynar su yanıklara neden olur.",
+    visual: "gosterge-hararet",
     year: 2022,
   },
   {
@@ -115,29 +117,31 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-010",
     category: "motor",
-    text: "Motor yağ seviyesinin doğru ölçülebilmesi için hangisine dikkat edilmelidir?",
+    text: "Şekildeki motor yağ çubuğu kontrolünde ideal motor yağı seviyesinin nerede olması gerekir?",
     options: [
       "Araç eğimli bir yerde ve motor çalışırken ölçülmelidir",
-      "Araç düz zeminde, motor durdurulduktan bir süre sonra ölçülmelidir",
+      "Araç düz zeminde, iki çizgi (MIN ve MAX) arasında olmalıdır",
       "Motor yüksek devirde çalışırken ölçülmelidir",
       "Yağ çubuğu silinmeden ölçülmelidir",
     ],
     answer: 1,
-    explanation: "Yağ ölçümü düz zeminde, motor durdurulup yağın karterde toplanması beklendikten sonra yağ çubuğu silinerek yapılır.",
+    explanation: "Yağ ölçümü düz zeminde, motor durdurulup yağın karterde toplanması beklendikten sonra yağ çubuğu silinerek yapılır; seviye MIN ile MAX arasında olmalıdır.",
+    visual: "sema-yag-cubugu",
     year: 2020,
   },
   {
     id: "mt-011",
     category: "motor",
-    text: "Seyir hâlinde yağ basıncı ikaz lambası yanarsa ne yapılmalıdır?",
+    text: "Seyir hâlindeyken gösterge panelinde şekildeki yağ basıncı ikaz lambası yanarsa ne yapılmalıdır?",
     options: [
       "Lamba sönene kadar hızlanılmalıdır",
       "Yola devam edilip ilk bakımda kontrol ettirilmelidir",
-      "Motor hemen durdurulmalı ve yağ seviyesi kontrol edilmelidir",
+      "Trafiği aksatmadan derhâl durulmalı, motor kapatılmalı ve yağ seviyesi kontrol edilmelidir",
       "Vites küçültülerek yola devam edilmelidir",
     ],
     answer: 2,
     explanation: "Yağ basıncı lambası yağlamanın yetersiz olduğunu gösterir; motor çalışmaya devam ederse ciddi hasar (motor sarması) oluşur.",
+    visual: "gosterge-yag",
     year: 2024,
   },
   {
@@ -203,29 +207,31 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-017",
     category: "motor",
-    text: "Motor çalışırken şarj ikaz lambasının yanması neyi gösterir?",
+    text: "Motor çalışırken gösterge tablosunda şekildeki akü / şarj sistemi ikaz lambasının yanması neyi gösterir?",
     options: [
       "Yakıtın azaldığını",
       "Motor yağının azaldığını",
-      "Aküye şarj yapılmadığını",
+      "Alternatörün aküyü şarj etmediğini / şarj sisteminde arıza olduğunu",
       "Fren balatalarının aşındığını",
     ],
     answer: 2,
     explanation: "Şarj ikaz lambası motor çalışırken yanıyorsa alternatör aküyü şarj etmiyordur; vantilatör kayışı kopmuş veya gevşemiş olabilir.",
+    visual: "gosterge-sarj",
     year: 2024,
   },
   {
     id: "mt-018",
     category: "motor",
-    text: "Akü kutup başlarında oksitlenme oluşmaması için ne yapılmalıdır?",
+    text: "Şekildeki akü kutup başları şemasına göre, kutup başlarında oksitlenme oluşmaması için ne yapılmalıdır?",
     options: [
       "Kutup başları suyla yıkanmalıdır",
       "Kutup başlarına motor yağı sürülmelidir",
       "Kutup başları boyanmalıdır",
-      "Kutup başları temizlenip ince bir tabaka gres yağı sürülmelidir",
+      "Kutup başları temizlenip ince bir tabaka gres yağı (vazelin) sürülmelidir",
     ],
     answer: 3,
-    explanation: "Temizlenen kutup başlarına ince gres yağı (vazelin) sürülmesi oksitlenmeyi önler ve iyi temas sağlar.",
+    explanation: "Temizlenen kutup başlarına ince gres yağı (vazelin) sürülmesi oksitlenmeyi önler ve iyi temas sağlar. Sökerken önce (-) eksi kutup sökülür.",
+    visual: "sema-aku-kutup",
     year: 2019,
   },
   {
@@ -291,7 +297,7 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-024",
     category: "motor",
-    text: "ABS (Kilitlenme Önleyici Fren Sistemi) aşağıdakilerden hangisini sağlar?",
+    text: "Gösterge panelinde şekildeki sarı ikaz lambasıyla belirtilen ABS (Kilitlenme Önleyici Fren Sistemi) aşağıdakilerden hangisini sağlar?",
     options: [
       "Aracın daha hızlı ivmelenmesini",
       "Ani frenlemede tekerleklerin kilitlenmesini önleyerek direksiyon hâkimiyetinin korunmasını",
@@ -300,6 +306,7 @@ export const motorQuestions: Question[] = [
     ],
     answer: 1,
     explanation: "ABS ani frenlemede tekerleklerin kilitlenmesini engeller; böylece sürücü fren yaparken direksiyonla manevra yapabilir.",
+    visual: "gosterge-abs",
     year: 2022,
   },
   {
@@ -347,15 +354,16 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-028",
     category: "motor",
-    text: "Ön lastiklerin iç veya dış kenarlarından düzensiz aşınması genellikle neyi gösterir?",
+    text: "Şekildeki lastik taban aşınması şemasına göre, lastiğin kenarlarından veya ön lastiklerin tek bir kenardan aşınması genellikle neyi gösterir?",
     options: [
-      "Rot ayarının bozuk olduğunu",
+      "Rot ayarının bozuk olduğunu veya lastik hava basıncının düşük olduğunu",
       "Akünün zayıf olduğunu",
       "Motor yağının azaldığını",
       "Hava filtresinin kirli olduğunu",
     ],
     answer: 0,
-    explanation: "Lastiklerin bir kenardan aşınması ön düzen (rot) ayarının bozuk olduğunu gösterir; ayar yaptırılmalıdır.",
+    explanation: "Lastiklerin bir kenardan aşınması ön düzen (rot) ayarının bozuk olduğunu; her iki kenardan aşınması ise düşük hava basıncını gösterir.",
+    visual: "sema-lastik-asinma",
     year: 2020,
   },
   {
@@ -379,7 +387,7 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-031",
     category: "motor",
-    text: "Lastik hava basıncının normalden düşük olması aşağıdakilerden hangisine neden olur?",
+    text: "Gösterge panelinde şekildeki sarı renkli lastik ikaz lambasının yanması ve lastik hava basıncının normalden düşük olması neye neden olur?",
     options: [
       "Yakıt tüketiminin azalmasına",
       "Yakıt tüketiminin artmasına ve lastiğin kenarlardan aşınmasına",
@@ -388,6 +396,7 @@ export const motorQuestions: Question[] = [
     ],
     answer: 1,
     explanation: "Düşük basınçta lastiğin yola temas yüzeyi artar; yuvarlanma direnci yükselir, yakıt tüketimi artar ve lastik kenarlardan aşınır.",
+    visual: "gosterge-lastik",
     year: 2022,
   },
   {
@@ -449,15 +458,16 @@ export const motorQuestions: Question[] = [
   {
     id: "mt-036",
     category: "motor",
-    text: "Gece, karşıdan gelen araç yaklaşırken uzun huzmeli farlar yerine hangi farlar yakılmalıdır?",
+    text: "Gece karşıdan gelen araç yaklaşırken uzun huzmeli farlar yerine şekildeki yeşil sembolle gösterilen hangi farlar yakılmalıdır?",
     options: [
       "Sis farları",
       "Park lambaları",
       "Dörtlü flaşörler",
-      "Kısa huzmeli farlar",
+      "Kısa huzmeli farlar (25 metre)",
     ],
     answer: 3,
-    explanation: "Karşı yönden gelen sürücünün gözünü kamaştırmamak için uzun huzmeli farlar kısa huzmeli farlara çevrilmelidir.",
+    explanation: "Karşı yönden gelen sürücünün gözünü kamaştırmamak için uzun huzmeli farlar kısa huzmeli farlara (25 m aydınlatma) çevrilmelidir.",
+    visual: "gosterge-kisa-far",
     year: 2022,
   },
 ];

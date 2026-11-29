@@ -74,7 +74,7 @@ export const ilkYardim3Questions: Question[] = [
   {
     id: "iz-006",
     category: "ilkyardim",
-    text: "Delici göğüs yaralanması olan bir kazazedenin yaralanan bölgesine ilk yardımda aşağıdakilerden hangisi uygulanır?",
+    text: "Şekildeki yarı oturur pozisyona (45°) getirilen ve delici göğüs yaralanması olan bir kazazedenin yaralanan bölgesine ilk yardımda hangisi uygulanır?",
     options: [
       "Yaraya batan delici cisim hemen çekilip çıkarılır.",
       "Yara üzeri tamamen açık bırakılarak bol hava alması sağlanır.",
@@ -82,7 +82,8 @@ export const ilkYardim3Questions: Question[] = [
       "Yaranın içi antiseptik solüsyonla yıkanarak sıkıca dikilir.",
     ],
     answer: 2,
-    explanation: "Delici göğüs yaralanmalarında nefes verirken göğüs içi havanın çıkmasını sağlayan, nefes alırken ise içeri hava girişini engelleyen tek yönlü valf oluşturacak şekilde örtünün üç tarafı kapatılır, bir tarafı açık bırakılır.",
+    explanation: "Delici göğüs yaralanmalarında hasta yarı oturur (45°) pozisyona getirilir ve nefes verirken göğüs içi havanın çıkmasını sağlayan, nefes alırken hava girişini engelleyen üç tarafı kapalı tek yönlü valf pansumanı uygulanır.",
+    visual: "pozisyon-gogus",
     year: 2025,
   },
   {

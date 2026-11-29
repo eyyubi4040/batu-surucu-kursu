@@ -130,7 +130,7 @@ export const motor2Questions: Question[] = [
   {
     id: "mu-010",
     category: "motor",
-    text: "Dizel motorlu araçların gösterge tablosundaki 'ön ısıtma (kızdırma) bujisi' ikaz lambası yandığında sürücü ne yapmalıdır?",
+    text: "Dizel motorlu araçların gösterge tablosundaki şekildeki 'ön ısıtma (kızdırma) bujisi' ikaz lambası yandığında sürücü ne yapmalıdır?",
     options: [
       "Derhâl el frenini çekmelidir",
       "İkaz lambasının sönmesini beklemeli, söndükten sonra marşa basmalıdır",
@@ -139,6 +139,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Kızdırma bujisi yanma odasını ısıtır; göstergedeki sarı spiral simgesi söndüğünde silindir içi gerekli sıcaklığa ulaşmış olur ve marşa basılır.",
+    visual: "gosterge-kizdirma",
     year: 2022,
   },
   {
@@ -326,7 +327,7 @@ export const motor2Questions: Question[] = [
   {
     id: "mu-024",
     category: "motor",
-    text: "El freni çekili vaziyette unutularak araçla yola devam edilirse aşağıdakilerden hangisi gerçekleşir?",
+    text: "Gösterge panelinde şekildeki kırmızı fren/el freni ikaz lambası yanarken araçla yola devam edilirse ne gerçekleşir?",
     options: [
       "Motor yağı sıcaklığı aniden düşer",
       "Arka fren balataları aşırı sürtünmeden ısınıp yanar ve fren tutmaz hâle gelir",
@@ -335,6 +336,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "El freni çekili sürüşte balatalar kampanaya veya diske sürekli sürter; aşırı ısı balata yüzeyini yakarak fren performansını sıfırlar ve yakıt tüketimini artırır.",
+    visual: "gosterge-fren",
     year: 2022,
   },
   {
@@ -466,7 +468,7 @@ export const motor2Questions: Question[] = [
   {
     id: "mu-034",
     category: "motor",
-    text: "Aracın gösterge panelinde yer alan sarı motor arıza lambasının (Check Engine) seyir hâlinde yanması neyi bildirir?",
+    text: "Aracın gösterge panelinde yer alan şekildeki sarı motor arıza lambasının (Check Engine) seyir hâlinde yanması neyi bildirir?",
     options: [
       "Silecek suyunun tükendiğini",
       "Lastiklerin hava basıncının fazla olduğunu",
@@ -475,12 +477,13 @@ export const motor2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Motor arıza lambası, sensörler ve elektronik kontrol ünitesi (ECU) tarafından motor ve emisyon sistemlerinde bir uygunsuzluk tespit edildiğinde sürücüyü uyarır.",
+    visual: "gosterge-motor",
     year: 2023,
   },
   {
     id: "mu-035",
     category: "motor",
-    text: "Seyir hâlindeyken gösterge tablosundaki kırmızı yağ basıncı ikaz lambası yanarsa sürücünün derhâl ne yapması gerekir?",
+    text: "Seyir hâlindeyken gösterge tablosundaki şekildeki kırmızı yağ basıncı ikaz lambası yanarsa sürücünün derhâl ne yapması gerekir?",
     options: [
       "Trafiği tehlikeye düşürmeden derhâl durup motoru kapatmak",
       "Vitesi boşa alıp yüksek hızla yola devam etmek",
@@ -489,6 +492,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 0,
     explanation: "Yağ basıncı lambası yanarken motor çalıştırılırsa yağlama yapılamaz ve saniyeler içinde piston ve yataklar kilitlenerek motor kullanılamaz hâle gelir.",
+    visual: "gosterge-yag",
     year: 2022,
   },
   {
@@ -634,7 +638,7 @@ export const motor2Questions: Question[] = [
   {
     id: "mu-046",
     category: "motor",
-    text: "Seyir hâlindeyken gösterge panelinde sarı renkli 'ABS' ikaz lambasının yanması ne anlama gelir?",
+    text: "Seyir hâlindeyken gösterge panelinde şekildeki sarı renkli 'ABS' ikaz lambasının yanması ne anlama gelir?",
     options: [
       "Aracın tüm tekerleklerinin kilitlendiğini ve frenlerin tutmayacağını",
       "ABS sisteminde arıza olduğunu, ancak standart hidrolik frenin çalışmayı sürdürdüğünü",
@@ -643,6 +647,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "ABS lambası yandığında kilitlenme önleyici elektronik destek devre dışıdır; aracın klasik hidrolik freni çalışmaya devam eder fakat ani frenlemede kızaklama riski doğar.",
+    visual: "gosterge-abs",
     year: 2025,
   },
   {

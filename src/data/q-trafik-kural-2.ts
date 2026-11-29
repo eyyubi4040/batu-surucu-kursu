@@ -250,10 +250,11 @@ export const trafikKural2Questions: Question[] = [
   {
     id: "tl-020",
     category: "trafik",
-    text: "Kırmızı ışıkta beklemek, trafik polisinin dur emrine uymak veya kaza sebebiyle yolun kapanması nedeniyle aracın durdurulması hangi kavramla ifade edilir?",
+    text: "Şekildeki kol işaretini veren trafik polisinin emrine uymak, kırmızı ışıkta beklemek veya kaza sebebiyle aracın zorunlu olarak durdurulması hangi kavramla ifade edilir?",
     options: ["Duraklama", "Durma", "Park etme", "Geçici bekleme"],
     answer: 1,
-    explanation: "Trafik zorunlulukları, yetkili memurun işareti veya kırmızı ışık gibi mecburi hallerde aracın durdurulması 'durma' olarak adlandırılır.",
+    explanation: "Trafik polisinin kolu havada işareti 'bütün yönlere DUR' anlamına gelir. Trafik zorunlulukları veya kırmızı ışıkta aracın durdurulması 'durma' olarak adlandırılır.",
+    visual: "polis-dur",
     year: 2022,
   },
   {

@@ -102,15 +102,16 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-008",
     category: "ilkyardim",
-    text: "Yetişkinde kalp masajı uygulanırken göğüs kemiği ne kadar aşağı bastırılmalıdır?",
+    text: "Şekildeki temel yaşam desteği şemasına göre, yetişkinde kalp masajı kollar dirsekten bükülmeden 90° dik açıyla uygulanırken göğüs kemiği ne kadar aşağı bastırılmalıdır?",
     options: [
       "1-2 cm",
-      "5-6 cm",
+      "5-6 cm (yetişkin)",
       "2-3 cm",
       "8-10 cm",
     ],
     answer: 1,
-    explanation: "Yetişkinde etkili bir kalp masajı için göğüs kemiği 5-6 cm aşağı inecek şekilde bası yapılmalıdır.",
+    explanation: "Yetişkinde etkili bir kalp masajı için göğüs kemiği 5-6 cm aşağı inecek şekilde, dakikada 100-120 bası hızında ve 90° dik açıyla yapılmalıdır.",
+    visual: "uygulama-kalp-masaji",
     year: 2022,
   },
   {
@@ -186,15 +187,16 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-014",
     category: "ilkyardim",
-    text: "Bilinci kapalı kazazedede hava yolunu açmak için hangi yöntem uygulanır?",
+    text: "Şekilde gösterilen 'baş-çene pozisyonu' bilinci kapalı kazazedede hangi temel amaçla uygulanır?",
     options: [
-      "Baş geri – çene yukarı pozisyonu verilir.",
-      "Başın altına yüksek bir yastık konur.",
-      "Baş göğse doğru eğilir.",
-      "Kazazede yüzüstü yatırılır.",
+      "Hava yolunu açarak dilin soluk borusunu tıkamasını önlemek için",
+      "Başın altına yüksek bir yastık koyarak kanamayı durdurmak için",
+      "Göz bebeklerini incelemek için",
+      "Kazazedeyi yüzüstü çevirmek için",
     ],
     answer: 0,
-    explanation: "Baş geri – çene yukarı pozisyonu, dilin geriye kaçarak hava yolunu tıkamasını önler ve hava yolunu açar.",
+    explanation: "Baş geri – çene yukarı pozisyonu, dilin geriye kaçarak hava yolunu tıkamasını önler ve soluk yolunun açılmasını sağlar.",
+    visual: "pozisyon-bas-cene",
     year: 2024,
   },
   {
@@ -214,15 +216,16 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-016",
     category: "ilkyardim",
-    text: "Bilinci açık, konuşamayan ve öksüremeyen yetişkinde tam hava yolu tıkanıklığında hangi uygulama yapılır?",
+    text: "Şekilde gösterilen ve tam hava yolu tıkanıklığında karına arkadan sert yukarı-içe bası yapılarak uygulanan hayat kurtarma manevrası hangisidir?",
     options: [
-      "Koma pozisyonu verilir.",
-      "Heimlich manevrası uygulanır.",
-      "Şok pozisyonu verilir.",
-      "Ağızdan ağıza suni solunum yapılır.",
+      "Koma pozisyonu",
+      "Heimlich manevrası",
+      "Şok pozisyonu",
+      "Rentek manevrası",
     ],
     answer: 1,
     explanation: "Tam tıkanıklıkta kişinin arkasına geçilerek göbek ile göğüs kemiği arasına karın basısı (Heimlich manevrası) uygulanır.",
+    visual: "manevra-heimlich",
     year: 2023,
   },
   {
@@ -284,15 +287,16 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-021",
     category: "ilkyardim",
-    text: "Turnike uygulandıktan sonra aşağıdakilerden hangisi mutlaka yapılmalıdır?",
+    text: "Şekildeki turnike uygulaması yapıldıktan sonra aşağıdakilerden hangisi mutlaka yapılmalıdır?",
     options: [
       "Turnikenin üzeri kalın bir örtüyle kapatılmalıdır.",
       "Turnike ince bir ip veya tel ile sıkılmalıdır.",
-      "Turnikenin uygulandığı saat not edilmelidir.",
+      "Turnikenin uygulandığı saat not edilmeli ve görünür olmalıdır.",
       "Yaralıya bol su içirilmelidir.",
     ],
     answer: 2,
     explanation: "Turnike uygulama saati görünür şekilde not edilmeli ve turnike açıkta bırakılmalıdır; bu bilgi sağlık ekibi için hayatidir.",
+    visual: "uygulama-turnike",
     year: 2021,
   },
   {
@@ -340,15 +344,16 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-025",
     category: "ilkyardim",
-    text: "Şoktaki bir kazazedeye verilecek şok pozisyonu nasıldır?",
+    text: "Şekilde gösterilen ve kazazedenin ayaklarının yaklaşık 30 cm yükseltildiği hasta pozisyonu aşağıdakilerden hangisidir?",
     options: [
-      "Yüzüstü yatırılıp başı yana çevrilir.",
-      "Oturur pozisyonda sırtı desteklenir.",
-      "Sırt üstü yatırılıp ayakları yaklaşık 30 cm yükseltilir.",
-      "Yan yatırılıp dizleri karnına çekilir.",
+      "Yarı yüzükoyun koma pozisyonu",
+      "Yarı oturur pozisyon",
+      "Şok pozisyonu",
+      "Rentek manevrası",
     ],
     answer: 2,
-    explanation: "Şok pozisyonunda kazazede sırt üstü yatırılır, ayakları 30 cm kaldırılır ve üzeri örtülerek ısı kaybı önlenir.",
+    explanation: "Şok pozisyonunda kazazede sırt üstü yatırılır, ayakları 30 cm kaldırılır ve üzeri örtülerek ısı kaybı önlenir; beyne kan akışı desteklenir.",
+    visual: "pozisyon-sok",
     year: 2025,
   },
   {
@@ -424,7 +429,7 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-031",
     category: "ilkyardim",
-    text: "Kırıklarda yapılan tespit (atel) uygulamasında hangisi doğrudur?",
+    text: "Şekildeki kol kırığı tespitinde kullanılan üçgen sargı bezi (kol askısı) uygulamasıyla ilgili hangisi doğrudur?",
     options: [
       "Tespit yalnızca kırık bölgenin üzerine yapılır.",
       "Tespitten önce kırık kemik yerine oturtulur.",
@@ -433,6 +438,7 @@ export const ilkYardimQuestions: Question[] = [
     ],
     answer: 3,
     explanation: "Kırık bölgenin hareketsiz kalması için tespit, kırığın bir alt ve bir üst eklemini içine alacak şekilde yapılır.",
+    visual: "uygulama-ucgen-sargi",
     year: 2024,
   },
   {
@@ -508,21 +514,22 @@ export const ilkYardimQuestions: Question[] = [
   {
     id: "iy-037",
     category: "ilkyardim",
-    text: "Omurga yaralanması şüphesi olan kazazedenin hareket ettirilmesi gerekiyorsa hangisine dikkat edilmelidir?",
+    text: "Şekildeki sedye sabitleme şemasına göre, omurga yaralanması şüphesi olan kazazedenin taşınmasında hangisine dikkat edilmelidir?",
     options: [
       "Kazazede oturtularak taşınmalıdır.",
       "Başı göğsüne doğru bükülmelidir.",
-      "Baş – boyun – gövde ekseni bozulmadan hareket ettirilmelidir.",
+      "Baş – boyun – gövde ekseni sert sedyede bozulmadan düz hareket ettirilmelidir.",
       "Kazazede kollarından çekilerek taşınmalıdır.",
     ],
     answer: 2,
-    explanation: "Omurga yaralanmalarında omuriliğin zarar görmemesi için baş-boyun-gövde ekseni tek parça hâlinde korunarak hareket ettirilir.",
+    explanation: "Omurga yaralanmalarında omuriliğin zarar görmemesi ve felç oluşmaması için baş-boyun-gövde ekseni tek parça hâlinde korunarak sert sedyede taşınır.",
+    visual: "pozisyon-omurilik",
     year: 2020,
   },
   {
     id: "iy-038",
     category: "ilkyardim",
-    text: "Rentek manevrası hangi amaçla uygulanır?",
+    text: "Şekilde gösterilen ve yaralının kaza yapmış araç içinden çıkarılmasında uygulanan Rentek manevrası hangi amaçla uygulanır?",
     options: [
       "Kaza yapmış araç içindeki yaralıyı, hayati tehlike varsa omurga eksenini koruyarak araçtan çıkarmak için",
       "Bebeklerde hava yolu tıkanıklığını gidermek için",
@@ -531,12 +538,13 @@ export const ilkYardimQuestions: Question[] = [
     ],
     answer: 0,
     explanation: "Rentek manevrası, araç içinde hayati tehlike altındaki ve omurga yaralanması şüphesi olan kazazedenin baş-boyun-gövde ekseni korunarak çıkarılmasıdır.",
+    visual: "manevra-rentek",
     year: 2024,
   },
   {
     id: "iy-039",
     category: "ilkyardim",
-    text: "Koma (derlenme) pozisyonu hangi kazazedeye verilir?",
+    text: "Şekilde gösterilen yarı yüzükoyun yan yatış (koma / derlenme) pozisyonu hangi kazazedeye verilir?",
     options: [
       "Bilinci açık, kolu kırık olan kazazedeye",
       "Solunumu ve nabzı olmayan kazazedeye",
@@ -544,7 +552,8 @@ export const ilkYardimQuestions: Question[] = [
       "Bilinci kapalı ancak solunumu olan kazazedeye",
     ],
     answer: 3,
-    explanation: "Koma pozisyonu, bilinci kapalı fakat solunumu olan ve omurga yaralanması şüphesi bulunmayan kazazedeye verilir.",
+    explanation: "Koma pozisyonu, bilinci kapalı fakat solunumu olan ve omurga yaralanması şüphesi bulunmayan kazazedeye verilir; dilin soluk borusunu tıkamasını engeller.",
+    visual: "pozisyon-koma",
     year: 2021,
   },
   {

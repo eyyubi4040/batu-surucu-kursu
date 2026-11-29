@@ -36,7 +36,7 @@ export const adabQuestions: Question[] = [
   {
     id: "ad-004",
     category: "adab",
-    text: "Yaya geçidine yaklaşan bir sürücü, geçitte karşıya geçmek için bekleyen yaşlı bir yayayı görüyor. Sürücünün bu durumda ne yapması doğrudur?",
+    text: "Şekildeki yaya geçidine yaklaşan bir sürücü, geçitte karşıya geçmek için bekleyen yayayı görüyor. Sürücünün bu durumda ne yapması trafik adabına en uygundur?",
     options: [
       "Korna çalarak yayayı uyarıp geçmesi",
       "Yavaşlayıp durarak yayanın güvenle geçmesini beklemesi",
@@ -44,7 +44,8 @@ export const adabQuestions: Question[] = [
       "Selektör yaparak yayaya beklemesini işaret etmesi",
     ],
     answer: 1,
-    explanation: "Yaya geçitlerinde ilk geçiş hakkı yayalarındır; özellikle yaşlılara karşı sabırlı olunmalı ve güvenle geçmeleri beklenmelidir.",
+    explanation: "Yaya geçitlerinde ilk geçiş hakkı yayalarındır; sürücüler sabır ve nezaketle yavaşlayıp durmalı, yayaların güvenle karşıya geçmesine imkân tanımalıdır.",
+    visual: "adab-yaya-saygi",
     year: 2021,
   },
   {
@@ -268,15 +269,16 @@ export const adabQuestions: Question[] = [
   {
     id: "ad-022",
     category: "adab",
-    text: "Seyir hâlindeyken ambulansın siren çalarak arkadan geldiğini fark eden sürücü ne yapmalıdır?",
+    text: "Şekildeki çok şeritli yolda arkadan ambulansın siren çalarak geldiğini gören sürücülerin 'Fermuar Sistemi'ne (Acil Kurtarma Koridoru) göre ne yapması gerekir?",
     options: [
-      "Sağa yanaşarak ambulansa yol vermelidir",
-      "Hızını artırarak ambulansın önünde gitmelidir",
-      "Bulunduğu yerde aniden durmalıdır",
-      "Ambulansın arkasına geçip onu takip etmelidir",
+      "Sol şerittekilerin sola, sağ şerittekilerin sağa yanaşarak ortada koridor açması",
+      "Hızını artırarak ambulansın önünde gitmesi",
+      "Bulunduğu yerde aniden durması",
+      "Ambulansın arkasına geçip hızla onu takip etmesi",
     ],
     answer: 0,
-    explanation: "Geçiş üstünlüğüne sahip araçlara sağa yanaşarak yol vermek hem yasal zorunluluk hem de insani bir sorumluluktur.",
+    explanation: "Fermuar sisteminde sol şerit en sola, diğer şeritler sağa yanaşarak ortada acil yardım araçları için kesintisiz bir yaşam koridoru oluşturulur.",
+    visual: "adab-fermuar",
     year: 2024,
   },
   {

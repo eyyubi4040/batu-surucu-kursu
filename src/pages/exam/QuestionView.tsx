@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { Question } from "../../data/types";
 import { CATEGORY_META } from "../../data/types";
-import { TrafficSign } from "../../components/TrafficSign";
+import { ExamVisual } from "../../components/ExamVisual";
 import { cx, spring } from "../../components/ui";
 
 export const LETTERS = ["A", "B", "C", "D"] as const;
@@ -51,6 +51,8 @@ export function QuestionView({
 }) {
   const states = study ? optionStates(q, q.answer, true) : optionStates(q, picked, reveal);
   const headingId = `soru-${q.id}`;
+  const visualKey = q.visual ?? q.sign;
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-2 text-xs text-white/50">
@@ -59,10 +61,10 @@ export function QuestionView({
         {q.year && <span className="rounded-full bg-white/5 px-2.5 py-1">{q.year} e-sınav tarzı</span>}
       </div>
 
-      <div className={cx("flex gap-5", q.sign ? "flex-col items-center sm:flex-row sm:items-start" : "flex-col")}>
-        {q.sign && (
-          <div className="grid shrink-0 place-items-center rounded-3xl border border-white/10 bg-white/[0.04] p-5">
-            <TrafficSign name={q.sign} size={140} />
+      <div className={cx("flex gap-5", visualKey ? "flex-col items-center sm:flex-row sm:items-start" : "flex-col")}>
+        {visualKey && (
+          <div className="shrink-0">
+            <ExamVisual name={visualKey} />
           </div>
         )}
         <h2 id={headingId} className="text-lg leading-relaxed font-semibold tracking-normal sm:text-xl">
