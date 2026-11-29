@@ -173,11 +173,11 @@ export default function Yonetim() {
               <KeyRound className="size-4" /> Kursiyer e-Sınav Erişim Şifreleri
             </span>
             <p className="text-white/60 mt-0.5">
-              Kayıtlı kursiyerlere verilecek aktivasyon kodları: <b className="text-white">BATU40</b>, <b className="text-white">BATU2026</b>, <b className="text-white">BATU2024</b> (Ayrıca kursiyerler sisteme kayıtlı telefon numaralarıyla da kilitleri açabilir).
+              Kayıtlı kursiyerlere verilecek güncel aktivasyon kodu: <b className="text-white">Batu4455</b> (Ayrıca kursiyerler sisteme kayıtlı telefon numaralarıyla da kilitleri açabilir).
             </p>
           </div>
           <span className="rounded-xl bg-amber-brand/20 text-amber-brand font-mono font-bold px-3 py-1.5 shrink-0">
-            Aktif Kod: BATU40
+            Aktif Kod: Batu4455
           </span>
         </div>
 

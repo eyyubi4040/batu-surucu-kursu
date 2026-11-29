@@ -152,7 +152,7 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo }: Props) {
                       type="text"
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
-                      placeholder="Örn: BATU40 veya 05xx xxx xx xx"
+                      placeholder="Örn: Batu4455 veya 05xx xxx xx xx"
                       className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-amber-brand focus:outline-none focus:ring-1 focus:ring-amber-brand"
                       autoFocus
                     />

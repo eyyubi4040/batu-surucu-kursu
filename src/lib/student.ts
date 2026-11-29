@@ -10,9 +10,11 @@ export interface StudentAccess {
 }
 
 const DEFAULT_PASSCODES = [
+  "BATU4455",
   "BATU40",
   "BATU2026",
   "BATU2024",
+  "4455",
   "BATUEHLIYET",
   "BATU",
   "4040",
