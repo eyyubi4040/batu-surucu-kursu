@@ -189,16 +189,6 @@ function Hero() {
             <li className="flex items-center gap-2"><Users className="size-4 text-brand-400" aria-hidden /><b className="text-white">{SITE.stats.graduates.toLocaleString("tr-TR")}+</b> mezun</li>
           </motion.ul>
         </motion.div>
-
-        {/* Canlı Örnek Test Ekranı — Sadece Mobilde */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ ...softSpring, delay: 0.2 }}
-          className="mt-8 flex w-full justify-center lg:hidden"
-        >
-          <SampleQuestion />
-        </motion.div>
       </div>
     </section>
   );
@@ -643,6 +633,64 @@ function Faq() {
   );
 }
 
+function InteractiveQuiz() {
+  return (
+    <section className="container-x pt-28" aria-labelledby="canli-soru-deneyimi">
+      <Reveal>
+        <div className="surface relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-ink-850 via-ink-900 to-ink-950 p-6 sm:p-12 shadow-2xl">
+          {/* Ambient glow */}
+          <div className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full bg-amber-brand/10 blur-[100px]" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-20 -left-20 size-80 rounded-full bg-brand-500/15 blur-[100px]" aria-hidden />
+
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            {/* Sol Taraf: Tanıtım ve Çağrı */}
+            <div className="flex flex-col items-start gap-4">
+              <span className="eyebrow border-amber-brand/30 bg-amber-brand/10 text-amber-brand">
+                <Sparkles className="size-3.5 text-amber-brand" /> Canlı Sınav Provası
+              </span>
+              <h2 id="canli-soru-deneyimi" className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">
+                Bilgini <span className="text-gradient">hemen test et</span>, sınavı ilk seferde kazan.
+              </h2>
+              <p className="max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
+                MEB e-sınav formatındaki sorularımızın kalitesini doğrudan deneyimle. Yan taraftaki örnek soruda şıkkını seç, anında resmî mevzuat açıklamasını gör.
+              </p>
+
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-white/70">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 text-signal-green" />
+                  <span>500 MEB Tarzı Soru</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 text-signal-green" />
+                  <span>20 Gerçek Deneme</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 text-signal-green" />
+                  <span>Ayrıntılı Çözümler</span>
+                </div>
+              </div>
+
+              <div className="mt-4 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <ButtonLink to="/sinav/deneme/1" size="lg" variant="amber">
+                  Deneme 1 Demo'yu Başlat <ArrowRight className="size-4" />
+                </ButtonLink>
+                <ButtonLink to="/sinav" size="lg" variant="secondary">
+                  Tüm Sınav Arşivi
+                </ButtonLink>
+              </div>
+            </div>
+
+            {/* Sağ Taraf: Canlı Örnek Test Kutusu (Masaüstü ve Mobilde) */}
+            <div className="flex w-full justify-center">
+              <SampleQuestion />
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
 export function CtaBanner() {
   return (
     <section className="container-x pt-28">
@@ -674,6 +722,7 @@ export default function Home() {
       <AppPromo />
       <Testimonials />
       <Faq />
+      <InteractiveQuiz />
       <CtaBanner />
     </>
   );
