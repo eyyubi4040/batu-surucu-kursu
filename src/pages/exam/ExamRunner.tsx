@@ -16,11 +16,14 @@ import {
   CheckCircle2,
   XCircle,
   CircleDashed,
+  Lock,
 } from "lucide-react";
 import type { Category, Question } from "../../data/types";
 import { CATEGORY_META, EXAM_RULES } from "../../data/types";
 import { buildDeneme, buildQuick, buildTopic, CATEGORIES, DENEME_COUNT, QUESTION_MAP, shuffle } from "../../data/questions";
 import { recordAnswer, recordAttempt, useProgress, type Mode, type Attempt } from "../../lib/progress";
+import { useStudentAccess, isExamLocked } from "../../lib/student";
+import { StudentUnlockModal } from "../../components/StudentUnlockModal";
 import { Button, ButtonLink, cx, softSpring, spring, usePageMeta } from "../../components/ui";
 import { Logo } from "../../components/Layout";
 import { QuestionView, LETTERS } from "./QuestionView";
@@ -57,10 +60,13 @@ export default function ExamRunner({ mode }: Props) {
   const params = useParams();
   const navigate = useNavigate();
   const progress = useProgress();
+  const { isUnlocked } = useStudentAccess();
+  const [unlockModalOpen, setUnlockModalOpen] = useState(false);
 
   const key = mode === "deneme" ? String(params.no ?? "1") : mode === "konu" ? String(params.kategori ?? "trafik") : mode;
   const isExam = mode === "deneme";
   const denemeNo = Number(params.no);
+  const isLocked = isExam && isExamLocked(denemeNo, isUnlocked);
   const invalid =
     (mode === "deneme" && !(denemeNo >= 1 && denemeNo <= DENEME_COUNT)) ||
     (mode === "konu" && !CATEGORIES.includes(key as Category));
@@ -210,6 +216,42 @@ export default function ExamRunner({ mode }: Props) {
         title={mode === "tekrar" ? "Yanlış sorun yok 🎉" : "Sınav bulunamadı"}
         text={mode === "tekrar" ? "Henüz yanlış yaptığın bir soru yok. Bir deneme çöz, yanlışların burada birikir." : "Aradığın sınav mevcut değil."}
       />
+    );
+  }
+
+  if (isLocked) {
+    return (
+      <div className="grid min-h-[100svh] place-items-center bg-ink-900 px-4 py-12">
+        <div className="surface flex max-w-md flex-col items-center gap-5 p-8 text-center rounded-3xl border border-white/15 shadow-2xl">
+          <div className="grid size-16 place-items-center rounded-2xl bg-amber-brand/15 text-amber-brand border border-amber-brand/30">
+            <Lock className="size-8" />
+          </div>
+          <div>
+            <span className="text-xs font-bold text-amber-brand uppercase tracking-wider">Kursiyer Özel Deneme</span>
+            <h1 className="mt-1 text-2xl font-extrabold text-white">Deneme {denemeNo} Kilitli</h1>
+          </div>
+          <p className="text-sm text-white/65 leading-relaxed">
+            Deneme 1 tüm ziyaretçilerimize açık ücretsiz demomuzdur. Deneme 2-20 sınavlarına yalnızca <b className="text-white">Batu Sürücü Kursu kayıtlı kursiyerleri</b> erişebilir.
+          </p>
+          <div className="flex flex-col gap-2.5 w-full mt-2">
+            <Button type="button" onClick={() => setUnlockModalOpen(true)} className="w-full justify-center">
+              Kursiyer Girişi Yap & Kilidi Aç
+            </Button>
+            <ButtonLink to="/sinav/deneme/1" variant="secondary" className="w-full justify-center">
+              Deneme 1 Demo'yu Çöz
+            </ButtonLink>
+            <ButtonLink to="/sinav" variant="ghost" className="w-full justify-center text-xs text-white/50">
+              e-Sınav Merkezine Dön
+            </ButtonLink>
+          </div>
+        </div>
+
+        <StudentUnlockModal
+          isOpen={unlockModalOpen}
+          onClose={() => setUnlockModalOpen(false)}
+          targetDenemeNo={denemeNo}
+        />
+      </div>
     );
   }
 

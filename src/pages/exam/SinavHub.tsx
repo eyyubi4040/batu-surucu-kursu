@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import {
@@ -24,6 +25,8 @@ import { IMAGES, MEB_LINKS } from "../../config/site";
 import { CATEGORY_META, EXAM_RULES, type Category } from "../../data/types";
 import { ALL_QUESTIONS, byCategory, CATEGORIES, DENEME_COUNT, DISJOINT_EXAMS } from "../../data/questions";
 import { bestScore, resetProgress, useProgress } from "../../lib/progress";
+import { useStudentAccess, isExamLocked } from "../../lib/student";
+import { StudentUnlockModal } from "../../components/StudentUnlockModal";
 import { ButtonLink, PageHero, Reveal, cx, spring, staggerChild, staggerParent, usePageMeta } from "../../components/ui";
 import { InstallAppButton } from "../../components/InstallApp";
 
@@ -42,6 +45,10 @@ export default function SinavHub() {
     "Ehliyet e-sınavına MEB formatında ücretsiz deneme sınavlarıyla hazırlan: 50 soru, 45 dakika, çözümlü sorular, yanlış analizi ve MEB resmî deneme bağlantısı.",
   );
   const p = useProgress();
+  const { isUnlocked } = useStudentAccess();
+  const [unlockModalOpen, setUnlockModalOpen] = useState(false);
+  const [unlockTarget, setUnlockTarget] = useState<number | null>(null);
+
   const wrongCount = Object.keys(p.wrong).length;
   const seenIds = Object.keys(p.seen);
   const totalAnswered = Object.values(p.seen).reduce((s, v) => s + v.c + v.w, 0);
@@ -217,11 +224,33 @@ export default function SinavHub() {
 
         {/* Denemeler */}
         <section aria-labelledby="denemeler">
-          <Reveal className="mb-6 flex flex-col gap-2">
-            <h2 id="denemeler" className="text-2xl font-extrabold sm:text-3xl">Deneme Sınavları</h2>
-            <p className="text-white/55">
-              Her deneme 50 soru ve gerçek sınav konu dağılımıyla hazırlanır. İlk {DISJOINT_EXAMS} deneme birbirinden tamamen farklı sorular içerir.
-            </p>
+          <Reveal className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-2">
+              <h2 id="denemeler" className="text-2xl font-extrabold sm:text-3xl">Deneme Sınavları</h2>
+              <p className="text-white/55">
+                Her deneme 50 soru ve gerçek sınav konu dağılımıyla hazırlanır. Deneme 1 herkese açık demomuzdur.
+              </p>
+            </div>
+            {isUnlocked ? (
+              <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-signal-green/30 bg-signal-green/15 px-3.5 py-2 text-xs font-bold text-signal-green">
+                <CheckCircle2 className="size-4" />
+                <span>Kursiyer Erişimi Aktif (20 Deneme Açık)</span>
+              </div>
+            ) : (
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="hidden rounded-xl border border-signal-green/30 bg-signal-green/10 px-3 py-1.5 text-xs font-bold text-signal-green sm:inline-block">
+                  Deneme 1 Ücretsiz Demo
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setUnlockModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/15"
+                >
+                  <Lock className="size-3.5 text-amber-brand" />
+                  <span>Kursiyer Girişi Yap</span>
+                </button>
+              </div>
+            )}
           </Reveal>
           <motion.ol
             variants={staggerParent}
@@ -233,34 +262,77 @@ export default function SinavHub() {
             {Array.from({ length: DENEME_COUNT }, (_, i) => i + 1).map((n) => {
               const best = bestScore(p.attempts, "deneme", String(n));
               const inProgress = typeof localStorage !== "undefined" && !!localStorage.getItem(`batu:session:deneme:${n}`);
+              const locked = isExamLocked(n, isUnlocked);
+
               return (
                 <motion.li key={n} variants={staggerChild}>
-                  <Link to={`/sinav/deneme/${n}`} className="block h-full">
-                    <motion.div
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={spring}
-                      className="surface flex h-full flex-col gap-3 p-5 hover:border-white/20"
+                  {locked ? (
+                    <button
+                      type="button"
+                      onClick={() => setUnlockTarget(n)}
+                      className="block h-full w-full text-left cursor-pointer"
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold tracking-wide text-white/40 uppercase">Deneme</span>
-                        {best !== null ? (
-                          <span className={cx("rounded-full px-2 py-0.5 text-[11px] font-bold", best >= EXAM_RULES.passScore ? "bg-signal-green/15 text-signal-green" : "bg-brand-500/15 text-brand-300")}>
-                            En iyi {best}
+                      <motion.div
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={spring}
+                        className="surface group relative flex h-full flex-col gap-3 p-5 border-white/10 hover:border-amber-brand/40 transition-colors"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold tracking-wide text-white/40 uppercase">Deneme</span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-brand/15 px-2 py-0.5 text-[11px] font-bold text-amber-brand">
+                            <Lock className="size-3" /> Kursiyer Özel
                           </span>
-                        ) : inProgress ? (
-                          <span className="rounded-full bg-amber-brand/15 px-2 py-0.5 text-[11px] font-bold text-amber-brand">Devam et</span>
-                        ) : n <= DISJOINT_EXAMS ? (
-                          <span className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-semibold text-white/50">Özgün set</span>
-                        ) : null}
-                      </div>
-                      <span className="text-4xl font-black">{String(n).padStart(2, "0")}</span>
-                      <span className="mt-auto flex items-center gap-3 text-xs text-white/50">
-                        <span className="flex items-center gap-1"><ClipboardList className="size-3.5" aria-hidden />50 soru</span>
-                        <span className="flex items-center gap-1"><Timer className="size-3.5" aria-hidden />45 dk</span>
-                      </span>
-                    </motion.div>
-                  </Link>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-4xl font-black text-white/45 group-hover:text-white transition-colors">
+                            {String(n).padStart(2, "0")}
+                          </span>
+                          <span className="grid size-8 place-items-center rounded-xl bg-white/5 text-white/40 group-hover:bg-amber-brand/20 group-hover:text-amber-brand transition-colors">
+                            <Lock className="size-4" />
+                          </span>
+                        </div>
+                        <span className="mt-auto flex items-center justify-between text-xs text-white/50">
+                          <span className="flex items-center gap-1"><ClipboardList className="size-3.5" aria-hidden />50 soru</span>
+                          <span className="text-amber-brand font-bold text-[11px] group-hover:underline">Kilidi Aç →</span>
+                        </span>
+                      </motion.div>
+                    </button>
+                  ) : (
+                    <Link to={`/sinav/deneme/${n}`} className="block h-full">
+                      <motion.div
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={spring}
+                        className={cx(
+                          "surface flex h-full flex-col gap-3 p-5 hover:border-white/20",
+                          n === 1 && !isUnlocked && "border-signal-green/40 bg-signal-green/[0.04]",
+                        )}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold tracking-wide text-white/40 uppercase">Deneme</span>
+                          {n === 1 && !isUnlocked ? (
+                            <span className="rounded-full bg-signal-green/20 px-2 py-0.5 text-[11px] font-bold text-signal-green">
+                              Ücretsiz Demo
+                            </span>
+                          ) : best !== null ? (
+                            <span className={cx("rounded-full px-2 py-0.5 text-[11px] font-bold", best >= EXAM_RULES.passScore ? "bg-signal-green/15 text-signal-green" : "bg-brand-500/15 text-brand-300")}>
+                              En iyi {best}
+                            </span>
+                          ) : inProgress ? (
+                            <span className="rounded-full bg-amber-brand/15 px-2 py-0.5 text-[11px] font-bold text-amber-brand">Devam et</span>
+                          ) : n <= DISJOINT_EXAMS ? (
+                            <span className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-semibold text-white/50">Özgün set</span>
+                          ) : null}
+                        </div>
+                        <span className="text-4xl font-black">{String(n).padStart(2, "0")}</span>
+                        <span className="mt-auto flex items-center gap-3 text-xs text-white/50">
+                          <span className="flex items-center gap-1"><ClipboardList className="size-3.5" aria-hidden />50 soru</span>
+                          <span className="flex items-center gap-1"><Timer className="size-3.5" aria-hidden />45 dk</span>
+                        </span>
+                      </motion.div>
+                    </Link>
+                  )}
                 </motion.li>
               );
             })}
@@ -358,6 +430,15 @@ export default function SinavHub() {
         </Reveal>
         {seenIds.length === 0 && <span className="sr-only">Henüz soru çözülmedi.</span>}
       </div>
+
+      <StudentUnlockModal
+        isOpen={unlockModalOpen || unlockTarget !== null}
+        onClose={() => {
+          setUnlockModalOpen(false);
+          setUnlockTarget(null);
+        }}
+        targetDenemeNo={unlockTarget ?? undefined}
+      />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Download, Loader2, LogOut, MessageCircle, Phone, RefreshCw, Search, Trash2, Lock, Inbox } from "lucide-react";
+import { Download, Loader2, LogOut, MessageCircle, Phone, RefreshCw, Search, Trash2, Lock, Inbox, KeyRound } from "lucide-react";
 import { Logo } from "../components/Layout";
 import { Button, cx, spring, usePageMeta } from "../components/ui";
 
@@ -164,6 +164,21 @@ export default function Yonetim() {
               <span className="text-3xl font-extrabold tabular-nums">{counts[d] ?? 0}</span>
             </button>
           ))}
+        </div>
+
+        {/* Kursiyer e-Sınav Aktivasyon Bilgisi */}
+        <div className="surface rounded-2xl border border-amber-brand/30 bg-amber-brand/5 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+          <div>
+            <span className="font-bold text-amber-brand flex items-center gap-1.5 text-sm">
+              <KeyRound className="size-4" /> Kursiyer e-Sınav Erişim Şifreleri
+            </span>
+            <p className="text-white/60 mt-0.5">
+              Kayıtlı kursiyerlere verilecek aktivasyon kodları: <b className="text-white">BATU40</b>, <b className="text-white">BATU2026</b>, <b className="text-white">BATU2024</b> (Ayrıca kursiyerler sisteme kayıtlı telefon numaralarıyla da kilitleri açabilir).
+            </p>
+          </div>
+          <span className="rounded-xl bg-amber-brand/20 text-amber-brand font-mono font-bold px-3 py-1.5 shrink-0">
+            Aktif Kod: BATU40
+          </span>
         </div>
 
         <div className="relative">
