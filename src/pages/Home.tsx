@@ -157,9 +157,9 @@ function Hero() {
       </div>
 
       {/* 2. Hero İçerik Alanı */}
-      <div className="container-x relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* Sol Taraf: Güçlü Başlık & Değer Önerisi */}
-        <motion.div variants={staggerParent} initial="hidden" animate="show" className="flex flex-col items-start gap-6">
+      <div className="container-x relative z-10 flex flex-col items-start justify-center">
+        {/* Güçlü Başlık & Değer Önerisi */}
+        <motion.div variants={staggerParent} initial="hidden" animate="show" className="flex max-w-2xl flex-col items-start gap-6 lg:max-w-3xl">
           <motion.span variants={staggerChild} className="eyebrow border-white/20 bg-ink-950/60 backdrop-blur-md">
             <BadgeCheck className="size-3.5" aria-hidden /> {SITE.city} · MEB onaylı sürücü kursu
           </motion.span>
@@ -190,12 +190,12 @@ function Hero() {
           </motion.ul>
         </motion.div>
 
-        {/* Sağ Taraf: Canlı Örnek Test Ekranı */}
+        {/* Canlı Örnek Test Ekranı — Sadece Mobilde */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ ...softSpring, delay: 0.2 }}
-          className="flex flex-col items-center lg:items-end justify-center w-full"
+          className="mt-8 flex w-full justify-center lg:hidden"
         >
           <SampleQuestion />
         </motion.div>
