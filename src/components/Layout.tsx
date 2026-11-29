@@ -252,7 +252,7 @@ function MobileTabBar() {
 function Footer() {
   const { pathname } = useLocation();
   return (
-    <footer className="relative mt-24 border-t border-white/10 bg-ink-950 pb-24 lg:pb-0">
+    <footer className="relative mt-24 border-t border-white/10 bg-ink-950 pb-28 lg:pb-6">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <Link
@@ -341,24 +341,26 @@ function Footer() {
       </div>
 
       <div className="border-t border-white/5">
-        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row">
-          <p>© {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır. MEB onaylı özel motorlu taşıt sürücüleri kursu.</p>
-          
-          <div className="flex items-center gap-2 text-white/60">
-            <span>Tasarım:</span>
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/40 md:flex-row md:pr-56 lg:pr-64">
+          <p className="text-center md:text-left">
+            © {new Date().getFullYear()} {SITE.name}. Tüm hakları saklıdır. MEB onaylı özel motorlu taşıt sürücüleri kursu.
+          </p>
+
+          <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-white/70 backdrop-blur-sm transition-colors hover:border-white/20 hover:bg-white/[0.06] shrink-0">
+            <span className="font-medium text-white/60">Tasarım:</span>
             <a
               href="https://kirsehirwebdesign.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 transition-transform hover:scale-105"
+              className="inline-flex items-center transition-transform hover:scale-105"
               title="Kırşehir Web Design — Web Tasarım & Dijital Çözümler"
             >
               <img
                 src="/kirsehirwebdesign-logo-trans.png"
                 alt="Kırşehir Web Design"
-                className="h-5 sm:h-6 w-auto object-contain brightness-125 drop-shadow"
-                width={120}
-                height={24}
+                className="h-6 sm:h-7 w-auto object-contain brightness-125 drop-shadow"
+                width={135}
+                height={28}
               />
             </a>
           </div>
