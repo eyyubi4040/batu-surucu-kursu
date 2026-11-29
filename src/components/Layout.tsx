@@ -60,7 +60,7 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-[max(0.75rem,env(safe-area-inset-top,0.75rem))] transition-all">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] sm:pt-4 transition-all">
       <div
         className={cx(
           "mx-auto flex h-14 sm:h-[72px] max-w-7xl items-center justify-between rounded-2xl border px-3 transition-all duration-300 sm:px-4",
