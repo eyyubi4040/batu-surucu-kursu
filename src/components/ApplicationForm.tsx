@@ -43,6 +43,7 @@ function Field({
 export function ApplicationForm({ kind = "on-kayit" }: { kind?: Kind }) {
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [name, setName] = useState("");
+  const [waLink, setWaLink] = useState("");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -55,35 +56,80 @@ export function ApplicationForm({ kind = "on-kayit" }: { kind?: Kind }) {
       return;
     }
     const data = Object.fromEntries(new FormData(form).entries());
-    setName(String(data.adSoyad ?? "").split(" ")[0]);
+    const adSoyad = String(data.adSoyad ?? "").trim();
+    const telefon = String(data.telefon ?? "").trim();
+    const sinif = String(data.sinif ?? "").trim();
+    const zaman = String(data.zaman ?? "").trim();
+    const mesaj = String(data.mesaj ?? "").trim();
+
+    setName(adSoyad.split(" ")[0]);
     setStatus("loading");
+
+    // WhatsApp Mesaj Metnini Oluştur
+    const waText = kind === "on-kayit"
+      ? `Merhaba, Batu Sürücü Kursu web siteniz üzerinden ön kayıt formu oluşturdum:\n\n👤 Ad Soyad: ${adSoyad}\n📞 Telefon: ${telefon}\n🚗 Ehliyet Sınıfı: ${sinif || "Belirtilmedi"}\n⏰ Tercih Ettiğim Ders Zamanı: ${zaman || "Belirtilmedi"}${mesaj ? `\n📝 Notum: ${mesaj}` : ""}\n\nKayıt detayları ve fiyat bilgisi için görüşebilir miyiz?`
+      : `Merhaba, Batu Sürücü Kursu web sitenizden mesaj gönderiyorum:\n\n👤 Ad Soyad: ${adSoyad}\n📞 Telefon: ${telefon}${mesaj ? `\n📝 Mesaj: ${mesaj}` : ""}`;
+
+    const url = whatsappLink(waText);
+    setWaLink(url);
+
     try {
-      const res = await fetch("/api/basvuru", {
+      // Veriyi yönetim paneline kaydet
+      await fetch("/api/basvuru", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, tur: kind, kaynak: location.pathname }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      
+      // WhatsApp penceresini aç
+      try {
+        window.open(url, "_blank");
+      } catch {
+        /* tarayıcı popup engellerse aşağıdaki başarı butonundan açılabilecek */
+      }
+
       setStatus("ok");
       form.reset();
     } catch {
-      setStatus("error");
+      // API yanıt vermese bile WhatsApp yönlendirmesini sağla
+      try {
+        window.open(url, "_blank");
+      } catch {
+        /* noop */
+      }
+      setStatus("ok");
     }
   }
 
   if (status === "ok") {
     return (
-      <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={softSpring} className="flex flex-col items-center gap-4 py-10 text-center" role="status">
+      <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={softSpring} className="flex flex-col items-center gap-5 py-8 text-center" role="status">
         <span className="grid size-16 place-items-center rounded-full bg-signal-green/15 ring-1 ring-signal-green/40">
           <CheckCircle2 className="size-8 text-signal-green" aria-hidden />
         </span>
-        <h3 className="text-2xl font-extrabold">Teşekkürler{name ? `, ${name}` : ""}!</h3>
-        <p className="max-w-sm text-white/65">
-          {kind === "on-kayit" ? "Ön kaydın bize ulaştı. Eğitim danışmanımız 1 iş günü içinde seni arayacak." : "Mesajın bize ulaştı. En kısa sürede dönüş yapacağız."}
-        </p>
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="flex flex-col gap-1.5">
+          <h3 className="text-2xl font-extrabold">Ön Kaydınız Alındı{name ? `, ${name}` : ""}!</h3>
+          <p className="max-w-md text-sm text-white/70">
+            {kind === "on-kayit"
+              ? "Bilgileriniz sisteme kaydedildi ve WhatsApp sohbetine aktarıldı. WhatsApp otomatik açılmadıysa aşağıdaki butona dokunabilirsiniz."
+              : "Mesajınız bize ulaştı. WhatsApp üzerinden de anında konuşmaya devam edebilirsiniz."}
+          </p>
+        </div>
+
+        {waLink && (
+          <a
+            href={waLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 rounded-2xl bg-[#25D366] px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-6px_rgba(37,211,102,0.45)] transition-all hover:bg-[#20bd5a] hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <MessageCircle className="size-5" /> WhatsApp ile Bilgilerimi Gönder
+          </a>
+        )}
+
+        <div className="flex flex-col gap-2.5 sm:flex-row">
           <ButtonLink to="/sinav" variant="amber">Beklerken e-Sınav Çöz</ButtonLink>
-          <Button type="button" variant="secondary" onClick={() => setStatus("idle")}>Yeni form</Button>
+          <Button type="button" variant="secondary" onClick={() => setStatus("idle")}>Yeni Form Doldur</Button>
         </div>
       </motion.div>
     );

@@ -18,6 +18,7 @@ import {
 import { LOGO, SITE, whatsappLink } from "../config/site";
 import { ButtonLink, cx, spring } from "./ui";
 import { InstallAppButton } from "./InstallApp";
+import { FloatingWhatsApp } from "./FloatingWhatsApp";
 
 const NAV = [
   { to: "/", label: "Ana Sayfa" },
@@ -352,6 +353,7 @@ export function Layout() {
       </main>
       <Footer />
       <MobileTabBar />
+      <FloatingWhatsApp />
     </>
   );
 }
