@@ -485,7 +485,7 @@ function EmptyState({ title, text }: { title: string; text: string }) {
   return (
     <div className="grid min-h-[100svh] place-items-center px-4">
       <div className="surface flex max-w-md flex-col items-center gap-4 p-8 text-center">
-        <Logo className="h-16" />
+        <Link to="/" aria-label="Ana sayfa"><Logo className="h-16" /></Link>
         <h1 className="text-2xl font-extrabold">{title}</h1>
         <p className="text-white/60">{text}</p>
         <div className="flex gap-2">

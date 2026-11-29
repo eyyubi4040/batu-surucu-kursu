@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { motion } from "motion/react";
 import { Award, Car, Eye, HeartHandshake, Rocket, ShieldCheck, Users } from "lucide-react";
 import { IMAGES, LOGO, SITE } from "../config/site";
@@ -31,11 +32,13 @@ export default function Kurumsal() {
                 className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
-              <img
-                src={LOGO.md}
-                alt="Batu Sürücü Kursu"
-                className="absolute top-4 left-4 h-9 w-auto drop-shadow-md"
-              />
+              <Link to="/" className="absolute top-4 left-4 z-10 transition-transform hover:scale-105" aria-label="Batu Sürücü Kursu ana sayfa">
+                <img
+                  src={LOGO.md}
+                  alt="Batu Sürücü Kursu"
+                  className="h-9 w-auto drop-shadow-md"
+                />
+              </Link>
               <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-xs font-semibold text-white/90 backdrop-blur-xs">
                 Modern Teori ve Simülasyon Sınıfları
               </span>

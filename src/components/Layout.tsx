@@ -68,7 +68,17 @@ function Header() {
             : "border-transparent bg-transparent",
         )}
       >
-        <Link to="/" className="flex items-center" aria-label="Batu Sürücü Kursu ana sayfa">
+        <Link
+          to="/"
+          onClick={(e) => {
+            if (pathname === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
+          className="flex items-center cursor-pointer transition-opacity hover:opacity-90"
+          aria-label="Batu Sürücü Kursu ana sayfa"
+        >
           <Logo className="h-11 sm:h-12" />
         </Link>
 
@@ -78,9 +88,15 @@ function Header() {
               key={n.to}
               to={n.to}
               end={n.to === "/"}
+              onClick={(e) => {
+                if (n.to === "/" && pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
               className={({ isActive }) =>
                 cx(
-                  "relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
+                  "relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors cursor-pointer",
                   isActive ? "text-white" : "text-white/60 hover:text-white",
                 )
               }
@@ -137,8 +153,18 @@ function Header() {
                   <NavLink
                     to={n.to}
                     end={n.to === "/"}
+                    onClick={(e) => {
+                      setOpen(false);
+                      if (n.to === "/" && pathname === "/") {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
                     className={({ isActive }) =>
-                      cx("flex h-12 items-center rounded-xl px-4 font-semibold", isActive ? "bg-white/[0.07] text-white" : "text-white/70")
+                      cx(
+                        "flex h-12 items-center rounded-xl px-4 font-semibold cursor-pointer",
+                        isActive ? "bg-white/[0.07] text-white" : "text-white/70",
+                      )
                     }
                   >
                     {n.label}
@@ -168,6 +194,7 @@ const TABS = [
 ];
 
 function MobileTabBar() {
+  const { pathname } = useLocation();
   return (
     <nav
       className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-900/85 backdrop-blur-xl lg:hidden"
@@ -179,9 +206,15 @@ function MobileTabBar() {
             <NavLink
               to={t.to}
               end={t.end}
+              onClick={(e) => {
+                if (t.to === "/" && pathname === "/") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
               className={({ isActive }) =>
                 cx(
-                  "flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors",
+                  "flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors cursor-pointer",
                   isActive ? "text-white" : "text-white/50",
                 )
               }
@@ -215,11 +248,24 @@ function MobileTabBar() {
 }
 
 function Footer() {
+  const { pathname } = useLocation();
   return (
     <footer className="relative mt-24 border-t border-white/10 bg-ink-950 pb-24 lg:pb-0">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
-          <Logo className="h-16 self-start" />
+          <Link
+            to="/"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="self-start cursor-pointer transition-opacity hover:opacity-90"
+            aria-label="Batu Sürücü Kursu ana sayfa"
+          >
+            <Logo className="h-16" />
+          </Link>
           <p className="text-sm text-white/55">
             {SITE.city}'in güvenilir sürücü kursu. Uzman eğitmenler, modern araç filosu ve ücretsiz e-sınav hazırlık sistemiyle ehliyetine bir adım daha yakınsın.
           </p>
