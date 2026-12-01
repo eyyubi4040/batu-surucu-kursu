@@ -14,10 +14,12 @@ import {
   X,
   Clock,
   CircleUserRound,
+  Crown,
   TrafficCone,
 } from "lucide-react";
 import { LOGO, SITE, whatsappLink } from "../config/site";
 import { useStudentAccess } from "../lib/student";
+import { StudentUnlockModal } from "./StudentUnlockModal";
 import { ButtonLink, cx, spring } from "./ui";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { StoreBadges } from "./StoreBadges";
@@ -49,6 +51,7 @@ export function Logo({ className = "h-11" }: { className?: string }) {
 function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const { pathname } = useLocation();
   const { isUnlocked } = useStudentAccess();
 
@@ -125,7 +128,16 @@ function Header() {
           >
             <Phone className="size-4 text-brand-400" aria-hidden /> {SITE.phone}
           </a>
-          {!isUnlocked && (
+          {isUnlocked ? (
+            <button
+              type="button"
+              onClick={() => setAccountOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-brand/40 bg-gradient-to-r from-amber-brand/20 via-amber-brand/15 to-amber-brand/10 px-3 py-1.5 text-xs font-extrabold text-amber-brand shadow-[0_0_20px_-6px_rgba(245,158,11,0.5)] transition-all hover:border-amber-brand/70 hover:bg-amber-brand/25 sm:px-4 sm:py-2 sm:text-sm cursor-pointer"
+            >
+              <Crown className="size-3.5 sm:size-4 shrink-0" aria-hidden />
+              <span>Elit Kursiyer</span>
+            </button>
+          ) : (
             <ButtonLink to="/on-kayit" size="sm" className="px-3.5 py-1.5 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm">
               Ön Kayıt Ol
             </ButtonLink>
@@ -179,8 +191,22 @@ function Header() {
                 </li>
               ))}
             </ul>
-            <div className={cx("mt-3 grid gap-2", isUnlocked ? "grid-cols-1" : "grid-cols-2")}>
-              {!isUnlocked && <ButtonLink to="/on-kayit">Ön Kayıt Ol</ButtonLink>}
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {isUnlocked ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setAccountOpen(true);
+                  }}
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-2xl border border-amber-brand/40 bg-amber-brand/15 px-4 text-sm font-extrabold text-amber-brand transition-colors hover:bg-amber-brand/25 cursor-pointer"
+                >
+                  <Crown className="size-4 shrink-0" aria-hidden />
+                  <span>Elit Kursiyer</span>
+                </button>
+              ) : (
+                <ButtonLink to="/on-kayit">Ön Kayıt Ol</ButtonLink>
+              )}
               <ButtonLink to={SITE.phoneHref} variant="secondary">
                 <Phone className="size-4" aria-hidden /> Ara
               </ButtonLink>
@@ -188,6 +214,7 @@ function Header() {
           </motion.nav>
         )}
       </AnimatePresence>
+      <StudentUnlockModal isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
     </header>
   );
 }
