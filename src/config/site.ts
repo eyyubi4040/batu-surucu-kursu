@@ -35,7 +35,7 @@ export const LOGO = {
   md: `${CDN}/logo-560.webp`,
   lg: `${CDN}/logo.webp`,
   png: `${CDN}/logo.png`,
-  og: `${CDN}/og-image.jpg`,
+  og: `${CDN}/og-share.jpg`,
 };
 
 export const IMAGES = {
