@@ -35,7 +35,7 @@ import {
   useStudentAccess,
 } from "../../lib/student";
 import { StudentUnlockModal } from "../../components/StudentUnlockModal";
-import { Button, ButtonLink, PageHero, cx, spring, usePageMeta } from "../../components/ui";
+import { Button, ButtonLink, cx, softSpring, spring, usePageMeta } from "../../components/ui";
 
 type Mode = "kart" | "test" | "katalog";
 type GroupFilter = "all" | SignGroup;
@@ -850,6 +850,20 @@ function SignCatalog({
   );
 }
 
+const HERO_SIGNS_LEFT = [
+  { slug: "tt-2", pos: "top-6 left-2 xl:left-6", size: "size-20 xl:size-24", rotate: -7, delay: 0, dur: 5.4, glow: "rgba(239,68,68,0.28)" },
+  { slug: "t-11", pos: "top-[46%] left-16 xl:left-28", size: "size-[76px] xl:size-22", rotate: 6, delay: 0.4, dur: 6.2, glow: "rgba(245,158,11,0.24)" },
+  { slug: "b-38", pos: "bottom-2 left-4 xl:left-10", size: "size-[72px] xl:size-20", rotate: -5, delay: 0.8, dur: 5.8, glow: "rgba(250,204,21,0.25)" },
+] as const;
+
+const HERO_SIGNS_RIGHT = [
+  { slug: "tt-29a", pos: "top-6 right-2 xl:right-6", size: "size-20 xl:size-24", rotate: 7, delay: 0.2, dur: 5.6, glow: "rgba(239,68,68,0.28)" },
+  { slug: "tt-37", pos: "top-[46%] right-16 xl:right-28", size: "size-[76px] xl:size-22", rotate: -6, delay: 0.6, dur: 6.0, glow: "rgba(59,130,246,0.30)" },
+  { slug: "b-15", pos: "bottom-2 right-4 xl:right-10", size: "size-[72px] xl:size-20", rotate: 5, delay: 1.0, dur: 5.2, glow: "rgba(59,130,246,0.26)" },
+] as const;
+
+const MOBILE_HERO_SIGNS = ["t-11", "tt-2", "tt-37", "b-38"] as const;
+
 // ───────────────────── ANA SAYFA ─────────────────────
 export default function TrafikLevhalari() {
   usePageMeta(
@@ -909,39 +923,143 @@ export default function TrafikLevhalari() {
 
   return (
     <>
-      <PageHero
-        eyebrow={`Resmî KGM Standart Seti · ${TRAFFIC_SIGNS.length} Levha`}
-        title={
-          <>
-            Trafik İşaret <span className="text-gradient">Levhaları</span> & Kart Çalışması
-          </>
-        }
-        description="Karayolları Genel Müdürlüğü standart trafik levhalarını tek tek karşınıza çıkan bilgi kartlarıyla ezberleyin, hızlı testle pekiştirin."
-      >
-        {/* Çalışma Modu Seçici */}
-        <div className="mt-2 inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md">
-          {[
-            { id: "kart" as const, label: "Kart Çalışması", icon: Layers },
-            { id: "test" as const, label: "Hızlı Levha Testi", icon: Zap },
-            { id: "katalog" as const, label: `Tüm Levhalar (${TRAFFIC_SIGNS.length})`, icon: BookOpen },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setMode(tab.id)}
-              className={cx(
-                "inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-all cursor-pointer",
-                mode === tab.id
-                  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/25"
-                  : "text-white/70 hover:bg-white/8 hover:text-white",
-              )}
+      <section className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
+        <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
+        <div className="pointer-events-none absolute -top-32 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]" aria-hidden />
+        <div className="pointer-events-none absolute top-24 left-[12%] hidden size-72 rounded-full bg-amber-brand/10 blur-[100px] lg:block" aria-hidden />
+        <div className="pointer-events-none absolute top-24 right-[12%] hidden size-72 rounded-full bg-sky-500/12 blur-[100px] lg:block" aria-hidden />
+
+        <div className="container-x relative">
+          {/* Sol Yüzen KGM Levhaları (Masaüstü) */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-64 lg:block xl:w-72" aria-hidden>
+            {HERO_SIGNS_LEFT.map((s) => (
+              <motion.div
+                key={s.slug}
+                initial={{ opacity: 0, scale: 0.82, rotate: s.rotate - 4 }}
+                animate={{ opacity: 1, scale: 1, rotate: s.rotate, y: [0, -9, 0] }}
+                transition={{
+                  opacity: { duration: 0.6, delay: s.delay * 0.35 },
+                  scale: { ...softSpring, delay: s.delay * 0.35 },
+                  y: { duration: s.dur, repeat: Infinity, ease: "easeInOut", delay: s.delay },
+                }}
+                className={cx(
+                  "absolute grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)]",
+                  s.pos,
+                )}
+                style={{ boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${s.glow}` }}
+              >
+                <img
+                  src={signImageUrl(s.slug)}
+                  alt=""
+                  width={96}
+                  height={96}
+                  className={cx("object-contain select-none", s.size)}
+                  style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.45))" }}
+                />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Sağ Yüzen KGM Levhaları (Masaüstü) */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-64 lg:block xl:w-72" aria-hidden>
+            {HERO_SIGNS_RIGHT.map((s) => (
+              <motion.div
+                key={s.slug}
+                initial={{ opacity: 0, scale: 0.82, rotate: s.rotate + 4 }}
+                animate={{ opacity: 1, scale: 1, rotate: s.rotate, y: [0, -9, 0] }}
+                transition={{
+                  opacity: { duration: 0.6, delay: s.delay * 0.35 },
+                  scale: { ...softSpring, delay: s.delay * 0.35 },
+                  y: { duration: s.dur, repeat: Infinity, ease: "easeInOut", delay: s.delay },
+                }}
+                className={cx(
+                  "absolute grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)]",
+                  s.pos,
+                )}
+                style={{ boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${s.glow}` }}
+              >
+                <img
+                  src={signImageUrl(s.slug)}
+                  alt=""
+                  width={96}
+                  height={96}
+                  className={cx("object-contain select-none", s.size)}
+                  style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.45))" }}
+                />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Merkez Hero İçeriği */}
+          <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
+            {/* Mobil Canlı Levha Vitrini */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={softSpring}
+              className="flex items-center justify-center gap-2.5 lg:hidden"
+              aria-hidden
             >
-              <tab.icon className="size-4" aria-hidden />
-              <span>{tab.label}</span>
-            </button>
-          ))}
+              {MOBILE_HERO_SIGNS.map((slug, idx) => (
+                <div
+                  key={slug}
+                  className="grid size-13 place-items-center rounded-2xl border border-white/12 bg-white/[0.05] p-2 backdrop-blur-md shadow-lg"
+                  style={{ transform: `rotate(${idx % 2 === 0 ? -4 : 4}deg)` }}
+                >
+                  <img src={signImageUrl(slug)} alt="" width={40} height={40} className="size-9 object-contain" />
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={softSpring} className="eyebrow">
+              Resmî KGM Standart Seti · {TRAFFIC_SIGNS.length} Levha
+            </motion.span>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...softSpring, delay: 0.05 }}
+              className="text-4xl font-extrabold sm:text-5xl lg:text-6xl"
+            >
+              Trafik İşaret <span className="text-gradient">Levhaları</span> & Kart Çalışması
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...softSpring, delay: 0.1 }}
+              className="max-w-xl text-base text-white/65 sm:text-lg"
+            >
+              Karayolları Genel Müdürlüğü standart trafik levhalarını tek tek karşınıza çıkan bilgi kartlarıyla ezberleyin,
+              hızlı testle pekiştirin.
+            </motion.p>
+
+            {/* Çalışma Modu Seçici */}
+            <div className="mt-2 inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md">
+              {[
+                { id: "kart" as const, label: "Kart Çalışması", icon: Layers },
+                { id: "test" as const, label: "Hızlı Levha Testi", icon: Zap },
+                { id: "katalog" as const, label: `Tüm Levhalar (${TRAFFIC_SIGNS.length})`, icon: BookOpen },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setMode(tab.id)}
+                  className={cx(
+                    "inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-all cursor-pointer",
+                    mode === tab.id
+                      ? "bg-brand-500 text-white shadow-lg shadow-brand-500/25"
+                      : "text-white/70 hover:bg-white/8 hover:text-white",
+                  )}
+                >
+                  <tab.icon className="size-4" aria-hidden />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-      </PageHero>
+      </section>
 
       <div className="container-x flex flex-col gap-8 pb-20">
         {/* Kursiyer Erişim Durum Bandı */}
