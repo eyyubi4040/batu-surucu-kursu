@@ -349,10 +349,10 @@ export default function ExamRunner({ mode }: Props) {
               })
             }
             aria-pressed={flagged.has(index)}
-            className={cx(flagged.has(index) && "text-amber-brand")}
+            className={cx("px-2.5 sm:px-4", flagged.has(index) && "text-amber-brand")}
           >
-            <Flag className={cx("size-4", flagged.has(index) && "fill-current")} aria-hidden />
-            <span className="hidden sm:inline">{flagged.has(index) ? "İşaretli" : "Sonra bak"}</span>
+            <Flag className={cx("size-4 shrink-0", flagged.has(index) && "fill-current")} aria-hidden />
+            <span className="whitespace-nowrap text-xs sm:text-sm">{flagged.has(index) ? "İşaretli" : "Sonra bak"}</span>
           </Button>
           <div className="flex-1" />
           {index === total - 1 ? (
