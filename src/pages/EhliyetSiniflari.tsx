@@ -4,6 +4,7 @@ import { IMAGES } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { useStudentAccess } from "../lib/student";
 import { ButtonLink, PageHero, Reveal, spring, staggerChild, staggerParent, usePageMeta } from "../components/ui";
+import { RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
 import { CtaBanner } from "./Home";
 
 export default function EhliyetSiniflari() {
@@ -104,6 +105,7 @@ export default function EhliyetSiniflari() {
         <Reveal className="mt-6 text-center text-xs text-white/40">
           Yaş şartları ve sınıf kapsamları 2918 sayılı Karayolları Trafik Kanunu'na göredir. Güncel koşullar için kursumuzla iletişime geçin.
         </Reveal>
+        <RequiredDocumentsCard className="mt-16" />
       </div>
       <CtaBanner />
     </>

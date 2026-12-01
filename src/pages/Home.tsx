@@ -29,6 +29,7 @@ import { IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
 import { StoreBadges } from "../components/StoreBadges";
+import { RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
 import { useStudentAccess } from "../lib/student";
 import {
   ButtonLink,
@@ -728,6 +729,9 @@ export default function Home() {
       <ExamFeature />
       <Licenses />
       <Process />
+      <section className="container-x pt-20">
+        <RequiredDocumentsCard />
+      </section>
       <WhyUs />
       <AppPromo />
       <Testimonials />

@@ -1,5 +1,6 @@
 import { CalendarCheck, Clock, PhoneCall, Sparkles } from "lucide-react";
 import { ApplicationForm } from "../components/ApplicationForm";
+import { RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
 import { PageHero, Reveal, usePageMeta } from "../components/ui";
 import { SITE } from "../config/site";
 
@@ -41,6 +42,9 @@ export default function OnKayit() {
             </ul>
           </div>
         </Reveal>
+      </div>
+      <div className="container-x mt-12">
+        <RequiredDocumentsCard />
       </div>
     </>
   );
