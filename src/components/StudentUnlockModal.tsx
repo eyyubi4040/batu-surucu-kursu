@@ -19,9 +19,10 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   targetDenemeNo?: number;
+  context?: "deneme" | "levha";
 }
 
-export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo }: Props) {
+export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = "deneme" }: Props) {
   const { isUnlocked, unlock, lock } = useStudentAccess();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -93,12 +94,12 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo }: Props) {
                     Kursiyer Erişimi Aktif 🎉
                   </h3>
                   <p className="mt-1 text-sm text-white/60">
-                    Tüm deneme sınavları (2-20) ve çıkmış soru havuzu kullanımınıza açıktır.
+                    Tüm deneme sınavları (2-20), 122 resmî KGM trafik levhası ve çıkmış soru havuzu kullanımınıza açıktır.
                   </p>
                 </div>
                 <div className="mt-2 flex flex-col sm:flex-row gap-3 w-full">
                   <Button type="button" onClick={onClose} className="flex-1">
-                    Sınavlara Devam Et
+                    {context === "levha" ? "Levhalara Devam Et" : "Sınavlara Devam Et"}
                   </Button>
                   <Button type="button" variant="secondary" onClick={() => lock()} className="text-xs">
                     Çıkış Yap
@@ -128,17 +129,32 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo }: Props) {
                   </div>
                   <div>
                     <span className="text-xs font-bold text-amber-brand uppercase tracking-wider">
-                      {targetDenemeNo ? `Deneme ${targetDenemeNo} · Kursiyer Özel` : "Kursiyer Özel Alan"}
+                      {context === "levha"
+                        ? "122 KGM Levhası · Kursiyer Özel"
+                        : targetDenemeNo
+                          ? `Deneme ${targetDenemeNo} · Kursiyer Özel`
+                          : "Kursiyer Özel Alan"}
                     </span>
                     <h3 id="unlock-title" className="text-xl font-bold text-white sm:text-2xl">
-                      Tüm Denemelerin Kilidini Aç
+                      {context === "levha" ? "Tüm Levhaların Kilidini Aç" : "Tüm Denemelerin Kilidini Aç"}
                     </h3>
                   </div>
                 </div>
 
                 <p className="text-sm text-white/65 leading-relaxed">
-                  <b className="text-white">Deneme 1</b> tüm ziyaretçilerimize açık ücretsiz demomuzdur. 
-                  Diğer 19 resmî deneme sınavı ve MEB çıkmış soru arşivi <b className="text-white">Batu Sürücü Kursu kayıtlı kursiyerlerine</b> özel olarak sunulmaktadır.
+                  {context === "levha" ? (
+                    <>
+                      <b className="text-white">16 temel trafik levhası</b> tüm ziyaretçilerimize açık ücretsiz demomuzdur.{" "}
+                      Kalan <b className="text-white">106 resmî KGM levhası</b>, sınırsız levha testi ve 20 deneme sınavı{" "}
+                      <b className="text-white">Batu Sürücü Kursu kayıtlı kursiyerlerine</b> özel olarak sunulmaktadır.
+                    </>
+                  ) : (
+                    <>
+                      <b className="text-white">Deneme 1</b> tüm ziyaretçilerimize açık ücretsiz demomuzdur.{" "}
+                      Diğer 19 resmî deneme sınavı, 122 trafik levhası ve MEB çıkmış soru arşivi{" "}
+                      <b className="text-white">Batu Sürücü Kursu kayıtlı kursiyerlerine</b> özel olarak sunulmaktadır.
+                    </>
+                  )}
                 </p>
 
                 {/* Aktivasyon Formu */}

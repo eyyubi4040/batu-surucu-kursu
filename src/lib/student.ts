@@ -104,3 +104,39 @@ export function isExamLocked(denemeNo: number, isUnlocked: boolean): boolean {
   if (denemeNo <= 1) return false; // Deneme 1 ücretsiz demo
   return !isUnlocked;
 }
+
+/**
+ * Ziyaretçilere ücretsiz demo olarak açık olan 16 temel KGM levhası
+ * (Tehlike: 6, Tanzim: 5, Bilgi: 3, Park: 2). Kalan 106 levha kursiyer şifresiyle açılır.
+ */
+export const FREE_SIGN_SLUGS = new Set<string>([
+  // Tehlike Uyarı (6)
+  "t-1a",
+  "t-3a",
+  "t-8",
+  "t-11",
+  "t-15",
+  "t-21",
+  // Trafik Tanzim (5)
+  "tt-1",
+  "tt-2",
+  "tt-4",
+  "tt-27",
+  "tt-29a",
+  // Bilgi İşaretleri (3)
+  "b-15",
+  "b-17",
+  "b-38",
+  // Duraklama & Park (2)
+  "p-1",
+  "p-3a",
+]);
+
+/** Hızlı levha testinde ücretsiz demo soru sayısı */
+export const FREE_SIGN_QUIZ_LIMIT = 5;
+
+/** Trafik levhasının kilitli olup olmadığını döner */
+export function isSignLocked(slug: string, isUnlocked: boolean): boolean {
+  if (isUnlocked) return false;
+  return !FREE_SIGN_SLUGS.has(slug);
+}
