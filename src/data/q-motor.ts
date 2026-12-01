@@ -60,6 +60,7 @@ export const motorQuestions: Question[] = [
     ],
     answer: 1,
     explanation: "Antifriz suyun donma noktasını düşürür, kaynama noktasını yükseltir ve soğutma sisteminde pas ile kireç oluşumunu önler.",
+    visual: "sema-kaput-ici",
     year: 2024,
   },
   {
@@ -69,6 +70,7 @@ export const motorQuestions: Question[] = [
     options: ["Su pompası", "Radyatör", "Vantilatör", "Termostat"],
     answer: 3,
     explanation: "Termostat, motor soğukken suyun radyatöre gitmesini engeller; motor çalışma sıcaklığına ulaşınca açılarak dolaşımı başlatır.",
+    visual: "sema-sogutma-sistemi",
     year: 2019,
   },
   {
@@ -179,6 +181,7 @@ export const motorQuestions: Question[] = [
     ],
     answer: 2,
     explanation: "Dizel araçlarda yakıt bittiğinde sisteme hava girer; motorun yeniden çalışması için havanın alınması gerekir.",
+    visual: "gosterge-yakit",
     year: 2021,
   },
   {
@@ -255,6 +258,7 @@ export const motorQuestions: Question[] = [
     ],
     answer: 0,
     explanation: "Debriyaj balatası aşındığında kavrama tam sağlanamaz; motor devri artarken hareket tekerleklere tam iletilmez (debriyaj kaçırması).",
+    visual: "sema-debriyaj-pedal",
     year: 2021,
   },
   {

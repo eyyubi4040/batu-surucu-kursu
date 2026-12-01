@@ -356,6 +356,7 @@ export const trafikKural3Questions: Question[] = [
     options: ["50 metre", "150 metre", "100 metre", "20 metre"],
     answer: 1,
     explanation: "Yerleşim yeri dışındaki yollarda reflektörler, hızlı seyreden diğer araçların güvenle durabilmesi için en az 150 metre mesafeden net şekilde görülebilmelidir.",
+    visual: "yol-reflektor",
     year: 2022,
   },
   {

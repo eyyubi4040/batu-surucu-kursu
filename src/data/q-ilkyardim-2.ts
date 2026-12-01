@@ -69,6 +69,7 @@ export const ilkYardim2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Otoyol ve şehirler arası yollarda işaretler, diğer sürücülerin en az 150 metreden açıkça görebileceği mesafeye yerleştirilmelidir.",
+    visual: "yol-reflektor",
     year: 2025,
   },
   {

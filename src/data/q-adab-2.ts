@@ -316,6 +316,7 @@ export const adab2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Karşılaşmalarda engel kimin şeridindeyse o sürücü yavaşlayarak veya durarak karşıdan gelen araca yol vermelidir.",
+    visual: "yol-dar-karsilasma",
     year: 2019,
   },
   {

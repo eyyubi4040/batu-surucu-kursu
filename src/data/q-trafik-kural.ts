@@ -216,6 +216,7 @@ export const trafikKuralQuestions: Question[] = [
     options: ["50", "75", "100", "150"],
     answer: 2,
     explanation: "Uzun huzmeli farlar, aracın önündeki yolu geceleyin en az 100 metre mesafeden aydınlatabilmelidir.",
+    visual: "gosterge-uzun-far",
     year: 2020,
   },
   {
@@ -225,6 +226,7 @@ export const trafikKuralQuestions: Question[] = [
     options: ["50", "100", "150", "250"],
     answer: 2,
     explanation: "Karşılaşmalarda, karşıdan gelen sürücünün gözünü kamaştırmamak için en az 150 metre kala kısa huzmeli farlara geçilmelidir.",
+    visual: "trafik-gece-far",
     year: 2025,
   },
   {
@@ -239,6 +241,7 @@ export const trafikKuralQuestions: Question[] = [
     ],
     answer: 3,
     explanation: "Sis lambaları görüşü azaltan sis, kar ve sağanak yağış gibi hava koşullarında kullanılır. Gereksiz kullanımı diğer sürücülerin gözünü kamaştırır.",
+    visual: "gosterge-sis",
     year: 2023,
   },
   {
@@ -308,6 +311,7 @@ export const trafikKuralQuestions: Question[] = [
     ],
     answer: 1,
     explanation: "Emniyet kemeri bulunan araçlarda sürücü ve kemerli koltuklarda oturan tüm yolcuların, şehir içi ve dışı ayrımı olmadan kemer takması zorunludur.",
+    visual: "gosterge-kemer",
     year: 2025,
   },
   {
@@ -322,6 +326,7 @@ export const trafikKuralQuestions: Question[] = [
     ],
     answer: 2,
     explanation: "Emniyet kemeri çarpma anında vücudu koltukta tutarak savrulma ve araçtan fırlama sonucu oluşan ağır yaralanma ve ölümleri önler.",
+    visual: "gosterge-kemer",
     year: 2023,
   },
   {
@@ -478,6 +483,7 @@ export const trafikKuralQuestions: Question[] = [
     ],
     answer: 3,
     explanation: "Otoyola girecek sürücü hızlanma şeridinde hızını akışa uydurur ve otoyoldaki araçlara yol vererek güvenli şekilde katılır.",
+    visual: "yol-otoyol-giris",
     year: 2025,
   },
   {

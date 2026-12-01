@@ -154,6 +154,7 @@ export const ilkYardimQuestions: Question[] = [
     ],
     answer: 3,
     explanation: "Bebeklerde kalp masajı, göğüs kemiğinin alt yarısına iki parmak ucu ile yaklaşık 4 cm derinlikte bası yapılarak uygulanır.",
+    visual: "iy-bebek-cpr",
     year: 2023,
   },
   {
@@ -311,6 +312,7 @@ export const ilkYardimQuestions: Question[] = [
     ],
     answer: 0,
     explanation: "Burun kanamasında baş öne eğilir ve burun kanatları 5 dakika sıkılır; baş geriye yatırılırsa kan yutulur veya hava yoluna kaçar.",
+    visual: "iy-burun-kanama",
     year: 2023,
   },
   {
@@ -666,6 +668,7 @@ export const ilkYardimQuestions: Question[] = [
     ],
     answer: 3,
     explanation: "Bilinci kapalı yetişkinde nabız boyundaki şah damarından kontrol edilir; bebeklerde ise kol atardamarı tercih edilir.",
+    visual: "iy-kanama-baski",
     year: 2021,
   },
   {

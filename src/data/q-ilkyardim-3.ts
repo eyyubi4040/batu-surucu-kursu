@@ -27,6 +27,7 @@ export const ilkYardim3Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Boyun veya baş bölgesindeki şiddetli kanamalarda yaralanan tarafın şah damarına (karotis arter) parmakla hafif baskı uygulanarak kanama kontrol altına alınmaya çalışılır.",
+    visual: "iy-kanama-baski",
     year: 2022,
   },
   {
@@ -420,6 +421,7 @@ export const ilkYardim3Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Vücudun en uzun kemiği olan uyluk kırıklarında tam hareketsizlik sağlamak için dış atel koltuk altından topuğa kadar uzanmalıdır.",
+    visual: "iy-bacak-atel",
     year: 2025,
   },
   {

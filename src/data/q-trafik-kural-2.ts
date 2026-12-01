@@ -119,6 +119,7 @@ export const trafikKural2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Geceleyin öndeki aracı geçerken, sürücünün dikiz aynasından gözünün kamaşmasını engellemek için araçla yan yana gelene kadar kısa huzmeli farlar kullanılmalıdır.",
+    visual: "trafik-gece-far",
     year: 2024,
   },
   {
@@ -245,6 +246,7 @@ export const trafikKural2Questions: Question[] = [
     ],
     answer: 3,
     explanation: "Dönüş veya şerit değiştirme lambaları manevraya başlanmadan önce yakılmalı, hareket tamamlanır tamamlanmaz diğer sürücüleri yanıltmamak için kapatılmalıdır.",
+    visual: "gosterge-sinyal",
     year: 2024,
   },
   {
@@ -296,6 +298,7 @@ export const trafikKural2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "İniş eğimli yollarda araç kayarsa kaldırıma çarpıp durması için ön tekerlekler sağa çevrilmeli, el freni çekilmeli ve şanzıman geri vitese takılmalıdır.",
+    visual: "park-egim-inis",
     year: 2025,
   },
   {
@@ -319,6 +322,7 @@ export const trafikKural2Questions: Question[] = [
     ],
     answer: 0,
     explanation: "Geceleyin öndeki aracı takip ederken öndeki sürücünün dikiz aynasından gözünü kamaştırmamak için kısa huzmeli farlar yakılmalıdır.",
+    visual: "trafik-gece-far",
     year: 2023,
   },
   {
@@ -361,6 +365,7 @@ export const trafikKural2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Görüş mesafesinin açık olduğu normal hava şartlarında sis lambalarını yakmak diğer sürücülerin gözünü kamaştırır ve kanunen yasaktır.",
+    visual: "gosterge-sis",
     year: 2022,
   },
   {
@@ -538,6 +543,7 @@ export const trafikKural2Questions: Question[] = [
     options: ["50 metreden", "100 metreden", "150 metreden", "200 metreden"],
     answer: 2,
     explanation: "Bozulan aracın önüne ve arkasına konulan yansıtıcı reflektörler, yaklaşan diğer sürücüler tarafından en az 150 metreden net bir şekilde görülebilecek mesafeye yerleştirilmelidir.",
+    visual: "yol-reflektor",
     year: 2024,
   },
   {

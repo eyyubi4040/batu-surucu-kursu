@@ -55,6 +55,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 3,
     explanation: "Aşınan segman ve supap keçelerinden yanma odasına yağ sızması durumunda motor yağ yakar ve bu durum egzozdan mavi duman çıkmasına neden olur.",
+    visual: "sema-egzoz-mavi",
     year: 2022,
   },
   {
@@ -168,6 +169,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Sıcak soğutma sistemi yüksek basınç altındadır; kapağın ani açılması kaynar sıvı ve buharın fışkırarak ağır yanıklara yol açmasına neden olur.",
+    visual: "sema-kaput-ici",
     year: 2020,
   },
   {
@@ -182,6 +184,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Termostat açık kaldığında soğutma sıvısı sürekli radyatörden dolaşır; motor soğuk kalır, yakıt tüketimi artar ve araç içi kalorifer yeterince sıcak hava üflemez.",
+    visual: "sema-sogutma-sistemi",
     year: 2023,
   },
   {
@@ -196,6 +199,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 0,
     explanation: "Motor yağı seviyesinin ideal konumu yağ ölçüm çubuğundaki iki işaret (MIN ve MAX) arasıdır; eksik veya fazla yağ motora zarar verir.",
+    visual: "sema-yag-cubugu",
     year: 2022,
   },
   {
@@ -619,6 +623,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Fan müşürü radyatördeki suyun sıcaklığını algılar; kritik sıcaklık aşıldığında devreyi tamamlayarak elektrikli soğutma fanını devreye sokar.",
+    visual: "sema-sogutma-sistemi",
     year: 2022,
   },
   {
@@ -676,6 +681,7 @@ export const motor2Questions: Question[] = [
     ],
     answer: 0,
     explanation: "Ayağın debriyaj pedalı üzerinde tutulması yarım kavrama etkisi yapar; baskı ve balata sürekli sürtünerek aşırı ısınır ve erken tükenir.",
+    visual: "sema-debriyaj-pedal",
     year: 2021,
   },
   {

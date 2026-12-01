@@ -385,6 +385,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 2,
     explanation: "Sürücünün dikkatini çekmek ve optik yanılsamayla hızı düşürmek için kavşak, gişe ve viraj yaklaşımlarına çizilen bu enine çizgiler yavaşlama uyarı çizgileridir.",
+    visual: "yol-yavaslama-cizgisi",
     year: 2025,
   },
   {
@@ -413,6 +414,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 0,
     explanation: "Görüş açısını kapatarak geçitten geçen yayaların hayatını tehlikeye atmamak için yaya ve okul geçitlerine yaklaşırken öndeki araçları geçmek yasaktır.",
+    visual: "yol-sollama-yaya",
     year: 2024,
   },
   {
@@ -511,6 +513,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 3,
     explanation: "Gece ışıklı işaret çubuğunun vücut önünde kavisli olarak yatay hareket ettirilmesi 'Gece Dur' işaretidir; yaklaşan araçların durmasını bildirir.",
+    visual: "polis-gece-dur",
     year: 2023,
   },
   {
@@ -525,6 +528,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 0,
     explanation: "Trafiği yöneten polisin kolunu yukarıdan aşağıya doğru sallaması o yöndeki araçların hızlarını azaltmaları (yavaşlamaları) gerektiğini bildirir.",
+    visual: "polis-yavasla",
     year: 2021,
   },
   {
@@ -539,6 +543,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Görevlinin kolunu dirsekten bükerek öne-arkaya sallaması, trafiğin akışını canlandırmak ve araçları hızlandırmak amacıyla yapılan işarettir.",
+    visual: "polis-hizlan",
     year: 2024,
   },
   {
@@ -581,6 +586,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 3,
     explanation: "2918 sayılı KTK'ya göre kontrolsüz kavşaklarda lastik tekerlekli traktör ve iş makinesi sürücüleri, diğer motorlu araçlara ilk geçiş hakkını vermek zorundadır.",
+    visual: "kavsak-traktor",
     year: 2023,
   },
   {
@@ -637,6 +643,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 1,
     explanation: "Demiryolu geçitlerine yaklaşırken ve geçit üzerinde görüş açısı kısıtlı olduğundan öndeki araçları sollamak ve geçmek kesinlikle yasaktır.",
+    visual: "yol-hemzemin-gecit",
     year: 2025,
   },
   {
@@ -665,6 +672,7 @@ export const trafikIsaret2Questions: Question[] = [
     ],
     answer: 3,
     explanation: "2918 sayılı Karayolları Trafik Kanunu'na göre kavşaklara, demiryolu geçitlerine ve yaya geçitlerine 5 metre mesafe içinde duraklamak yasaktır.",
+    visual: "yol-hemzemin-gecit",
     year: 2023,
   },
 ];

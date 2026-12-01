@@ -13,7 +13,7 @@ const GREEN = "#22d665";
 const BLUE = "#2d8cff";
 
 /**
- * 24 adet yüksek çözünürlüklü, profesyonel stüdyo & 3D eğitim illüstrasyonu.
+ * 44 adet yüksek çözünürlüklü, profesyonel stüdyo & 3D eğitim illüstrasyonu.
  * Google Cloud Storage CDN üzerinden WebP olarak sunulur.
  */
 const ILLUSTRATION_VISUALS: Partial<Record<VisualKey, { alt: string; file: string }>> = {
@@ -22,6 +22,10 @@ const ILLUSTRATION_VISUALS: Partial<Record<VisualKey, { alt: string; file: strin
   "sema-aku-kutup": { alt: "12V otomobil aküsü ve kutup başları teknik görünümü", file: "sema-aku-kutup.webp" },
   "sema-lastik-asinma": { alt: "Lastik hava basıncına göre taban temas ve aşınma profilleri", file: "sema-lastik-asinma.webp" },
   "sema-yag-cubugu": { alt: "Motor yağ kontrol çubuğu MIN-MAX seviye göstergesi", file: "sema-yag-cubugu.webp" },
+  "sema-kaput-ici": { alt: "Kaputu açık modern otomobil motor bölmesi temel parçaları", file: "sema-kaput-ici.webp" },
+  "sema-sogutma-sistemi": { alt: "Otomobil motor soğutma sistemi radyatör, termostat ve devirdaim şeması", file: "sema-sogutma-sistemi.webp" },
+  "sema-egzoz-mavi": { alt: "Araç egzozundan belirgin mavi duman çıkışı görünümü", file: "sema-egzoz-mavi.webp" },
+  "sema-debriyaj-pedal": { alt: "Manuel vitesli araçta debriyaj, fren ve gaz pedalları", file: "sema-debriyaj-pedal.webp" },
 
   // İlk Yardım Pozisyonları & Manevralar
   "pozisyon-koma": { alt: "İlk yardım yarı yüzükoyun yan yatış pozisyonu", file: "pozisyon-koma.webp" },
@@ -34,15 +38,31 @@ const ILLUSTRATION_VISUALS: Partial<Record<VisualKey, { alt: string; file: strin
   "uygulama-turnike": { alt: "Üst kola geniş bandaj ve sıkma çubuğu ile turnike uygulaması", file: "uygulama-turnike.webp" },
   "uygulama-kalp-masaji": { alt: "Yetişkinde dirsekler bükülmeden dik açılı göğüs basısı uygulaması", file: "uygulama-kalp-masaji.webp" },
   "uygulama-ucgen-sargi": { alt: "Kol kırığında üçgen sargı bezi ile tespit askısı", file: "uygulama-ucgen-sargi.webp" },
+  "iy-bebek-cpr": { alt: "Bebeklerde iki parmakla uygulanan temel yaşam desteği kalp masajı", file: "iy-bebek-cpr.webp" },
+  "iy-kanama-baski": { alt: "Vücuttaki ana atardamar kanama baskı noktaları şeması", file: "iy-kanama-baski.webp" },
+  "iy-bacak-atel": { alt: "Uyluk ve bacak kırığında uzun dış atel tespiti uygulaması", file: "iy-bacak-atel.webp" },
+  "iy-burun-kanama": { alt: "Burun kanamasında baş hafif öne eğik burun kanatlarına bası", file: "iy-burun-kanama.webp" },
 
   // Trafik, Kavşaklar, Polis İşaretleri & Yol Çizgileri
   "kavsak-kontrolsuz": { alt: "Kontrolsüz dört kollu kavşakta 1, 2 ve 3 numaralı araçlar", file: "kavsak-kontrolsuz.webp" },
   "kavsak-ananyol-tali": { alt: "Ana yol ve tali yol levhalı kavşakta 1 ve 2 numaralı araçlar", file: "kavsak-ananyol-tali.webp" },
   "kavsak-gecis-ustunlugu": { alt: "Kavşakta ambulans, itfaiye, polis ve sivil araç karşılaşması", file: "kavsak-gecis-ustunlugu.webp" },
   "kavsak-donel": { alt: "Dönel kavşak ada içi ve girişindeki 1 ve 2 numaralı araçlar", file: "kavsak-donel.webp" },
+  "kavsak-traktor": { alt: "Kontrolsüz kavşakta karşılaşan tarım traktörü ve otomobil", file: "kavsak-traktor.webp" },
   "polis-dur": { alt: "Trafik polisinin sağ kolunu dik yukarı kaldırdığı işaret", file: "polis-dur.webp" },
   "polis-gec": { alt: "Trafik polisinin iki kolunu yanlara yatay açtığı işaret", file: "polis-gec.webp" },
+  "polis-gece-dur": { alt: "Trafik polisinin gece ışıklı çubuğu göğüs hizasında yay şeklinde sallaması", file: "polis-gece-dur.webp" },
+  "polis-yavasla": { alt: "Trafik polisinin yere paralel koluyla elini aşağı yukarı sallaması", file: "polis-yavasla.webp" },
+  "polis-hizlan": { alt: "Trafik polisinin kolunu dirsekten bükerek seri hareket ettirmesi", file: "polis-hizlan.webp" },
   "yol-cizgisi-kesik": { alt: "Yan yana devamlı ve kesik çizgili iki şeritli karayolu", file: "yol-cizgisi-kesik.webp" },
+  "yol-yavaslama-cizgisi": { alt: "Aralıkları giderek daralan enine beyaz yavaşlama uyarı çizgileri", file: "yol-yavaslama-cizgisi.webp" },
+  "yol-otoyol-giris": { alt: "Otoyol hızlanma ve katılma şeridinden ana yola giriş yapan araç", file: "yol-otoyol-giris.webp" },
+  "yol-reflektor": { alt: "Karayolunda arızalanan aracın önüne ve arkasına yerleştirilmiş üçgen reflektörler", file: "yol-reflektor.webp" },
+  "yol-sollama-yaya": { alt: "Yaya geçidine yaklaşırken öndeki aracı sollamaya çalışan araç", file: "yol-sollama-yaya.webp" },
+  "park-egim-inis": { alt: "İniş eğimli yolda ön tekerlekleri kaldırıma çevrilmiş park halinde araç", file: "park-egim-inis.webp" },
+  "yol-dar-karsilasma": { alt: "Dar yolda şeridi park etmiş araçla kapalı sürücü ile karşıdan gelen araç", file: "yol-dar-karsilasma.webp" },
+  "yol-hemzemin-gecit": { alt: "Bariyerleri kapalı ve ışıkları yanan demiryolu hemzemin geçidi", file: "yol-hemzemin-gecit.webp" },
+  "trafik-gece-far": { alt: "Gece karşıdan gelen araçla karşılaşmada kısa huzmeli far aydınlatması", file: "trafik-gece-far.webp" },
 
   // Trafik Adabı
   "adab-fermuar": { alt: "Çok şeritli otoyolda acil yardım aracı için açılan kurtarma koridoru", file: "adab-fermuar.webp" },
@@ -285,6 +305,38 @@ const INDICATORS: Partial<Record<VisualKey, IndicatorDef>> = {
         >
           ABS
         </text>
+      </g>
+    ),
+  },
+
+  "gosterge-kemer": {
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: RED,
+    symbol: (
+      <g>
+        {/* ISO 2575 Emniyet Kemeri ikazı */}
+        <circle cx="54" cy="27" r="7" fill={RED} />
+        <path
+          d="M42 38 C36 38 34 44 35 54 L37 74 H51 L52 60 H65 L68 74 H76 L72 52 C71 48 67 46 61 46 H50 L49 38 Z"
+          stroke={RED}
+          strokeWidth="3.6"
+          strokeLinejoin="round"
+          fill="none"
+        />
+        {/* Çapraz kemer bandı */}
+        <line x1="36" y1="36" x2="62" y2="62" stroke={RED} strokeWidth="5.2" strokeLinecap="round" />
+      </g>
+    ),
+  },
+
+  "gosterge-sinyal": {
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: GREEN,
+    symbol: (
+      <g>
+        {/* ISO 2575 Sağ-Sol Dönüş Sinyal Okları */}
+        <path d="M43 44 H32 V35 L16 50 L32 65 V56 H43 Z" fill={GREEN} />
+        <path d="M57 44 H68 V35 L84 50 L68 65 V56 H57 Z" fill={GREEN} />
       </g>
     ),
   },
