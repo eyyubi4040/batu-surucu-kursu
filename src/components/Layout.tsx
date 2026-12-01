@@ -14,6 +14,7 @@ import {
   X,
   Clock,
   CircleUserRound,
+  TrafficCone,
 } from "lucide-react";
 import { LOGO, SITE, whatsappLink } from "../config/site";
 import { ButtonLink, cx, spring } from "./ui";
@@ -189,10 +190,10 @@ function Header() {
 
 const TABS = [
   { to: "/", label: "Ana Sayfa", icon: Home, end: true },
-  { to: "/ehliyet-siniflari", label: "Sınıflar", icon: Car },
+  { to: "/trafik-levhalari", label: "Levhalar", icon: TrafficCone },
   { to: "/sinav", label: "e-Sınav", icon: BookOpenCheck, primary: true },
+  { to: "/ehliyet-siniflari", label: "Sınıflar", icon: Car },
   { to: "/on-kayit", label: "Kayıt", icon: CircleUserRound },
-  { to: "/iletisim", label: "İletişim", icon: MapPin },
 ];
 
 function MobileTabBar() {
