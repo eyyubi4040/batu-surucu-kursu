@@ -204,24 +204,29 @@ export default function Yonetim() {
     );
   }, [list, q, filter]);
 
-  function exportCsv() {
-    const rows = [["Tarih", "Tür", "Ad Soyad", "Telefon", "Sınıf", "Özel Şifre", "Mesaj", "Durum"]];
-    filtered.forEach((b) =>
-      rows.push([
-        new Date(b.tarih).toLocaleString("tr-TR"),
-        b.tur,
-        b.adSoyad,
-        b.telefon,
-        b.sinif ?? "",
-        b.ozelSifre ?? "",
-        b.mesaj ?? "",
-        DURUM[b.durum].l,
-      ]),
-    );
-    const csv = "\ufeff" + rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(";")).join("\n");
+  function exportExcel() {
+    const esc = (v: string) =>
+      v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const headers = ["Tarih", "Tür", "Ad Soyad", "Telefon", "Sınıf", "Özel Şifre", "Mesaj", "Durum"];
+    const bodyRows = filtered
+      .map((b) => {
+        const cols = [
+          new Date(b.tarih).toLocaleString("tr-TR"),
+          b.tur === "on-kayit" ? "Ön kayıt" : "İletişim",
+          b.adSoyad,
+          b.telefon,
+          b.sinif ?? "",
+          b.ozelSifre ?? "",
+          b.mesaj ?? "",
+          DURUM[b.durum].l,
+        ];
+        return `<tr>${cols.map((c, idx) => `<td${idx === 3 ? ' style="mso-number-format:\'\\@\'"' : ""}>${esc(c)}</td>`).join("")}</tr>`;
+      })
+      .join("");
+    const html = `\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8" /><style>th{background:#1e293b;color:#fff;font-weight:bold;padding:6px 10px;border:1px solid #cbd5e1}td{padding:6px 10px;border:1px solid #cbd5e1}</style></head><body><table><thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${bodyRows}</tbody></table></body></html>`;
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    a.download = `batu-basvurular-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.href = URL.createObjectURL(new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" }));
+    a.download = `batu-kursiyerler-${new Date().toISOString().slice(0, 10)}.xls`;
     a.click();
     URL.revokeObjectURL(a.href);
   }
@@ -275,8 +280,8 @@ export default function Yonetim() {
           <Button type="button" variant="ghost" onClick={load} aria-label="Yenile">
             <RefreshCw className={cx("size-4", loading && "animate-spin")} aria-hidden />
           </Button>
-          <Button type="button" variant="secondary" onClick={exportCsv}>
-            <Download className="size-4" aria-hidden /> <span className="hidden sm:inline">CSV</span>
+          <Button type="button" variant="secondary" onClick={exportExcel}>
+            <Download className="size-4" aria-hidden /> <span className="hidden sm:inline">Excel İndir</span>
           </Button>
           <Button
             type="button"
