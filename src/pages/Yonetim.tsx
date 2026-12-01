@@ -158,9 +158,10 @@ export default function Yonetim() {
 
   async function addStudent(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setAddErr("");
     setAdding(true);
-    const fd = new FormData(e.currentTarget);
+    const fd = new FormData(form);
     const payload = {
       adSoyad: String(fd.get("adSoyad") ?? ""),
       telefon: String(fd.get("telefon") ?? ""),
@@ -174,7 +175,7 @@ export default function Yonetim() {
       });
       if (!d.ok) throw new Error(d.hata ?? "Kayıt eklenemedi");
       setList((prev) => [d.kayit, ...prev]);
-      e.currentTarget.reset();
+      form.reset();
       setShowAdd(false);
     } catch (e) {
       setAddErr((e as Error).message);
