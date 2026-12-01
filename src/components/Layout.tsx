@@ -17,6 +17,7 @@ import {
   TrafficCone,
 } from "lucide-react";
 import { LOGO, SITE, whatsappLink } from "../config/site";
+import { useStudentAccess } from "../lib/student";
 import { ButtonLink, cx, spring } from "./ui";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { StoreBadges } from "./StoreBadges";
@@ -49,6 +50,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const { isUnlocked } = useStudentAccess();
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
@@ -123,9 +125,11 @@ function Header() {
           >
             <Phone className="size-4 text-brand-400" aria-hidden /> {SITE.phone}
           </a>
-          <ButtonLink to="/on-kayit" size="sm" className="px-3.5 py-1.5 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm">
-            Ön Kayıt Ol
-          </ButtonLink>
+          {!isUnlocked && (
+            <ButtonLink to="/on-kayit" size="sm" className="px-3.5 py-1.5 text-xs font-bold sm:px-5 sm:py-2.5 sm:text-sm">
+              Ön Kayıt Ol
+            </ButtonLink>
+          )}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -175,8 +179,8 @@ function Header() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <ButtonLink to="/on-kayit">Ön Kayıt Ol</ButtonLink>
+            <div className={cx("mt-3 grid gap-2", isUnlocked ? "grid-cols-1" : "grid-cols-2")}>
+              {!isUnlocked && <ButtonLink to="/on-kayit">Ön Kayıt Ol</ButtonLink>}
               <ButtonLink to={SITE.phoneHref} variant="secondary">
                 <Phone className="size-4" aria-hidden /> Ara
               </ButtonLink>
@@ -198,13 +202,20 @@ const TABS = [
 
 function MobileTabBar() {
   const { pathname } = useLocation();
+  const { isUnlocked } = useStudentAccess();
+  const tabs = isUnlocked
+    ? [
+        ...TABS.slice(0, 4),
+        { to: "/iletisim", label: "İletişim", icon: MapPin },
+      ]
+    : TABS;
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-950/95 shadow-[0_-8px_24px_rgba(0,0,0,0.7)] backdrop-blur-xl lg:hidden pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))]"
       aria-label="Hızlı erişim"
     >
       <ul className="mx-auto grid h-14 max-w-md grid-cols-5 items-center">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <li key={t.to} className="flex">
             <NavLink
               to={t.to}
@@ -252,6 +263,7 @@ function MobileTabBar() {
 
 function Footer() {
   const { pathname } = useLocation();
+  const { isUnlocked } = useStudentAccess();
   return (
     <footer className="relative mt-24 border-t border-white/10 bg-ink-950 pb-28 lg:pb-6">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
@@ -298,7 +310,7 @@ function Footer() {
           <ul className="flex flex-col gap-3 text-sm text-white/70">
             <li><Link className="hover:text-white" to="/kurumsal">Hakkımızda</Link></li>
             <li><Link className="hover:text-white" to="/ehliyet-siniflari">Ehliyet Sınıfları</Link></li>
-            <li><Link className="hover:text-white" to="/on-kayit">Ön Kayıt</Link></li>
+            {!isUnlocked && <li><Link className="hover:text-white" to="/on-kayit">Ön Kayıt</Link></li>}
             <li><Link className="hover:text-white" to="/iletisim">İletişim</Link></li>
           </ul>
         </div>

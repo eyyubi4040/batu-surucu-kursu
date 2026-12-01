@@ -2,11 +2,13 @@ import { motion } from "motion/react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { IMAGES } from "../config/site";
 import { LICENSES } from "../data/licenses";
+import { useStudentAccess } from "../lib/student";
 import { ButtonLink, PageHero, Reveal, spring, staggerChild, staggerParent, usePageMeta } from "../components/ui";
 import { CtaBanner } from "./Home";
 
 export default function EhliyetSiniflari() {
   usePageMeta("Ehliyet Sınıfları", "B, B otomatik, A, A1, A2, M, BE, C ve D sınıfı ehliyet kursu. Yaş şartları ve eğitim içerikleri.");
+  const { isUnlocked } = useStudentAccess();
   return (
     <>
       <PageHero
@@ -91,9 +93,11 @@ export default function EhliyetSiniflari() {
                   <li key={f} className="flex items-center gap-2"><CheckCircle2 className="size-4 shrink-0" style={{ color: l.accent }} aria-hidden />{f}</li>
                 ))}
               </ul>
-              <ButtonLink to="/on-kayit" variant="secondary" className="relative mt-auto">
-                {l.code} sınıfı için ön kayıt <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
+              {!isUnlocked && (
+                <ButtonLink to="/on-kayit" variant="secondary" className="relative mt-auto">
+                  {l.code} sınıfı için ön kayıt <ArrowRight className="size-4" aria-hidden />
+                </ButtonLink>
+              )}
             </motion.li>
           ))}
         </motion.ul>

@@ -29,6 +29,7 @@ import { IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
 import { StoreBadges } from "../components/StoreBadges";
+import { useStudentAccess } from "../lib/student";
 import {
   ButtonLink,
   Reveal,
@@ -135,6 +136,7 @@ function SampleQuestion() {
 function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 80]);
+  const { isUnlocked } = useStudentAccess();
   return (
     <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(8.5rem+env(safe-area-inset-top,0px))] pb-20 sm:pt-36 sm:pb-24">
       {/* 1. Tüm üst kısmı kapsayan sinematik arka plan görseli */}
@@ -171,9 +173,15 @@ function Hero() {
             {" "}ile sınava hazır hissetmeden direksiyona oturmazsın.
           </motion.p>
           <motion.div variants={staggerChild} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <ButtonLink to="/on-kayit" size="lg">
-              Ücretsiz Ön Kayıt <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
+            {isUnlocked ? (
+              <ButtonLink to="/trafik-levhalari" size="lg">
+                122 Trafik Levhası <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+            ) : (
+              <ButtonLink to="/on-kayit" size="lg">
+                Ücretsiz Ön Kayıt <ArrowRight className="size-4" aria-hidden />
+              </ButtonLink>
+            )}
             <ButtonLink to="/sinav" size="lg" variant="secondary" className="bg-ink-950/60 backdrop-blur-md">
               <BookOpenCheck className="size-5 text-amber-brand" aria-hidden /> e-Sınav Çöz
             </ButtonLink>
@@ -692,6 +700,8 @@ function InteractiveQuiz() {
 }
 
 export function CtaBanner() {
+  const { isUnlocked } = useStudentAccess();
+  if (isUnlocked) return null;
   return (
     <section className="container-x pt-28">
       <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-500 to-[#ff6a00] p-8 text-center sm:p-14">
