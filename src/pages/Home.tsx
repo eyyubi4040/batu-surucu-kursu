@@ -29,7 +29,7 @@ import { IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { TrafficSign } from "../components/TrafficSign";
 import { StoreBadges } from "../components/StoreBadges";
-import { RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
+import { DriverLicenseVisual, RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
 import { useStudentAccess } from "../lib/student";
 import {
   ButtonLink,
@@ -137,7 +137,7 @@ function SampleQuestion() {
 function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 80]);
-  const { isUnlocked } = useStudentAccess();
+  const { isUnlocked, studentInfo } = useStudentAccess();
   return (
     <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(8.5rem+env(safe-area-inset-top,0px))] pb-20 sm:pt-36 sm:pb-24">
       {/* 1. Tüm üst kısmı kapsayan sinematik arka plan görseli */}
@@ -160,9 +160,9 @@ function Hero() {
       </div>
 
       {/* 2. Hero İçerik Alanı */}
-      <div className="container-x relative z-10 flex flex-col items-start justify-center">
-        {/* Güçlü Başlık & Değer Önerisi */}
-        <motion.div variants={staggerParent} initial="hidden" animate="show" className="flex max-w-2xl flex-col items-start gap-6 lg:max-w-3xl">
+      <div className="container-x relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        {/* Sol: Güçlü Başlık & Değer Önerisi */}
+        <motion.div variants={staggerParent} initial="hidden" animate="show" className="flex max-w-2xl flex-col items-start gap-6">
           <motion.span variants={staggerChild} className="eyebrow border-white/20 bg-ink-950/60 backdrop-blur-md">
             <BadgeCheck className="size-3.5" aria-hidden /> {SITE.city} · MEB onaylı sürücü kursu
           </motion.span>
@@ -197,6 +197,16 @@ function Hero() {
             <li className="flex items-center gap-2"><TrendingUp className="size-4 text-signal-green" aria-hidden /><b className="text-white">%{SITE.stats.passRate}</b> sınav başarısı</li>
             <li className="flex items-center gap-2"><Users className="size-4 text-brand-400" aria-hidden /><b className="text-white">{SITE.stats.graduates.toLocaleString("tr-TR")}+</b> mezun</li>
           </motion.ul>
+        </motion.div>
+
+        {/* Sağ: 3D Yüzen Yeni Nesil T.C. Sürücü Belgesi Vitrini */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ ...softSpring, delay: 0.2 }}
+          className="flex justify-center lg:justify-end"
+        >
+          <DriverLicenseVisual size="lg" holderName={isUnlocked ? studentInfo.name : undefined} />
         </motion.div>
       </div>
     </section>

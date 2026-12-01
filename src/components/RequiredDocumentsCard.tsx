@@ -60,6 +60,167 @@ const DOCS = [
   },
 ] as const;
 
+export function DriverLicenseVisual({
+  size = "sm",
+  holderName,
+  className = "",
+}: {
+  size?: "sm" | "lg";
+  holderName?: string;
+  className?: string;
+}) {
+  const isLg = size === "lg";
+  const displayName = holderName && holderName !== "Kayıtlı Kursiyer" ? holderName.toUpperCase() : null;
+
+  return (
+    <motion.div
+      aria-hidden
+      animate={{ y: [0, isLg ? -10 : -5, 0] }}
+      transition={{ duration: isLg ? 6 : 5.5, repeat: Infinity, ease: "easeInOut" }}
+      className={cx(
+        "relative shrink-0 select-none",
+        isLg ? "h-56 w-[340px] sm:h-64 sm:w-[400px]" : "h-32 w-60 sm:h-34 sm:w-64",
+        className,
+      )}
+    >
+      {/* Arkadaki Yumuşak Işık Haznesi */}
+      {isLg && (
+        <div className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-brand-500/30 via-amber-brand/25 to-sky-500/30 blur-3xl" />
+      )}
+
+      {/* Arkadaki Onaylı Evrak Sayfası */}
+      <div
+        className={cx(
+          "absolute top-0 right-1 rotate-6 rounded-2xl border border-white/15 bg-gradient-to-br from-white/14 to-white/[0.04] backdrop-blur-md shadow-2xl",
+          isLg ? "h-48 w-68 p-5" : "h-28 w-44 p-3",
+        )}
+      >
+        <div className="flex items-center justify-between">
+          <div className={cx("rounded-full bg-white/30", isLg ? "h-2 w-24" : "h-1.5 w-14")} />
+          <span
+            className={cx(
+              "grid place-items-center rounded-full bg-signal-green/25 text-signal-green",
+              isLg ? "size-7" : "size-5",
+            )}
+          >
+            <Check className={isLg ? "size-4" : "size-3"} />
+          </span>
+        </div>
+        <div className={cx("flex flex-col", isLg ? "mt-4 gap-2.5" : "mt-2.5 gap-1.5")}>
+          <div className={cx("rounded-full bg-white/18", isLg ? "h-2 w-40" : "h-1.5 w-24")} />
+          <div className={cx("rounded-full bg-white/14", isLg ? "h-2 w-32" : "h-1.5 w-20")} />
+          <div className={cx("rounded-full bg-white/10", isLg ? "h-2 w-28" : "h-1.5 w-16")} />
+          {isLg && <div className="mt-2 h-2 w-20 rounded-full bg-amber-brand/35" />}
+        </div>
+      </div>
+
+      {/* Öndeki Yeni Nesil T.C. Sürücü Belgesi Kartı */}
+      <div
+        className={cx(
+          "absolute bottom-0 left-0 -rotate-3 overflow-hidden border border-white/25 bg-gradient-to-br from-[#f472b6]/30 via-[#1e293b]/95 to-[#38bdf8]/30 shadow-[0_22px_50px_-12px_rgba(0,0,0,0.92),0_0_40px_-8px_rgba(245,158,11,0.32)] backdrop-blur-xl",
+          isLg ? "h-[196px] w-[320px] rounded-3xl p-5 sm:h-[212px] sm:w-[348px]" : "h-[116px] w-[204px] rounded-2xl p-3",
+        )}
+      >
+        {/* Holografik parlaklık */}
+        <div
+          className={cx(
+            "pointer-events-none absolute -top-10 -right-8 rounded-full bg-gradient-to-br from-amber-brand/35 via-pink-400/25 to-sky-400/35 blur-xl",
+            isLg ? "size-44" : "size-28",
+          )}
+        />
+        {/* Üst Şerit: TR Rozeti + Başlık */}
+        <div className="relative flex items-center justify-between gap-2">
+          <div className={cx("flex items-center", isLg ? "gap-2.5" : "gap-1.5")}>
+            <span
+              className={cx(
+                "grid place-items-center rounded bg-[#0e56b5] font-black tracking-wider text-white shadow-xs",
+                isLg ? "h-8 w-11 rounded-md text-xs" : "h-5 w-7 text-[9px]",
+              )}
+            >
+              TR
+            </span>
+            <div className="leading-none">
+              <div
+                className={cx(
+                  "font-bold tracking-widest text-white/65 uppercase",
+                  isLg ? "text-[10px]" : "text-[7px]",
+                )}
+              >
+                Türkiye Cumhuriyeti
+              </div>
+              <div
+                className={cx(
+                  "mt-0.5 font-extrabold tracking-wide text-white",
+                  isLg ? "text-sm sm:text-[15px]" : "text-[9.5px]",
+                )}
+              >
+                SÜRÜCÜ BELGESİ
+              </div>
+            </div>
+          </div>
+          <span
+            className={cx(
+              "rounded bg-white/15 font-black text-amber-brand",
+              isLg ? "px-2.5 py-1 text-xs" : "px-1.5 py-0.5 text-[9px]",
+            )}
+          >
+            B · A2
+          </span>
+        </div>
+
+        {/* Orta Alan: Fotoğraf Silüeti + Çip + Bilgiler */}
+        <div className={cx("relative flex items-center", isLg ? "mt-5 gap-4" : "mt-2.5 gap-2.5")}>
+          {/* Biyometrik Fotoğraf Yuvası */}
+          <div
+            className={cx(
+              "grid shrink-0 place-items-center overflow-hidden border border-white/20 bg-gradient-to-b from-white/15 to-white/5",
+              isLg ? "h-22 w-18 rounded-xl" : "h-12 w-10 rounded-lg",
+            )}
+          >
+            <svg viewBox="0 0 36 44" className={cx("text-white/60", isLg ? "size-14" : "size-8")} fill="currentColor">
+              <circle cx="18" cy="14" r="7" />
+              <path d="M5 42 C5 31 11 25 18 25 C25 25 31 31 31 42 Z" />
+            </svg>
+          </div>
+
+          <div className={cx("flex flex-1 flex-col", isLg ? "gap-2.5" : "gap-1.5")}>
+            {/* Altın Akıllı Çip + Kurs Adı */}
+            <div className="flex items-center justify-between">
+              <div
+                className={cx(
+                  "border border-amber-300/60 bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-xs",
+                  isLg ? "h-7 w-9 rounded-[5px]" : "h-4 w-5.5 rounded-[3px]",
+                )}
+              />
+              <span className={cx("font-bold tracking-wider text-white/55", isLg ? "text-[11px]" : "text-[8px]")}>
+                BATU KURS
+              </span>
+            </div>
+            {displayName ? (
+              <div className={cx("truncate font-extrabold tracking-wide text-white/95", isLg ? "text-xs sm:text-sm" : "text-[9px]")}>
+                {displayName}
+              </div>
+            ) : (
+              <div className={cx("rounded-full bg-white/35", isLg ? "h-2.5 w-36" : "h-1.5 w-24")} />
+            )}
+            <div className={cx("rounded-full bg-white/20", isLg ? "h-2 w-24" : "h-1.5 w-16")} />
+          </div>
+        </div>
+      </div>
+
+      {/* Büyük Hero Modunda Yüzen Onay Rozeti */}
+      {isLg && (
+        <div className="absolute -right-2 -bottom-3 flex items-center gap-2 rounded-2xl border border-signal-green/40 bg-ink-950/90 px-3.5 py-2 text-xs font-bold text-signal-green shadow-xl backdrop-blur-md">
+          <span className="grid size-5 place-items-center rounded-full bg-signal-green/20">
+            <Check className="size-3.5" />
+          </span>
+          <span>MEB Onaylı Yeni Nesil Ehliyet</span>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
 export function RequiredDocumentsCard({ className = "" }: { className?: string }) {
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
 
@@ -106,68 +267,7 @@ export function RequiredDocumentsCard({ className = "" }: { className?: string }
 
         {/* Sağ Üst Görsel + Hazırlanan Sayacı */}
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end xl:flex-row xl:items-center">
-          {/* 3D Eğimli Yeni Nesil T.C. Sürücü Belgesi + Evrak Dosyası Görseli */}
-          <motion.div
-            aria-hidden
-            animate={{ y: [0, -5, 0] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative h-32 w-60 shrink-0 select-none sm:h-34 sm:w-64"
-          >
-            {/* Arkadaki Onaylı Evrak Sayfası */}
-            <div className="absolute top-0 right-1 h-28 w-44 rotate-6 rounded-2xl border border-white/15 bg-gradient-to-br from-white/12 to-white/[0.03] p-3 backdrop-blur-md shadow-xl">
-              <div className="flex items-center justify-between">
-                <div className="h-1.5 w-14 rounded-full bg-white/30" />
-                <span className="grid size-5 place-items-center rounded-full bg-signal-green/25 text-signal-green">
-                  <Check className="size-3" />
-                </span>
-              </div>
-              <div className="mt-2.5 flex flex-col gap-1.5">
-                <div className="h-1.5 w-24 rounded-full bg-white/15" />
-                <div className="h-1.5 w-20 rounded-full bg-white/12" />
-                <div className="h-1.5 w-16 rounded-full bg-white/10" />
-              </div>
-            </div>
-
-            {/* Öndeki Yeni Nesil T.C. Sürücü Belgesi Kartı */}
-            <div className="absolute bottom-0 left-0 h-[116px] w-[204px] -rotate-3 overflow-hidden rounded-2xl border border-white/25 bg-gradient-to-br from-[#f472b6]/30 via-[#1e293b]/95 to-[#38bdf8]/30 p-3 shadow-[0_18px_40px_-10px_rgba(0,0,0,0.9),0_0_32px_-8px_rgba(245,158,11,0.3)] backdrop-blur-xl">
-              {/* Holografik parlaklık */}
-              <div className="pointer-events-none absolute -top-10 -right-8 size-28 rounded-full bg-gradient-to-br from-amber-brand/30 via-pink-400/20 to-sky-400/30 blur-xl" />
-              {/* Üst Şerit: TR Rozeti + Başlık */}
-              <div className="relative flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="grid h-5 w-7 place-items-center rounded bg-[#0e56b5] text-[9px] font-black tracking-wider text-white shadow-xs">
-                    TR
-                  </span>
-                  <div className="leading-none">
-                    <div className="text-[7px] font-bold tracking-widest text-white/60 uppercase">Türkiye Cumhuriyeti</div>
-                    <div className="mt-0.5 text-[9.5px] font-extrabold tracking-wide text-white">SÜRÜCÜ BELGESİ</div>
-                  </div>
-                </div>
-                <span className="rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-black text-amber-brand">B · A2</span>
-              </div>
-
-              {/* Orta Alan: Fotoğraf Silüeti + Çip + Bilgiler */}
-              <div className="relative mt-2.5 flex items-center gap-2.5">
-                {/* Biyometrik Fotoğraf Yuvası */}
-                <div className="grid h-12 w-10 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/20 bg-gradient-to-b from-white/15 to-white/5">
-                  <svg viewBox="0 0 36 44" className="size-8 text-white/60" fill="currentColor">
-                    <circle cx="18" cy="14" r="7" />
-                    <path d="M5 42 C5 31 11 25 18 25 C25 25 31 31 31 42 Z" />
-                  </svg>
-                </div>
-
-                <div className="flex flex-1 flex-col gap-1.5">
-                  {/* Altın Akıllı Çip + Bilgi Satırları */}
-                  <div className="flex items-center justify-between">
-                    <div className="h-4 w-5.5 rounded-[3px] border border-amber-300/60 bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 shadow-xs" />
-                    <span className="text-[8px] font-bold tracking-wider text-white/50">BATU KURS</span>
-                  </div>
-                  <div className="h-1.5 w-24 rounded-full bg-white/35" />
-                  <div className="h-1.5 w-16 rounded-full bg-white/20" />
-                </div>
-              </div>
-            </div>
-          </motion.div>
+          <DriverLicenseVisual size="sm" />
 
           {/* Hazırlanan Sayacı */}
           <div
