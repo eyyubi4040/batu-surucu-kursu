@@ -47,7 +47,7 @@ export const SIGN_GROUP_META: Record<
   },
 };
 
-export const signImageUrl = (slug: string) => `${CDN}/signs/${slug}.webp?v=2`;
+export const signImageUrl = (slug: string) => `${CDN}/signs/${slug}.webp?v=3`;
 
 export const TRAFFIC_SIGNS: TrafficSignInfo[] = [
   // ─────────────────── TEHLİKE UYARI İŞARETLERİ (T) ───────────────────
