@@ -1,213 +1,191 @@
-import type { VisualKey } from "../data/types";
-import { SIGN_KEYS, type SignKey } from "../data/types";
+import { useId, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { X, ZoomIn } from "lucide-react";
+import { CDN } from "../config/site";
+import type { SignKey, VisualKey } from "../data/types";
+import { SIGN_KEYS } from "../data/types";
 import { TrafficSign } from "./TrafficSign";
+import { spring } from "./ui";
 
-const RED = "#ef4444";
-const AMBER = "#f59e0b";
-const GREEN = "#22c55e";
-const BLUE = "#3b82f6";
-const WHITE = "#ffffff";
-const GRAY = "#94a3b8";
-const DARK_BG = "#0f131a";
-const ROAD = "#1e293b";
-const CAR_BLUE = "#38bdf8";
-const CAR_RED = "#f43f5e";
-const CAR_YELLOW = "#facc15";
+const RED = "#ff3b30";
+const AMBER = "#ffaa00";
+const GREEN = "#22d665";
+const BLUE = "#2d8cff";
 
-export interface ExamVisualProps {
-  name: VisualKey;
-  className?: string;
+/**
+ * 24 adet yüksek çözünürlüklü, profesyonel stüdyo & 3D eğitim illüstrasyonu.
+ * Google Cloud Storage CDN üzerinden WebP olarak sunulur.
+ */
+const ILLUSTRATION_VISUALS: Partial<Record<VisualKey, { alt: string; file: string }>> = {
+  // Motor & Araç Tekniği Şemaları
+  "sema-motor-zamanlari": { alt: "Dört zamanlı motor çalışma prensibi kesit şeması", file: "sema-motor-zamanlari.webp" },
+  "sema-aku-kutup": { alt: "12V otomobil aküsü ve kutup başları teknik görünümü", file: "sema-aku-kutup.webp" },
+  "sema-lastik-asinma": { alt: "Lastik hava basıncına göre taban temas ve aşınma profilleri", file: "sema-lastik-asinma.webp" },
+  "sema-yag-cubugu": { alt: "Motor yağ kontrol çubuğu MIN-MAX seviye göstergesi", file: "sema-yag-cubugu.webp" },
+
+  // İlk Yardım Pozisyonları & Manevralar
+  "pozisyon-koma": { alt: "İlk yardım yarı yüzükoyun yan yatış pozisyonu", file: "pozisyon-koma.webp" },
+  "pozisyon-sok": { alt: "İlk yardım sırtüstü ayaklar yükseltilmiş pozisyon", file: "pozisyon-sok.webp" },
+  "pozisyon-gogus": { alt: "Göğüs yaralanmasında yarı oturur ilk yardım pozisyonu", file: "pozisyon-gogus.webp" },
+  "pozisyon-bas-cene": { alt: "Soluk yolunu açmaya yönelik baş-çene manevrası", file: "pozisyon-bas-cene.webp" },
+  "pozisyon-omurilik": { alt: "Sert sedyede baş-boyun-gövde ekseni sabitlenmiş yaralı", file: "pozisyon-omurilik.webp" },
+  "manevra-rentek": { alt: "Araç içinden omurga eksenini koruyarak yaralı tahliyesi", file: "manevra-rentek.webp" },
+  "manevra-heimlich": { alt: "Tam hava yolu tıkanıklığında arkadan karına bası manevrası", file: "manevra-heimlich.webp" },
+  "uygulama-turnike": { alt: "Üst kola geniş bandaj ve sıkma çubuğu ile turnike uygulaması", file: "uygulama-turnike.webp" },
+  "uygulama-kalp-masaji": { alt: "Yetişkinde dirsekler bükülmeden dik açılı göğüs basısı uygulaması", file: "uygulama-kalp-masaji.webp" },
+  "uygulama-ucgen-sargi": { alt: "Kol kırığında üçgen sargı bezi ile tespit askısı", file: "uygulama-ucgen-sargi.webp" },
+
+  // Trafik, Kavşaklar, Polis İşaretleri & Yol Çizgileri
+  "kavsak-kontrolsuz": { alt: "Kontrolsüz dört kollu kavşakta 1, 2 ve 3 numaralı araçlar", file: "kavsak-kontrolsuz.webp" },
+  "kavsak-ananyol-tali": { alt: "Ana yol ve tali yol levhalı kavşakta 1 ve 2 numaralı araçlar", file: "kavsak-ananyol-tali.webp" },
+  "kavsak-gecis-ustunlugu": { alt: "Kavşakta ambulans, itfaiye, polis ve sivil araç karşılaşması", file: "kavsak-gecis-ustunlugu.webp" },
+  "kavsak-donel": { alt: "Dönel kavşak ada içi ve girişindeki 1 ve 2 numaralı araçlar", file: "kavsak-donel.webp" },
+  "polis-dur": { alt: "Trafik polisinin sağ kolunu dik yukarı kaldırdığı işaret", file: "polis-dur.webp" },
+  "polis-gec": { alt: "Trafik polisinin iki kolunu yanlara yatay açtığı işaret", file: "polis-gec.webp" },
+  "yol-cizgisi-kesik": { alt: "Yan yana devamlı ve kesik çizgili iki şeritli karayolu", file: "yol-cizgisi-kesik.webp" },
+
+  // Trafik Adabı
+  "adab-fermuar": { alt: "Çok şeritli otoyolda acil yardım aracı için açılan kurtarma koridoru", file: "adab-fermuar.webp" },
+  "adab-yaya-saygi": { alt: "Yaya geçidi önünde durup yayalara yol veren otomobil", file: "adab-yaya-saygi.webp" },
+  "adab-takip-mesafesi": { alt: "Aynı şeritte güvenli takip mesafesi bırakan iki otomobil", file: "adab-takip-mesafesi.webp" },
+};
+
+export function isWideVisual(name: VisualKey): boolean {
+  return Boolean(ILLUSTRATION_VISUALS[name]);
 }
 
-export function ExamVisual({ name, className = "" }: ExamVisualProps) {
-  // Trafik levhası ise TrafficSign bileşenini kullan
-  if (SIGN_KEYS.includes(name as SignKey)) {
-    return <TrafficSign name={name as SignKey} size={130} className={className} />;
-  }
-
-  const visual = VISUALS[name];
-  if (!visual) return null;
-
-  return (
-    <div
-      role="img"
-      aria-label={visual.title}
-      className={`relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0c1017] p-2.5 shadow-lg ${
-        visual.wide ? "w-full max-w-[340px] sm:max-w-[400px]" : "size-32 sm:size-36"
-      } ${className}`}
-    >
-      <svg
-        viewBox={visual.viewBox}
-        className="size-full max-h-[180px] drop-shadow-sm"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {visual.body}
-      </svg>
-      {visual.badge && (
-        <span className="absolute bottom-1.5 left-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white/70 backdrop-blur-xs">
-          {visual.badge}
-        </span>
-      )}
-    </div>
-  );
+interface IndicatorDef {
+  aria: string;
+  color: string;
+  symbol: React.ReactNode;
 }
 
-interface VisualDef {
-  title: string;
-  viewBox: string;
-  wide?: boolean;
-  badge?: string;
-  body: React.ReactNode;
-}
-
-const VISUALS: Partial<Record<VisualKey, VisualDef>> = {
-  // ─────────────────────────────────────────────────────────────
-  // 1. MOTOR & ARAÇ TEKNİĞİ: GÖSTERGE İKAZ LAMBALARI
-  // ─────────────────────────────────────────────────────────────
-
+/**
+ * ISO 2575 Uluslararası Otomotiv Gösterge Paneli İkaz Lambaları.
+ * Gerçek dijital kokpit LED parlaması ve metalik kadran çerçevesi ile sunulur.
+ * Cevabı ifşa eden hiçbir alt yazı veya etiket içermez.
+ */
+const INDICATORS: Partial<Record<VisualKey, IndicatorDef>> = {
   "gosterge-yag": {
-    title: "Yağ basıncı ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Yağ Basıncı",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: RED,
+    symbol: (
       <g>
-        {/* Gösterge Arka Plan Halkası */}
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={RED} strokeWidth="3" opacity="0.6" />
-        {/* Yağdanlık Sembolü */}
+        {/* ISO 2575 Yağdanlık gövdesi + tutamak + uzun uç + damla */}
         <path
-          d="M28 54 H62 C68 54 72 48 70 42 C68 36 60 36 56 40 L50 46 H34 L26 38 L22 41 L28 47 V62 H66 V56"
+          d="M21 51 L29 45 L39 51 H59 L75 41 L78 44 L63 59 H33 L29 51 Z"
           stroke={RED}
-          strokeWidth="4"
-          strokeLinecap="round"
+          strokeWidth="3.8"
           strokeLinejoin="round"
           fill="none"
         />
-        {/* Damlayan Yağ Damlası */}
-        <path d="M74 52 C74 52 78 57 78 60 C78 62.5 76 64 74 64 C72 64 70 62.5 70 60 C70 57 74 52 74 52 Z" fill={RED} />
+        <path d="M23 49 L19 44 L23 39 L30 44" stroke={RED} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <line x1="42" y1="45" x2="54" y2="45" stroke={RED} strokeWidth="3.6" strokeLinecap="round" />
+        <line x1="48" y1="45" x2="48" y2="51" stroke={RED} strokeWidth="3.6" />
+        <path d="M78 49 C78 49 83 56 83 59.5 C83 62.2 80.8 64.5 78 64.5 C75.2 64.5 73 62.2 73 59.5 C73 56 78 49 78 49 Z" fill={RED} />
       </g>
     ),
   },
 
   "gosterge-sarj": {
-    title: "Şarj sistemi (Akü) ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Akü / Şarj",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: RED,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={RED} strokeWidth="3" opacity="0.6" />
-        {/* Akü Kutup Başları */}
-        <rect x="30" y="30" width="10" height="6" rx="2" fill={RED} />
-        <rect x="60" y="30" width="10" height="6" rx="2" fill={RED} />
-        {/* Akü Gövdesi */}
-        <rect x="22" y="36" width="56" height="36" rx="4" stroke={RED} strokeWidth="4" fill="none" />
-        {/* Eksi İşareti */}
-        <line x1="30" y1="54" x2="40" y2="54" stroke={RED} strokeWidth="4" strokeLinecap="round" />
-        {/* Artı İşareti */}
-        <line x1="65" y1="49" x2="65" y2="59" stroke={RED} strokeWidth="4" strokeLinecap="round" />
-        <line x1="60" y1="54" x2="70" y2="54" stroke={RED} strokeWidth="4" strokeLinecap="round" />
+        <rect x="29" y="29" width="11" height="6" rx="1.5" fill={RED} />
+        <rect x="60" y="29" width="11" height="6" rx="1.5" fill={RED} />
+        <rect x="21" y="35" width="58" height="38" rx="4" stroke={RED} strokeWidth="4" fill="none" />
+        <line x1="29" y1="54" x2="41" y2="54" stroke={RED} strokeWidth="4" strokeLinecap="round" />
+        <line x1="65" y1="48" x2="65" y2="60" stroke={RED} strokeWidth="4" strokeLinecap="round" />
+        <line x1="59" y1="54" x2="71" y2="54" stroke={RED} strokeWidth="4" strokeLinecap="round" />
       </g>
     ),
   },
 
   "gosterge-hararet": {
-    title: "Hararet / Soğutma suyu ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Hararet",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: RED,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={RED} strokeWidth="3" opacity="0.6" />
-        {/* Termometre */}
-        <path d="M48 24 V52 A8 8 0 1 0 56 52 V24 A4 4 0 0 0 48 24 Z" stroke={RED} strokeWidth="3" fill="none" />
-        <circle cx="52" cy="58" r="4.5" fill={RED} />
-        <line x1="52" y1="58" x2="52" y2="34" stroke={RED} strokeWidth="3" strokeLinecap="round" />
-        {/* Termometre Kademeleri */}
-        <line x1="56" y1="32" x2="60" y2="32" stroke={RED} strokeWidth="2.5" />
-        <line x1="56" y1="38" x2="60" y2="38" stroke={RED} strokeWidth="2.5" />
-        {/* Dalgalı Su Seviyesi */}
-        <path d="M22 72 Q36 67 50 72 T78 72" stroke={RED} strokeWidth="3.5" fill="none" strokeLinecap="round" />
-        <path d="M22 78 Q36 73 50 78 T78 78" stroke={RED} strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        {/* Termometre gövdesi */}
+        <line x1="50" y1="22" x2="50" y2="57" stroke={RED} strokeWidth="4.2" strokeLinecap="round" />
+        <circle cx="50" cy="60" r="6.5" fill={RED} />
+        {/* Derece çentikleri */}
+        <line x1="52" y1="28" x2="62" y2="28" stroke={RED} strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="52" y1="37" x2="62" y2="37" stroke={RED} strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="52" y1="46" x2="62" y2="46" stroke={RED} strokeWidth="3.2" strokeLinecap="round" />
+        {/* Su dalgaları */}
+        <path d="M23 64 Q31 59 38 64 M62 64 Q69 59 77 64" stroke={RED} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+        <path d="M23 74 Q32 69 41 74 T59 74 T77 74" stroke={RED} strokeWidth="3.6" strokeLinecap="round" fill="none" />
       </g>
     ),
   },
 
   "gosterge-fren": {
-    title: "Fren sistemi / El freni ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Fren Sistemi",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: RED,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={RED} strokeWidth="3" opacity="0.6" />
-        {/* Daire */}
         <circle cx="50" cy="50" r="22" stroke={RED} strokeWidth="4" fill="none" />
-        {/* Fren Balata Yayları / Parantezler */}
-        <path d="M20 34 A28 28 0 0 0 20 66" stroke={RED} strokeWidth="4" strokeLinecap="round" fill="none" />
-        <path d="M80 34 A28 28 0 0 1 80 66" stroke={RED} strokeWidth="4" strokeLinecap="round" fill="none" />
-        {/* Ünlem İşareti */}
-        <line x1="50" y1="38" x2="50" y2="54" stroke={RED} strokeWidth="4.5" strokeLinecap="round" />
-        <circle cx="50" cy="62" r="2.5" fill={RED} />
+        <path d="M21 31 A31 31 0 0 0 21 69" stroke={RED} strokeWidth="4.2" strokeLinecap="round" fill="none" />
+        <path d="M79 31 A31 31 0 0 1 79 69" stroke={RED} strokeWidth="4.2" strokeLinecap="round" fill="none" />
+        <line x1="50" y1="36" x2="50" y2="53" stroke={RED} strokeWidth="4.8" strokeLinecap="round" />
+        <circle cx="50" cy="62" r="2.8" fill={RED} />
       </g>
     ),
   },
 
   "gosterge-motor": {
-    title: "Motor arıza ikaz lambası (Check Engine)",
-    viewBox: "0 0 100 100",
-    badge: "Motor Arıza",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: AMBER,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={AMBER} strokeWidth="3" opacity="0.6" />
-        {/* Motor Silüeti */}
+        {/* ISO 2575 Check Engine motor bloğu */}
+        <line x1="39" y1="30" x2="56" y2="30" stroke={AMBER} strokeWidth="4" strokeLinecap="round" />
+        <line x1="47.5" y1="30" x2="47.5" y2="37" stroke={AMBER} strokeWidth="4" />
         <path
-          d="M26 42 H34 V34 H50 V42 H64 L74 52 V64 H68 V70 H58 V64 H38 V70 H28 V58 H22 V48 H26 Z"
+          d="M32 37 H61 L65 44 H72 L75 41 H80 V63 H75 L72 60 H65 L61 68 H41 L35 61 H28 V43 H32 Z"
           stroke={AMBER}
-          strokeWidth="4"
+          strokeWidth="3.8"
           strokeLinejoin="round"
           fill="none"
         />
-        {/* Pervane / Fan Aksı */}
-        <path d="M16 45 L22 49 L16 53" stroke={AMBER} strokeWidth="3" strokeLinecap="round" fill="none" />
-        <circle cx="48" cy="53" r="3" fill={AMBER} />
+        <line x1="20" y1="42" x2="20" y2="62" stroke={AMBER} strokeWidth="3.8" strokeLinecap="round" />
+        <line x1="20" y1="52" x2="28" y2="52" stroke={AMBER} strokeWidth="3.8" />
       </g>
     ),
   },
 
   "gosterge-lastik": {
-    title: "Lastik hava basıncı ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Lastik Basıncı",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: AMBER,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={AMBER} strokeWidth="3" opacity="0.6" />
-        {/* Lastik Profili & Dişler */}
         <path
-          d="M30 68 L26 44 C26 30 36 24 50 24 C64 24 74 30 74 44 L70 68"
+          d="M32 69 C26 60 25 41 32 32 M68 69 C74 60 75 41 68 32"
           stroke={AMBER}
-          strokeWidth="4"
+          strokeWidth="4.2"
           strokeLinecap="round"
           fill="none"
         />
-        {/* Taban Tırtıkları */}
-        <path d="M28 72 H72 M33 72 V76 M42 72 V76 M50 72 V76 M58 72 V76 M67 72 V76" stroke={AMBER} strokeWidth="3" />
-        {/* Ortadaki Ünlem */}
-        <line x1="50" y1="36" x2="50" y2="52" stroke={AMBER} strokeWidth="4.5" strokeLinecap="round" />
-        <circle cx="50" cy="60" r="2.5" fill={AMBER} />
+        <path d="M29 69 H71" stroke={AMBER} strokeWidth="4" strokeLinecap="round" />
+        <path d="M35 69 V75 M45 69 V75 M55 69 V75 M65 69 V75" stroke={AMBER} strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="50" y1="34" x2="50" y2="51" stroke={AMBER} strokeWidth="4.6" strokeLinecap="round" />
+        <circle cx="50" cy="60" r="2.8" fill={AMBER} />
       </g>
     ),
   },
 
   "gosterge-kizdirma": {
-    title: "Dizel ön ısıtma (kızdırma bujisi) lambası",
-    viewBox: "0 0 100 100",
-    badge: "Kızdırma Bujisi",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: AMBER,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={AMBER} strokeWidth="3" opacity="0.6" />
-        {/* Çift Sarmal Bobin */}
+        {/* ISO 2575 Dizel kızdırma bujisi çift halka sarmal */}
         <path
-          d="M26 62 C26 42 38 34 44 48 C48 34 60 42 60 62 M44 54 C48 38 60 34 66 48 C70 36 78 44 78 62"
+          d="M20 62 H34 C42 62 45 36 39 36 C33 36 36 62 46 62 C56 62 59 36 53 36 C47 36 50 62 60 62 C68 62 72 62 80 62"
           stroke={AMBER}
-          strokeWidth="4"
+          strokeWidth="4.2"
           strokeLinecap="round"
           strokeLinejoin="round"
           fill="none"
@@ -217,870 +195,263 @@ const VISUALS: Partial<Record<VisualKey, VisualDef>> = {
   },
 
   "gosterge-yakit": {
-    title: "Yakıt seviyesi ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Yakıt Az",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: AMBER,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={AMBER} strokeWidth="3" opacity="0.6" />
-        {/* Pompa Gövdesi */}
-        <rect x="28" y="32" width="30" height="42" rx="4" stroke={AMBER} strokeWidth="4" fill="none" />
-        {/* Pompa Gösterge Penceresi */}
-        <rect x="34" y="38" width="18" height="12" rx="2" fill={AMBER} opacity="0.3" />
-        {/* Hortum & Tabanca */}
-        <path d="M58 42 H66 C70 42 74 46 74 52 V64 L68 58 V52" stroke={AMBER} strokeWidth="3" strokeLinecap="round" fill="none" />
+        <rect x="28" y="28" width="30" height="44" rx="4" stroke={AMBER} strokeWidth="3.8" fill="none" />
+        <rect x="34" y="34" width="18" height="14" rx="2" fill={AMBER} opacity="0.28" stroke={AMBER} strokeWidth="2.4" />
+        <line x1="24" y1="73" x2="62" y2="73" stroke={AMBER} strokeWidth="4" strokeLinecap="round" />
+        <path d="M58 43 H65 C68 43 70 46 70 50 V63 C70 67 76 67 76 63 V43 L69 34" stroke={AMBER} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       </g>
     ),
   },
 
   "gosterge-uzun-far": {
-    title: "Uzun huzmeli far (100 m) ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Uzun Far (Mavi)",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: BLUE,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={BLUE} strokeWidth="3" opacity="0.6" />
-        {/* Far Kubbesi */}
-        <path d="M68 32 C54 32 46 40 46 50 C46 60 54 68 68 68 Z" fill={BLUE} />
-        {/* Yatay Düz Işınlar */}
-        <line x1="18" y1="36" x2="38" y2="36" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
-        <line x1="18" y1="45" x2="38" y2="45" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
-        <line x1="18" y1="54" x2="38" y2="54" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
-        <line x1="18" y1="63" x2="38" y2="63" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+        <path d="M53 31 C67 31 76 39 76 50 C76 61 67 69 53 69 C50 69 49 67 49 64 V36 C49 33 50 31 53 31 Z" stroke={BLUE} strokeWidth="4" fill={BLUE} fillOpacity="0.16" />
+        <line x1="21" y1="35" x2="41" y2="35" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+        <line x1="21" y1="45" x2="41" y2="45" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+        <line x1="21" y1="55" x2="41" y2="55" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
+        <line x1="21" y1="65" x2="41" y2="65" stroke={BLUE} strokeWidth="4" strokeLinecap="round" />
       </g>
     ),
   },
 
   "gosterge-kisa-far": {
-    title: "Kısa huzmeli far (25 m) ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Kısa Far (Yeşil)",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: GREEN,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={GREEN} strokeWidth="3" opacity="0.6" />
-        {/* Far Kubbesi */}
-        <path d="M68 32 C54 32 46 40 46 50 C46 60 54 68 68 68 Z" fill={GREEN} />
-        {/* Eğik Aşağı Işınlar */}
-        <line x1="22" y1="30" x2="38" y2="40" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
-        <line x1="22" y1="42" x2="38" y2="52" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
-        <line x1="22" y1="54" x2="38" y2="64" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
-        <line x1="22" y1="66" x2="38" y2="76" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
+        <path d="M54 31 C68 31 77 39 77 50 C77 61 68 69 54 69 C51 69 50 67 50 64 V36 C50 33 51 31 54 31 Z" stroke={GREEN} strokeWidth="4" fill={GREEN} fillOpacity="0.16" />
+        <line x1="22" y1="41" x2="42" y2="34" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
+        <line x1="22" y1="52" x2="42" y2="45" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
+        <line x1="22" y1="63" x2="42" y2="56" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
+        <line x1="22" y1="74" x2="42" y2="67" stroke={GREEN} strokeWidth="4" strokeLinecap="round" />
       </g>
     ),
   },
 
   "gosterge-sis": {
-    title: "Ön sis lambası ikaz ışığı",
-    viewBox: "0 0 100 100",
-    badge: "Sis Lambası",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: GREEN,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={GREEN} strokeWidth="3" opacity="0.6" />
-        {/* Far */}
-        <path d="M70 32 C56 32 48 40 48 50 C48 60 56 68 70 68 Z" fill={GREEN} />
-        {/* Dalgalı Dikey Çizgi */}
-        <path d="M38 28 Q42 38 38 48 T38 72" stroke={GREEN} strokeWidth="3" fill="none" />
-        {/* Işınlar */}
-        <line x1="20" y1="38" x2="44" y2="44" stroke={GREEN} strokeWidth="3.5" strokeLinecap="round" />
-        <line x1="20" y1="50" x2="44" y2="56" stroke={GREEN} strokeWidth="3.5" strokeLinecap="round" />
-        <line x1="20" y1="62" x2="44" y2="68" stroke={GREEN} strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M56 31 C69 31 78 39 78 50 C78 61 69 69 56 69 C53 69 52 67 52 64 V36 C52 33 53 31 56 31 Z" stroke={GREEN} strokeWidth="4" fill={GREEN} fillOpacity="0.16" />
+        <path d="M37 29 Q42 38 37 47 T37 65 T37 74" stroke={GREEN} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+        <line x1="21" y1="43" x2="45" y2="36" stroke={GREEN} strokeWidth="3.6" strokeLinecap="round" />
+        <line x1="21" y1="55" x2="45" y2="48" stroke={GREEN} strokeWidth="3.6" strokeLinecap="round" />
+        <line x1="21" y1="67" x2="45" y2="60" stroke={GREEN} strokeWidth="3.6" strokeLinecap="round" />
       </g>
     ),
   },
 
   "gosterge-rezistans": {
-    title: "Arka cam rezistansı ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "Arka Cam Rezistans",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: AMBER,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={AMBER} strokeWidth="3" opacity="0.6" />
-        {/* Dikdörtgen Cam Çerçevesi */}
-        <rect x="20" y="28" width="60" height="44" rx="4" stroke={AMBER} strokeWidth="4" fill="none" />
-        {/* 3 Adet Kıvrımlı Ok */}
-        <path d="M35 62 Q30 48 35 38" stroke={AMBER} strokeWidth="3" strokeLinecap="round" fill="none" />
-        <path d="M50 62 Q45 48 50 38" stroke={AMBER} strokeWidth="3" strokeLinecap="round" fill="none" />
-        <path d="M65 62 Q60 48 65 38" stroke={AMBER} strokeWidth="3" strokeLinecap="round" fill="none" />
+        <rect x="20" y="34" width="60" height="40" rx="4" stroke={AMBER} strokeWidth="4" fill="none" />
+        {[36, 50, 64].map((x) => (
+          <g key={x}>
+            <path d={`M${x} 66 Q${x - 4} 57 ${x} 49 T${x} 30`} stroke={AMBER} strokeWidth="3.2" strokeLinecap="round" fill="none" />
+            <polygon points={`${x},23 ${x - 4},31 ${x + 4},31`} fill={AMBER} />
+          </g>
+        ))}
       </g>
     ),
   },
 
   "gosterge-abs": {
-    title: "ABS fren sistemi arıza ikaz lambası",
-    viewBox: "0 0 100 100",
-    badge: "ABS İkazı",
-    body: (
+    aria: "Araç gösterge paneli ikaz lambası",
+    color: AMBER,
+    symbol: (
       <g>
-        <circle cx="50" cy="50" r="44" fill={DARK_BG} stroke={AMBER} strokeWidth="3" opacity="0.6" />
-        <circle cx="50" cy="50" r="22" stroke={AMBER} strokeWidth="3.5" fill="none" />
-        <path d="M20 34 A28 28 0 0 0 20 66" stroke={AMBER} strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        <path d="M80 34 A28 28 0 0 1 80 66" stroke={AMBER} strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        <text x="50" y="55" fill={AMBER} fontSize="14" fontWeight="900" textAnchor="middle">
+        <circle cx="50" cy="50" r="23" stroke={AMBER} strokeWidth="3.8" fill="none" />
+        <path d="M20 31 A32 32 0 0 0 20 69" stroke={AMBER} strokeWidth="4" strokeLinecap="round" fill="none" />
+        <path d="M80 31 A32 32 0 0 1 80 69" stroke={AMBER} strokeWidth="4" strokeLinecap="round" fill="none" />
+        <text
+          x="50"
+          y="55.5"
+          fill={AMBER}
+          fontSize="15.5"
+          fontWeight="900"
+          letterSpacing="0.5"
+          textAnchor="middle"
+          fontFamily="system-ui, -apple-system, sans-serif"
+        >
           ABS
         </text>
       </g>
     ),
   },
-
-  // ─────────────────────────────────────────────────────────────
-  // 2. MOTOR ŞEMALARI: 4 ZAMAN, AKÜ, LASTİK, YAĞ ÇUBUĞU
-  // ─────────────────────────────────────────────────────────────
-
-  "sema-motor-zamanlari": {
-    title: "Dört zamanlı motor çalışma prensibi şeması",
-    viewBox: "0 0 360 160",
-    wide: true,
-    badge: "Motor Zamanları",
-    body: (
-      <g>
-        {/* 4 Silindir Kovanı */}
-        {[0, 1, 2, 3].map((idx) => {
-          const x = 20 + idx * 85;
-          const labels = ["1. Emme", "2. Sıkıştırma", "3. Ateşleme (İş)", "4. Egzoz"];
-          const isAtesleme = idx === 2;
-          return (
-            <g key={idx}>
-              {/* Silindir gövdesi */}
-              <rect x={x} y="30" width="65" height="90" rx="3" stroke={GRAY} strokeWidth="2.5" fill={DARK_BG} />
-              {/* Piston */}
-              <rect
-                x={x + 7}
-                y={idx % 2 === 0 ? "75" : "50"}
-                width="51"
-                height="28"
-                rx="2"
-                fill={isAtesleme ? RED : CAR_BLUE}
-                opacity="0.8"
-              />
-              {/* Buji / Enjektör üstte */}
-              <line x1={x + 32.5} y1="20" x2={x + 32.5} y2="30" stroke={AMBER} strokeWidth="3" />
-              {/* Kıvılcım (3. Zaman) */}
-              {isAtesleme && (
-                <path
-                  d={`M${x + 30} 34 L${x + 35} 38 L${x + 31} 42 L${x + 36} 46`}
-                  stroke={AMBER}
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-              )}
-              {/* Supaplar */}
-              <line x1={x + 18} y1="30" x2={x + 18} y2={idx === 0 ? "38" : "30"} stroke={WHITE} strokeWidth="2.5" />
-              <line x1={x + 47} y1="30" x2={x + 47} y2={idx === 3 ? "38" : "30"} stroke={WHITE} strokeWidth="2.5" />
-              {/* Başlık */}
-              <text x={x + 32.5} y="138" fill={isAtesleme ? RED : WHITE} fontSize="11" fontWeight="700" textAnchor="middle">
-                {labels[idx]}
-              </text>
-            </g>
-          );
-        })}
-      </g>
-    ),
-  },
-
-  "sema-aku-kutup": {
-    title: "Akü kutup başları ve bağlantı şeması",
-    viewBox: "0 0 240 140",
-    wide: true,
-    badge: "Akü Kutup Başları",
-    body: (
-      <g>
-        {/* Akü Gövdesi */}
-        <rect x="40" y="35" width="160" height="85" rx="6" fill={DARK_BG} stroke={WHITE} strokeWidth="3" />
-        {/* Akü Hücre Kapakları */}
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <circle key={i} cx={62 + i * 23} cy="48" r="4.5" fill={GRAY} />
-        ))}
-        {/* Artı Kutup (Kalın / Kırmızı) */}
-        <rect x="55" y="24" width="16" height="11" rx="2" fill={RED} />
-        <text x="63" y="78" fill={RED} fontSize="20" fontWeight="900" textAnchor="middle">
-          +
-        </text>
-        <text x="63" y="100" fill={RED} fontSize="9" fontWeight="bold" textAnchor="middle">
-          (Kalın)
-        </text>
-        {/* Eksi Kutup (İnce / Mavi) */}
-        <rect x="169" y="26" width="12" height="9" rx="2" fill={BLUE} />
-        <text x="175" y="78" fill={BLUE} fontSize="24" fontWeight="900" textAnchor="middle">
-          -
-        </text>
-        <text x="175" y="100" fill={BLUE} fontSize="9" fontWeight="bold" textAnchor="middle">
-          (İnce)
-        </text>
-      </g>
-    ),
-  },
-
-  "sema-lastik-asinma": {
-    title: "Lastik hava basıncı ve taban aşınması şeması",
-    viewBox: "0 0 320 130",
-    wide: true,
-    badge: "Lastik Aşınması",
-    body: (
-      <g>
-        {/* 1. Fazla Basınç (Ortadan Aşınma) */}
-        <g transform="translate(10, 10)">
-          <rect x="10" y="15" width="75" height="65" rx="10" fill={DARK_BG} stroke={WHITE} strokeWidth="2" />
-          <path d="M22 80 Q47 70 73 80" stroke={RED} strokeWidth="5" fill="none" />
-          <text x="47" y="100" fill={WHITE} fontSize="10" fontWeight="700" textAnchor="middle">
-            Fazla Basınç
-          </text>
-          <text x="47" y="112" fill={AMBER} fontSize="9" textAnchor="middle">
-            (Ortadan aşınır)
-          </text>
-        </g>
-        {/* 2. Doğru Basınç (Dengeli) */}
-        <g transform="translate(115, 10)">
-          <rect x="10" y="15" width="75" height="65" rx="10" fill={DARK_BG} stroke={GREEN} strokeWidth="2.5" />
-          <line x1="22" y1="80" x2="73" y2="80" stroke={GREEN} strokeWidth="5" />
-          <text x="47" y="100" fill={GREEN} fontSize="10" fontWeight="700" textAnchor="middle">
-            Normal Basınç
-          </text>
-          <text x="47" y="112" fill={GREEN} fontSize="9" textAnchor="middle">
-            (Düzgün aşınma)
-          </text>
-        </g>
-        {/* 3. Düşük Basınç (Kenarlardan Aşınma) */}
-        <g transform="translate(220, 10)">
-          <rect x="10" y="15" width="75" height="65" rx="10" fill={DARK_BG} stroke={WHITE} strokeWidth="2" />
-          <path d="M22 76 Q47 84 73 76" stroke={RED} strokeWidth="5" fill="none" />
-          <text x="47" y="100" fill={WHITE} fontSize="10" fontWeight="700" textAnchor="middle">
-            Az Basınç
-          </text>
-          <text x="47" y="112" fill={AMBER} fontSize="9" textAnchor="middle">
-            (Kenardan aşınır)
-          </text>
-        </g>
-      </g>
-    ),
-  },
-
-  "sema-yag-cubugu": {
-    title: "Motor yağ çubuğu seviye kontrolü şeması",
-    viewBox: "0 0 240 100",
-    wide: true,
-    badge: "Yağ Çubuğu",
-    body: (
-      <g>
-        {/* Yağ Çubuğu Sapı */}
-        <circle cx="25" cy="50" r="14" stroke={AMBER} strokeWidth="4" fill="none" />
-        {/* Metal Çubuk Gövdesi */}
-        <line x1="39" y1="50" x2="215" y2="50" stroke={GRAY} strokeWidth="6" strokeLinecap="round" />
-        {/* Yağ Seviyesi Bölgesi */}
-        <rect x="140" y="47" width="55" height="6" fill={AMBER} />
-        {/* Min ve Max Çentikleri */}
-        <line x1="140" y1="42" x2="140" y2="58" stroke={RED} strokeWidth="3" />
-        <line x1="195" y1="42" x2="195" y2="58" stroke={GREEN} strokeWidth="3" />
-        {/* Etiketler */}
-        <text x="140" y="34" fill={RED} fontSize="10" fontWeight="900" textAnchor="middle">
-          MIN
-        </text>
-        <text x="195" y="34" fill={GREEN} fontSize="10" fontWeight="900" textAnchor="middle">
-          MAX
-        </text>
-        <text x="167" y="74" fill={AMBER} fontSize="10" fontWeight="700" textAnchor="middle">
-          İdeal Yağ Seviyesi
-        </text>
-      </g>
-    ),
-  },
-
-  // ─────────────────────────────────────────────────────────────
-  // 3. İLK YARDIM POZİSYONLARI & HAYAT KURTARMA MANEVRALARI
-  // ─────────────────────────────────────────────────────────────
-
-  "pozisyon-koma": {
-    title: "Koma pozisyonu (Yarı yüzükoyun yan yatış)",
-    viewBox: "0 0 260 130",
-    wide: true,
-    badge: "Koma Pozisyonu",
-    body: (
-      <g>
-        {/* Zemin Çizgisi */}
-        <line x1="15" y1="105" x2="245" y2="105" stroke={ROAD} strokeWidth="3" />
-        {/* Baş (Yana dönük) */}
-        <circle cx="48" cy="80" r="12" fill="#fed7aa" stroke={WHITE} strokeWidth="2" />
-        {/* Gövde (Yan yatmış) */}
-        <path d="M58 84 L120 78" stroke="#38bdf8" strokeWidth="14" strokeLinecap="round" />
-        {/* Üstteki Kol (Yanağın altına destek) */}
-        <path d="M72 84 L56 86" stroke="#fed7aa" strokeWidth="6" strokeLinecap="round" />
-        {/* Alttaki Kol (Gövde arkasında düz) */}
-        <line x1="68" y1="90" x2="95" y2="98" stroke={GRAY} strokeWidth="5" strokeLinecap="round" />
-        {/* Üstteki Bacak (90 derece bükük, öne destek) */}
-        <path d="M120 78 L142 90 L136 105" stroke="#1e40af" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-        {/* Alttaki Bacak (Düz uzatılmış) */}
-        <line x1="120" y1="84" x2="195" y2="98" stroke="#172554" strokeWidth="9" strokeLinecap="round" />
-        <text x="130" y="24" fill={GREEN} fontSize="12" fontWeight="800" textAnchor="middle">
-          Yarı Yüzükoyun Yan Yatış (Koma)
-        </text>
-        <text x="130" y="40" fill={WHITE} fontSize="10" textAnchor="middle" opacity="0.7">
-          Kusmuğun akciğere kaçmasını engeller
-        </text>
-      </g>
-    ),
-  },
-
-  "pozisyon-sok": {
-    title: "Şok pozisyonu (Ayaklar 30 cm havada)",
-    viewBox: "0 0 260 130",
-    wide: true,
-    badge: "Şok Pozisyonu",
-    body: (
-      <g>
-        <line x1="15" y1="110" x2="245" y2="110" stroke={ROAD} strokeWidth="3" />
-        {/* Sırtüstü Yatan Baş */}
-        <circle cx="50" cy="98" r="11" fill="#fed7aa" stroke={WHITE} strokeWidth="2" />
-        {/* Sırtüstü Gövde */}
-        <line x1="60" y1="102" x2="135" y2="102" stroke="#38bdf8" strokeWidth="13" strokeLinecap="round" />
-        {/* Yükseltilmiş Bacaklar */}
-        <line x1="135" y1="100" x2="195" y2="68" stroke="#1e40af" strokeWidth="10" strokeLinecap="round" />
-        {/* 30 cm Yükseklik Takozu */}
-        <rect x="180" y="78" width="30" height="32" rx="3" fill={AMBER} opacity="0.6" stroke={AMBER} strokeWidth="2" />
-        {/* Yükseklik Oku ve 30 cm İbaresi */}
-        <line x1="220" y1="72" x2="220" y2="110" stroke={RED} strokeWidth="2" strokeDasharray="3 3" />
-        <text x="236" y="94" fill={RED} fontSize="11" fontWeight="900" textAnchor="middle">
-          30 cm
-        </text>
-        <text x="120" y="24" fill={AMBER} fontSize="12" fontWeight="800" textAnchor="middle">
-          Şok Pozisyonu
-        </text>
-        <text x="120" y="40" fill={WHITE} fontSize="10" textAnchor="middle" opacity="0.7">
-          Beyne kan akışını artırmak için uygulanır
-        </text>
-      </g>
-    ),
-  },
-
-  "pozisyon-gogus": {
-    title: "Delici göğüs yaralanması / Yarı oturur pozisyon",
-    viewBox: "0 0 240 130",
-    wide: true,
-    badge: "Yarı Oturur",
-    body: (
-      <g>
-        <line x1="20" y1="115" x2="220" y2="115" stroke={ROAD} strokeWidth="3" />
-        {/* Sırt Desteği (Yastık / Destek) */}
-        <polygon points="40,115 85,55 85,115" fill={GRAY} opacity="0.3" stroke={GRAY} strokeWidth="2" />
-        {/* Baş */}
-        <circle cx="85" cy="40" r="11" fill="#fed7aa" stroke={WHITE} strokeWidth="2" />
-        {/* 45 Derece Eğik Gövde */}
-        <line x1="90" y1="50" x2="120" y2="105" stroke="#38bdf8" strokeWidth="13" strokeLinecap="round" />
-        {/* Bükük Dizler */}
-        <path d="M120 105 L155 92 L180 115" stroke="#1e40af" strokeWidth="9" strokeLinecap="round" fill="none" />
-        <text x="130" y="22" fill={WHITE} fontSize="12" fontWeight="800" textAnchor="middle">
-          Yarı Oturur Pozisyon (45°)
-        </text>
-        <text x="130" y="36" fill={GREEN} fontSize="10" textAnchor="middle">
-          Delici göğüs yaralanması & solunum zorluğu
-        </text>
-      </g>
-    ),
-  },
-
-  "pozisyon-bas-cene": {
-    title: "Baş-çene pozisyonu (Soluk yolu açıklığı)",
-    viewBox: "0 0 220 130",
-    wide: true,
-    badge: "Baş-Çene",
-    body: (
-      <g>
-        {/* Kafa Profili */}
-        <path
-          d="M80 85 C65 80 60 55 75 42 C90 30 115 35 125 50 L140 65 L135 75 L118 75 Z"
-          fill="#fed7aa"
-          stroke={WHITE}
-          strokeWidth="2.5"
-        />
-        {/* Alındaki El (Geriye Bastırıyor) */}
-        <path d="M85 30 L95 44" stroke={BLUE} strokeWidth="5" strokeLinecap="round" />
-        <path d="M90 22 L85 32" stroke={RED} strokeWidth="3" markerEnd="url(#arrow)" />
-        {/* Çenedeki İki Parmak (Yukarı Kaldırıyor) */}
-        <path d="M138 88 L134 76" stroke={BLUE} strokeWidth="5" strokeLinecap="round" />
-        <line x1="134" y1="92" x2="134" y2="78" stroke={RED} strokeWidth="3" />
-        {/* Soluk Borusu Açıklık Oku */}
-        <path d="M105 60 Q115 80 120 100" stroke={GREEN} strokeWidth="3.5" strokeDasharray="3 3" fill="none" />
-        <text x="110" y="120" fill={GREEN} fontSize="11" fontWeight="800" textAnchor="middle">
-          Dil geriye kaçmaz, soluk yolu açılır
-        </text>
-      </g>
-    ),
-  },
-
-  "pozisyon-omurilik": {
-    title: "Omurilik yaralanması sedye pozisyonu",
-    viewBox: "0 0 240 100",
-    wide: true,
-    badge: "Omurilik Tespiti",
-    body: (
-      <g>
-        {/* Sert Sedye */}
-        <rect x="20" y="65" width="200" height="8" rx="2" fill={AMBER} stroke={WHITE} strokeWidth="1.5" />
-        {/* Kazazede Başı + Boyunluk */}
-        <circle cx="45" cy="52" r="9" fill="#fed7aa" stroke={WHITE} strokeWidth="1.5" />
-        <rect x="52" y="47" width="8" height="11" rx="2" fill={RED} />
-        {/* Sırtüstü Düz Vücut Ekseni */}
-        <line x1="60" y1="54" x2="140" y2="54" stroke="#38bdf8" strokeWidth="10" strokeLinecap="round" />
-        <line x1="140" y1="54" x2="195" y2="54" stroke="#1e40af" strokeWidth="8" strokeLinecap="round" />
-        {/* Sabitleme Kemerleri */}
-        <line x1="85" y1="45" x2="85" y2="65" stroke={WHITE} strokeWidth="2.5" />
-        <line x1="130" y1="45" x2="130" y2="65" stroke={WHITE} strokeWidth="2.5" />
-        <line x1="170" y1="45" x2="170" y2="65" stroke={WHITE} strokeWidth="2.5" />
-        <text x="120" y="24" fill={RED} fontSize="11" fontWeight="800" textAnchor="middle">
-          Sert Zeminde Sırtüstü Sabit
-        </text>
-      </g>
-    ),
-  },
-
-  "manevra-rentek": {
-    title: "Rentek manevrası (Araçtan çıkarma)",
-    viewBox: "0 0 240 130",
-    wide: true,
-    badge: "Rentek Manevrası",
-    body: (
-      <g>
-        {/* Araç Kapı Direği Silüeti */}
-        <path d="M30 20 L30 115 M30 80 L75 110" stroke={ROAD} strokeWidth="3" />
-        {/* Koltuk */}
-        <path d="M55 45 L55 95 L95 95" stroke={GRAY} strokeWidth="4" fill="none" />
-        {/* Yaralı ve İlk Yardımcı */}
-        <circle cx="75" cy="48" r="9" fill="#fed7aa" stroke={WHITE} strokeWidth="1.5" />
-        <line x1="75" y1="58" x2="75" y2="90" stroke="#38bdf8" strokeWidth="10" strokeLinecap="round" />
-        {/* İlk Yardımcının Boynu Destekleyen Kolları */}
-        <path d="M60 40 L75 52 L95 58" stroke={RED} strokeWidth="4" strokeLinecap="round" fill="none" />
-        <text x="145" y="45" fill={AMBER} fontSize="12" fontWeight="800">
-          Rentek Manevrası
-        </text>
-        <text x="145" y="62" fill={WHITE} fontSize="9" opacity="0.8">
-          Omuriliği koruyarak
-        </text>
-        <text x="145" y="74" fill={WHITE} fontSize="9" opacity="0.8">
-          tek hamlede tahliye
-        </text>
-      </g>
-    ),
-  },
-
-  "manevra-heimlich": {
-    title: "Heimlich manevrası (Tam tıkanma)",
-    viewBox: "0 0 220 130",
-    wide: true,
-    badge: "Heimlich",
-    body: (
-      <g>
-        {/* Kazazede (Önde) */}
-        <circle cx="85" cy="35" r="10" fill="#fed7aa" stroke={WHITE} strokeWidth="1.5" />
-        <line x1="85" y1="46" x2="85" y2="95" stroke="#38bdf8" strokeWidth="11" strokeLinecap="round" />
-        {/* İlk Yardımcı (Arkada) */}
-        <circle cx="125" cy="30" r="10" fill="#fed7aa" stroke={WHITE} strokeWidth="1.5" />
-        <line x1="125" y1="42" x2="125" y2="95" stroke="#1e40af" strokeWidth="11" strokeLinecap="round" />
-        {/* Arkadan Sarılan Kollar ve Göbek Üstü Yumruk */}
-        <path d="M125 55 L90 62 L80 62" stroke={RED} strokeWidth="5" strokeLinecap="round" fill="none" />
-        {/* Yukarı ve İçe Bası Oku */}
-        <path d="M70 70 L80 58" stroke={AMBER} strokeWidth="3" markerEnd="url(#arrow)" />
-        <text x="135" y="115" fill={RED} fontSize="11" fontWeight="800" textAnchor="middle">
-          Arkaya & Yukarıya Sert Bası
-        </text>
-      </g>
-    ),
-  },
-
-  "uygulama-turnike": {
-    title: "Turnike uygulaması şeması",
-    viewBox: "0 0 240 120",
-    wide: true,
-    badge: "Turnike",
-    body: (
-      <g>
-        {/* Üst Kol Etti */}
-        <rect x="25" y="45" width="190" height="30" rx="6" fill="#fed7aa" stroke={WHITE} strokeWidth="1.5" />
-        {/* Turnike Bezi (Geniş Bant) */}
-        <rect x="90" y="38" width="22" height="44" rx="2" fill={RED} />
-        {/* Sıkma Tahta Çubuğu */}
-        <line x1="80" y1="30" x2="122" y2="70" stroke={AMBER} strokeWidth="5" strokeLinecap="round" />
-        {/* Saat Etiketi */}
-        <rect x="135" y="24" width="65" height="25" rx="3" fill={WHITE} stroke={RED} strokeWidth="1.5" />
-        <text x="167" y="40" fill={RED} fontSize="10" fontWeight="900" textAnchor="middle">
-          Saat: 14:30
-        </text>
-        <text x="120" y="105" fill={WHITE} fontSize="10" fontWeight="700" textAnchor="middle">
-          Tek kemik üzerine uygulanır · 15-20 dk bir gevşetilir
-        </text>
-      </g>
-    ),
-  },
-
-  "uygulama-kalp-masaji": {
-    title: "Temel yaşam desteği: Kalp masajı el açısı şeması",
-    viewBox: "0 0 220 130",
-    wide: true,
-    badge: "Kalp Masajı",
-    body: (
-      <g>
-        {/* Kazazede Göğüs Kesiti */}
-        <rect x="40" y="90" width="140" height="22" rx="4" fill={DARK_BG} stroke={WHITE} strokeWidth="2" />
-        <line x1="80" y1="90" x2="140" y2="90" stroke={RED} strokeWidth="4" />
-        {/* Kollar (Dirsekten Bükülmeden 90 Derece Dik) */}
-        <line x1="110" y1="20" x2="110" y2="82" stroke="#38bdf8" strokeWidth="8" strokeLinecap="round" />
-        {/* Kenetli Eller */}
-        <circle cx="110" cy="85" r="7" fill={RED} />
-        {/* 90 Derece Dik Açı Göstergesi */}
-        <path d="M110 65 H125 V80" stroke={AMBER} strokeWidth="2" fill="none" />
-        <text x="135" y="75" fill={AMBER} fontSize="10" fontWeight="bold">
-          90°
-        </text>
-        <text x="110" y="122" fill={GREEN} fontSize="10" fontWeight="800" textAnchor="middle">
-          Yetişkinde 5 cm derinlik · 100-120 bası/dk
-        </text>
-      </g>
-    ),
-  },
-
-  "uygulama-ucgen-sargi": {
-    title: "Kol kırığında üçgen sargı askısı",
-    viewBox: "0 0 200 120",
-    wide: true,
-    badge: "Kol Askısı",
-    body: (
-      <g>
-        <circle cx="100" cy="30" r="12" fill="#fed7aa" stroke={WHITE} strokeWidth="1.5" />
-        <path d="M75 48 H125 L120 100 H80 Z" fill="#38bdf8" opacity="0.4" />
-        {/* Üçgen Kol Askısı */}
-        <polygon points="100,45 55,85 145,85" fill={WHITE} stroke={RED} strokeWidth="2" opacity="0.85" />
-        {/* Askıdaki Kol */}
-        <line x1="65" y1="80" x2="135" y2="80" stroke="#fed7aa" strokeWidth="7" strokeLinecap="round" />
-        <text x="100" y="112" fill={WHITE} fontSize="10" fontWeight="700" textAnchor="middle">
-          Kırık Kol Tespit Askısı
-        </text>
-      </g>
-    ),
-  },
-
-  // ─────────────────────────────────────────────────────────────
-  // 4. TRAFİK & KAVŞAKLAR & POLİS İŞARETLERİ
-  // ─────────────────────────────────────────────────────────────
-
-  "kavsak-kontrolsuz": {
-    title: "Kontrolsüz kavşakta geçiş hakkı sırası şeması",
-    viewBox: "0 0 260 170",
-    wide: true,
-    badge: "Kontrolsüz Kavşak",
-    body: (
-      <g>
-        {/* 4 Kollu Kavşak Yolları */}
-        <rect x="90" y="0" width="80" height="170" fill={ROAD} />
-        <rect x="0" y="45" width="260" height="80" fill={ROAD} />
-        {/* Kesik Yol Çizgileri */}
-        <line x1="130" y1="0" x2="130" y2="45" stroke={WHITE} strokeWidth="2" strokeDasharray="6 6" />
-        <line x1="130" y1="125" x2="130" y2="170" stroke={WHITE} strokeWidth="2" strokeDasharray="6 6" />
-        <line x1="0" y1="85" x2="90" y2="85" stroke={WHITE} strokeWidth="2" strokeDasharray="6 6" />
-        <line x1="170" y1="85" x2="260" y2="85" stroke={WHITE} strokeWidth="2" strokeDasharray="6 6" />
-
-        {/* Araç 1 (Alttan düz giden mavi araç) */}
-        <g transform="translate(138, 130)">
-          <rect x="-8" y="-14" width="16" height="26" rx="3" fill={CAR_BLUE} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="4" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            1
-          </text>
-          <line x1="0" y1="-14" x2="0" y2="-28" stroke={AMBER} strokeWidth="2.5" markerEnd="url(#arrow)" />
-        </g>
-
-        {/* Araç 2 (Üstten gelip sola dönmek isteyen kırmızı araç) */}
-        <g transform="translate(108, 20)">
-          <rect x="-8" y="-12" width="16" height="26" rx="3" fill={CAR_RED} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="5" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            2
-          </text>
-          <path d="M0 14 Q0 30 15 30" stroke={AMBER} strokeWidth="2.5" fill="none" markerEnd="url(#arrow)" />
-        </g>
-
-        {/* Araç 3 (Sağdan gelen sarı araç) */}
-        <g transform="translate(210, 68)">
-          <rect x="-13" y="-8" width="26" height="16" rx="3" fill={CAR_YELLOW} stroke="#000" strokeWidth="1" />
-          <text x="0" y="4" fill="#000" fontSize="11" fontWeight="900" textAnchor="middle">
-            3
-          </text>
-          <line x1="-13" y1="0" x2="-26" y2="0" stroke={AMBER} strokeWidth="2.5" markerEnd="url(#arrow)" />
-        </g>
-      </g>
-    ),
-  },
-
-  "kavsak-ananyol-tali": {
-    title: "Ana yol - Tali yol kavşak geçiş önceliği",
-    viewBox: "0 0 260 170",
-    wide: true,
-    badge: "Ana Yol / Tali Yol",
-    body: (
-      <g>
-        <rect x="90" y="0" width="80" height="170" fill={ROAD} />
-        <rect x="0" y="45" width="260" height="80" fill={ROAD} />
-
-        {/* Yatay Yol = ANA YOL Levhası */}
-        <g transform="translate(50, 28) scale(0.65)">
-          <polygon points="20,0 40,20 20,40 0,20" fill={AMBER} stroke={WHITE} strokeWidth="3" />
-          <polygon points="20,8 32,20 20,32 8,20" fill={WHITE} />
-        </g>
-
-        {/* Dikey Yol = YOL VER (Ters Üçgen) */}
-        <g transform="translate(180, 20) scale(0.65)">
-          <polygon points="0,0 40,0 20,35" fill={WHITE} stroke={RED} strokeWidth="4" />
-        </g>
-
-        {/* 1 No'lu Araç (Ana yolda) */}
-        <g transform="translate(50, 92)">
-          <rect x="-13" y="-8" width="26" height="16" rx="3" fill={CAR_BLUE} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="4" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            1
-          </text>
-        </g>
-
-        {/* 2 No'lu Araç (Tali yolda, beklemeli) */}
-        <g transform="translate(138, 135)">
-          <rect x="-8" y="-13" width="16" height="26" rx="3" fill={CAR_RED} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="4" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            2
-          </text>
-        </g>
-      </g>
-    ),
-  },
-
-  "kavsak-gecis-ustunlugu": {
-    title: "Geçiş üstünlüğüne sahip araçlar kavşağı",
-    viewBox: "0 0 260 170",
-    wide: true,
-    badge: "Geçiş Üstünlüğü",
-    body: (
-      <g>
-        <rect x="90" y="0" width="80" height="170" fill={ROAD} />
-        <rect x="0" y="45" width="260" height="80" fill={ROAD} />
-
-        {/* 1: Ambulans (Altta) */}
-        <g transform="translate(138, 130)">
-          <rect x="-9" y="-14" width="18" height="28" rx="3" fill={WHITE} stroke={RED} strokeWidth="2" />
-          <text x="0" y="-3" fill={RED} fontSize="9" fontWeight="900" textAnchor="middle">
-            AMB
-          </text>
-          <text x="0" y="8" fill={RED} fontSize="11" fontWeight="900" textAnchor="middle">
-            1
-          </text>
-        </g>
-
-        {/* 2: İtfaiye (Sağda) */}
-        <g transform="translate(205, 70)">
-          <rect x="-14" y="-9" width="28" height="18" rx="3" fill={RED} stroke={WHITE} strokeWidth="1.5" />
-          <text x="0" y="4" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            2
-          </text>
-        </g>
-
-        {/* 3: Polis (Üstte) */}
-        <g transform="translate(110, 25)">
-          <rect x="-9" y="-13" width="18" height="26" rx="3" fill={BLUE} stroke={WHITE} strokeWidth="1.5" />
-          <text x="0" y="5" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            3
-          </text>
-        </g>
-
-        {/* 4: Sivil Otomobil (Solda) */}
-        <g transform="translate(50, 95)">
-          <rect x="-13" y="-8" width="26" height="16" rx="3" fill={GRAY} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="4" fill={WHITE} fontSize="11" fontWeight="900" textAnchor="middle">
-            4
-          </text>
-        </g>
-      </g>
-    ),
-  },
-
-  "kavsak-donel": {
-    title: "Dönel kavşak geçiş önceliği şeması",
-    viewBox: "0 0 200 160",
-    wide: true,
-    badge: "Dönel Kavşak",
-    body: (
-      <g>
-        <rect x="0" y="0" width="200" height="160" fill={ROAD} />
-        {/* Ortadaki Dönel Ada */}
-        <circle cx="100" cy="80" r="32" fill="#0f172a" stroke={WHITE} strokeWidth="3" />
-        <circle cx="100" cy="80" r="22" fill={DARK_BG} />
-
-        {/* 1 No'lu Araç (Ada içinde, öncelikli) */}
-        <g transform="translate(100, 36)">
-          <rect x="-12" y="-7" width="24" height="14" rx="3" fill={CAR_BLUE} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="4" fill={WHITE} fontSize="10" fontWeight="900" textAnchor="middle">
-            1
-          </text>
-        </g>
-
-        {/* 2 No'lu Araç (Adaya girmek için bekleyen) */}
-        <g transform="translate(100, 135)">
-          <rect x="-7" y="-12" width="14" height="24" rx="3" fill={CAR_RED} stroke={WHITE} strokeWidth="1" />
-          <text x="0" y="4" fill={WHITE} fontSize="10" fontWeight="900" textAnchor="middle">
-            2
-          </text>
-        </g>
-        <text x="100" y="84" fill={GREEN} fontSize="9" fontWeight="bold" textAnchor="middle">
-          ADA İÇİ
-        </text>
-      </g>
-    ),
-  },
-
-  "polis-dur": {
-    title: "Trafik polisinin kol işareti: Bütün yönlere DUR",
-    viewBox: "0 0 160 140",
-    badge: "Polis: DUR",
-    body: (
-      <g>
-        {/* Polis Gövdesi */}
-        <circle cx="80" cy="40" r="14" fill="#fed7aa" stroke={WHITE} strokeWidth="2" />
-        {/* Şapka */}
-        <path d="M64 36 H96 V30 H64 Z" fill={WHITE} stroke={BLUE} strokeWidth="1.5" />
-        <rect x="66" y="54" width="28" height="48" rx="4" fill={BLUE} />
-        {/* Sağ Kol Havada Dik (DUR) */}
-        <line x1="94" y1="58" x2="118" y2="15" stroke="#fed7aa" strokeWidth="6" strokeLinecap="round" />
-        <circle cx="118" cy="14" r="4.5" fill={RED} />
-        {/* Sol Kol Yanda Düz */}
-        <line x1="66" y1="58" x2="52" y2="92" stroke="#fed7aa" strokeWidth="5" strokeLinecap="round" />
-        <text x="80" y="125" fill={RED} fontSize="11" fontWeight="900" textAnchor="middle">
-          BÜTÜN YÖNLERE DUR
-        </text>
-      </g>
-    ),
-  },
-
-  "polis-gec": {
-    title: "Trafik polisinin kol işareti: Kollar istikametine GEÇ",
-    viewBox: "0 0 180 140",
-    badge: "Polis: GEÇ",
-    body: (
-      <g>
-        <circle cx="90" cy="40" r="14" fill="#fed7aa" stroke={WHITE} strokeWidth="2" />
-        <path d="M74 36 H106 V30 H74 Z" fill={WHITE} stroke={BLUE} strokeWidth="1.5" />
-        <rect x="76" y="54" width="28" height="48" rx="4" fill={BLUE} />
-        {/* İki Kol İki Yana Açık */}
-        <line x1="76" y1="62" x2="25" y2="62" stroke="#fed7aa" strokeWidth="6" strokeLinecap="round" />
-        <line x1="104" y1="62" x2="155" y2="62" stroke="#fed7aa" strokeWidth="6" strokeLinecap="round" />
-        <text x="90" y="122" fill={GREEN} fontSize="10" fontWeight="800" textAnchor="middle">
-          Kollar yönü GEÇ · Ön/Arka DUR
-        </text>
-      </g>
-    ),
-  },
-
-  "yol-cizgisi-kesik": {
-    title: "Kesik ve devamlı yol çizgisi şeması",
-    viewBox: "0 0 240 120",
-    wide: true,
-    badge: "Yol Çizgileri",
-    body: (
-      <g>
-        <rect x="0" y="15" width="240" height="90" fill={ROAD} />
-        {/* Yol Kenar Çizgileri */}
-        <line x1="0" y1="20" x2="240" y2="20" stroke={WHITE} strokeWidth="3" />
-        <line x1="0" y1="100" x2="240" y2="100" stroke={WHITE} strokeWidth="3" />
-        {/* Yan Yana İki Çizgi: Sol Devamlı, Sağ Kesik */}
-        <line x1="0" y1="56" x2="240" y2="56" stroke={WHITE} strokeWidth="3" />
-        <line x1="0" y1="64" x2="240" y2="64" stroke={WHITE} strokeWidth="3" strokeDasharray="14 10" />
-
-        <text x="60" y="44" fill={RED} fontSize="9" fontWeight="bold">
-          Sollama YASAK (A tarafı)
-        </text>
-        <text x="60" y="85" fill={GREEN} fontSize="9" fontWeight="bold">
-          Sollama SERBEST (B tarafı)
-        </text>
-      </g>
-    ),
-  },
-
-  // ─────────────────────────────────────────────────────────────
-  // 5. TRAFİK ADABI
-  // ─────────────────────────────────────────────────────────────
-
-  "adab-fermuar": {
-    title: "Fermuar sistemi (Acil durum koridoru) şeması",
-    viewBox: "0 0 260 140",
-    wide: true,
-    badge: "Fermuar Sistemi",
-    body: (
-      <g>
-        <rect x="20" y="0" width="220" height="140" fill={ROAD} />
-        {/* Şerit Çizgileri */}
-        <line x1="90" y1="0" x2="90" y2="140" stroke={WHITE} strokeWidth="2" strokeDasharray="8 8" />
-        <line x1="170" y1="0" x2="170" y2="140" stroke={WHITE} strokeWidth="2" strokeDasharray="8 8" />
-
-        {/* Sol Şeritteki Araç Sola Yanaşmış */}
-        <rect x="30" y="30" width="16" height="26" rx="3" fill={CAR_BLUE} />
-        <line x1="38" y1="30" x2="32" y2="15" stroke={AMBER} strokeWidth="2" />
-
-        {/* Sağ Şeritteki Araç Sağa Yanaşmış */}
-        <rect x="214" y="30" width="16" height="26" rx="3" fill={CAR_YELLOW} />
-        <line x1="222" y1="30" x2="228" y2="15" stroke={AMBER} strokeWidth="2" />
-
-        {/* Ortadan Hızla İlerleyen Ambulans */}
-        <g transform="translate(130, 80)">
-          <rect x="-12" y="-18" width="24" height="36" rx="4" fill={WHITE} stroke={RED} strokeWidth="2" />
-          <line x1="0" y1="-10" x2="0" y2="4" stroke={RED} strokeWidth="3" />
-          <line x1="-7" y1="-3" x2="7" y2="-3" stroke={RED} strokeWidth="3" />
-          <circle cx="-5" cy="-14" r="2" fill={BLUE} />
-          <circle cx="5" cy="-14" r="2" fill={RED} />
-        </g>
-        <text x="130" y="130" fill={GREEN} fontSize="11" fontWeight="800" textAnchor="middle">
-          Acil Kurtarma Koridoru
-        </text>
-      </g>
-    ),
-  },
-
-  "adab-yaya-saygi": {
-    title: "Yaya geçidinde yayaya saygı ve yol verme",
-    viewBox: "0 0 240 120",
-    wide: true,
-    badge: "Yaya Önceliği",
-    body: (
-      <g>
-        <rect x="0" y="15" width="240" height="90" fill={ROAD} />
-        {/* Yaya Geçidi Çizgileri */}
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <rect key={i} x="110" y={22 + i * 14} width="35" height="7" rx="1" fill={WHITE} />
-        ))}
-        {/* Yaya Geçen İnsan */}
-        <circle cx="127" cy="40" r="4" fill="#fed7aa" />
-        <line x1="127" y1="44" x2="127" y2="60" stroke={WHITE} strokeWidth="3" />
-        <line x1="127" y1="60" x2="122" y2="76" stroke={WHITE} strokeWidth="2.5" />
-        <line x1="127" y1="60" x2="132" y2="76" stroke={WHITE} strokeWidth="2.5" />
-
-        {/* Duran Araç */}
-        <rect x="35" y="44" width="45" height="32" rx="4" fill={CAR_BLUE} stroke={WHITE} strokeWidth="1.5" />
-        <text x="57" y="64" fill={WHITE} fontSize="9" fontWeight="bold" textAnchor="middle">
-          DURDU
-        </text>
-      </g>
-    ),
-  },
-
-  "adab-takip-mesafesi": {
-    title: "Güvenli takip mesafesi (2 saniye kuralı)",
-    viewBox: "0 0 260 110",
-    wide: true,
-    badge: "Takip Mesafesi",
-    body: (
-      <g>
-        <rect x="0" y="20" width="260" height="70" fill={ROAD} />
-        {/* Öndeki Araç */}
-        <rect x="195" y="38" width="45" height="28" rx="4" fill={CAR_BLUE} stroke={WHITE} strokeWidth="1.5" />
-        {/* Arkadaki Araç */}
-        <rect x="20" y="38" width="45" height="28" rx="4" fill={CAR_RED} stroke={WHITE} strokeWidth="1.5" />
-        {/* Güvenli Mesafe Oku */}
-        <line x1="70" y1="52" x2="190" y2="52" stroke={AMBER} strokeWidth="2.5" strokeDasharray="4 4" />
-        <text x="130" y="44" fill={AMBER} fontSize="10" fontWeight="900" textAnchor="middle">
-          2 Saniye (88-89 Kuralı)
-        </text>
-        <text x="130" y="76" fill={WHITE} fontSize="9" textAnchor="middle" opacity="0.8">
-          Hızın en az yarısı kadar metre
-        </text>
-      </g>
-    ),
-  },
 };
+
+function DashboardIndicator({ def, className = "" }: { def: IndicatorDef; className?: string }) {
+  const uid = useId().replace(/:/g, "");
+  return (
+    <div
+      role="img"
+      aria-label={def.aria}
+      className={`relative grid size-36 sm:size-40 place-items-center overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-b from-[#131722] to-[#080a0f] p-3 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] ${className}`}
+    >
+      {/* Yumuşak kokpit LED ambient parlaması */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-25"
+        style={{ background: `radial-gradient(circle at 50% 50%, ${def.color}, transparent 68%)` }}
+        aria-hidden
+      />
+      <svg viewBox="0 0 100 100" className="relative z-10 size-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id={`${uid}-glow`} x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="2.6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id={`${uid}-bezel`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#000000" stopOpacity="0.45" />
+          </linearGradient>
+        </defs>
+
+        {/* Fırçalanmış metalik kadran halkası */}
+        <circle cx="50" cy="50" r="46" fill="#090c12" stroke={`url(#${uid}-bezel)`} strokeWidth="2.5" />
+        <circle cx="50" cy="50" r="42" fill="none" stroke={def.color} strokeOpacity="0.22" strokeWidth="1" />
+
+        {/* Parlayan LED sembol */}
+        <g filter={`url(#${uid}-glow)`}>{def.symbol}</g>
+
+        {/* Cam üst yansıma */}
+        <path
+          d="M16 36 C25 18 75 18 84 36 C68 29 32 29 16 36 Z"
+          fill="#ffffff"
+          opacity="0.06"
+        />
+      </svg>
+    </div>
+  );
+}
+
+function IllustrationCard({
+  src,
+  alt,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setZoomed(true)}
+        aria-label={`${alt} — büyütmek için dokunun`}
+        className={`group relative block w-full overflow-hidden rounded-2xl border border-white/12 bg-[#0d1118] shadow-[0_16px_40px_-14px_rgba(0,0,0,0.75)] transition-all hover:border-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-brand ${className}`}
+      >
+        <div className="relative aspect-video w-full overflow-hidden bg-white/[0.03]">
+          {!loaded && (
+            <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-white/[0.03] via-white/[0.08] to-white/[0.03]" />
+          )}
+          <img
+            src={src}
+            alt={alt}
+            loading="eager"
+            decoding="async"
+            onLoad={() => setLoaded(true)}
+            className={`size-full object-cover transition-all duration-500 group-hover:scale-[1.02] ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+          {/* Köşede şık büyütme göstergesi */}
+          <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[11px] font-semibold text-white/85 backdrop-blur-md transition-opacity group-hover:bg-black/85">
+            <ZoomIn className="size-3.5" />
+            <span>Büyüt</span>
+          </span>
+        </div>
+      </button>
+
+      {/* Tam ekran Zoom Lightbox */}
+      <AnimatePresence>
+        {zoomed && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setZoomed(false)}
+              className="absolute inset-0 bg-black/85 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={spring}
+              className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#0b0e14] shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setZoomed(false)}
+                aria-label="Görseli kapat"
+                className="absolute top-3 right-3 z-20 grid size-10 place-items-center rounded-full border border-white/15 bg-black/70 text-white/85 backdrop-blur-md transition-colors hover:bg-black hover:text-white"
+              >
+                <X className="size-5" />
+              </button>
+              <img
+                src={src}
+                alt={alt}
+                className="max-h-[85vh] w-full object-contain"
+              />
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+export interface ExamVisualProps {
+  name: VisualKey;
+  className?: string;
+}
+
+export function ExamVisual({ name, className = "" }: ExamVisualProps) {
+  // 1. KGM Standart Trafik İşaret Levhaları
+  if (SIGN_KEYS.includes(name as SignKey)) {
+    return (
+      <div
+        className={`relative grid size-36 sm:size-40 place-items-center overflow-hidden rounded-3xl border border-white/12 bg-gradient-to-b from-[#151a24] to-[#0b0e14] p-3 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] ${className}`}
+      >
+        <TrafficSign name={name as SignKey} size={126} />
+      </div>
+    );
+  }
+
+  // 2. Profesyonel 3D / Medikal / Teknik Eğitim İllüstrasyonları (GCS CDN)
+  const illus = ILLUSTRATION_VISUALS[name];
+  if (illus) {
+    return <IllustrationCard src={`${CDN}/exam/${illus.file}`} alt={illus.alt} className={className} />;
+  }
+
+  // 3. ISO 2575 Dijital Kokpit Gösterge İkaz Lambaları
+  const indicator = INDICATORS[name];
+  if (indicator) {
+    return <DashboardIndicator def={indicator} className={className} />;
+  }
+
+  return null;
+}

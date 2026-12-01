@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { Question } from "../../data/types";
 import { CATEGORY_META } from "../../data/types";
-import { ExamVisual } from "../../components/ExamVisual";
+import { ExamVisual, isWideVisual } from "../../components/ExamVisual";
 import { cx, spring } from "../../components/ui";
 
 export const LETTERS = ["A", "B", "C", "D"] as const;
@@ -52,6 +52,7 @@ export function QuestionView({
   const states = study ? optionStates(q, q.answer, true) : optionStates(q, picked, reveal);
   const headingId = `soru-${q.id}`;
   const visualKey = q.visual ?? q.sign;
+  const wide = visualKey ? isWideVisual(visualKey) : false;
 
   return (
     <div className="flex flex-col gap-5">
@@ -61,9 +62,18 @@ export function QuestionView({
         {q.year && <span className="rounded-full bg-white/5 px-2.5 py-1">{q.year} e-sınav tarzı</span>}
       </div>
 
-      <div className={cx("flex gap-5", visualKey ? "flex-col items-center sm:flex-row sm:items-start" : "flex-col")}>
+      <div
+        className={cx(
+          "flex gap-5",
+          visualKey
+            ? wide
+              ? "flex-col items-stretch"
+              : "flex-col items-center sm:flex-row sm:items-start"
+            : "flex-col",
+        )}
+      >
         {visualKey && (
-          <div className="shrink-0">
+          <div className={wide ? "mx-auto w-full max-w-[540px]" : "shrink-0"}>
             <ExamVisual name={visualKey} />
           </div>
         )}

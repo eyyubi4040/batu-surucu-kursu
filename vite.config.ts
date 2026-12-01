@@ -49,7 +49,7 @@ export default defineConfig({
             handler: "CacheFirst",
             options: {
               cacheName: "batu-cdn",
-              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 60 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
