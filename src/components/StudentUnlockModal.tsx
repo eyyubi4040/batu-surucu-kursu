@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   CheckCircle2,
   KeyRound,
+  Loader2,
   Lock,
   MessageCircle,
   Sparkles,
@@ -23,20 +24,24 @@ interface Props {
 }
 
 export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = "deneme" }: Props) {
-  const { isUnlocked, unlock, lock } = useStudentAccess();
+  const { isUnlocked, studentInfo, unlock, lock } = useStudentAccess();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     if (!code.trim()) {
-      setError("Lütfen kursiyer kodunuzu veya telefon numaranızı giriniz.");
+      setError("Lütfen kursiyer kodunuzu veya kayıtlı telefon numaranızı giriniz.");
       return;
     }
 
-    const res = unlock(code);
+    setLoading(true);
+    const res = await unlock(code);
+    setLoading(false);
     if (res.success) {
       setSuccess(true);
       setTimeout(() => {
@@ -91,7 +96,9 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = 
                 </div>
                 <div>
                   <h3 id="unlock-title" className="text-2xl font-bold text-white">
-                    Kursiyer Erişimi Aktif 🎉
+                    {studentInfo.name && studentInfo.name !== "Kayıtlı Kursiyer"
+                      ? `Hoş geldiniz, ${studentInfo.name} 🎉`
+                      : "Kursiyer Erişimi Aktif 🎉"}
                   </h3>
                   <p className="mt-1 text-sm text-white/60">
                     Tüm deneme sınavları (2-20), 122 resmî KGM trafik levhası ve çıkmış soru havuzu kullanımınıza açıktır.
@@ -180,8 +187,16 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = 
                     </p>
                   )}
 
-                  <Button type="submit" className="w-full justify-center">
-                    <KeyRound className="size-4" /> Kodu Doğrula ve Kilidi Aç
+                  <Button type="submit" disabled={loading} className="w-full justify-center">
+                    {loading ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" /> Doğrulanıyor...
+                      </>
+                    ) : (
+                      <>
+                        <KeyRound className="size-4" /> Kodu Doğrula ve Kilidi Aç
+                      </>
+                    )}
                   </Button>
                 </form>
 

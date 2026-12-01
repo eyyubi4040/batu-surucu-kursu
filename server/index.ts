@@ -14,6 +14,7 @@ const PORT = Number(process.env.PORT ?? 3000);
 const DIST = join(import.meta.dir, "..", "dist");
 const BUCKET = process.env.GCS_BUCKET ?? "eycodex";
 const DATA_PATH = process.env.GCS_DATA_PATH ?? "batu-surucu-kursu/data/basvurular.json";
+const SETTINGS_PATH = process.env.GCS_SETTINGS_PATH ?? "batu-surucu-kursu/data/ayarlar.json";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "batu4455";
 const ADMIN_SECRET = process.env.ADMIN_SECRET || `batu:${ADMIN_PASSWORD}`;
 const LOCAL_KEY = "C:/Users/EyCodex/.gemini/config/gcp-key.json";
@@ -29,8 +30,16 @@ export interface Basvuru {
   zaman?: string;
   mesaj?: string;
   kaynak?: string;
+  ozelSifre?: string;
   durum: "yeni" | "arandi" | "kayit-oldu" | "iptal";
 }
+
+export interface Ayarlar {
+  /** Boş bırakılırsa ortak şifre kapalı olur, yalnızca kayıtlı telefonlar ve özel şifreler geçerli sayılır */
+  aktivasyonKodu: string;
+}
+
+const DEFAULT_SETTINGS: Ayarlar = { aktivasyonKodu: "Batu4455" };
 
 function loadCredentials(): Record<string, string> | null {
   const raw = process.env.GCP_SERVICE_ACCOUNT;
@@ -48,18 +57,55 @@ function loadCredentials(): Record<string, string> | null {
 
 const creds = loadCredentials();
 let file: File | null = null;
+let settingsFile: File | null = null;
 if (creds) {
   const storage = new Storage({
     projectId: creds.project_id,
     credentials: { client_email: creds.client_email, private_key: creds.private_key },
   });
   file = storage.bucket(BUCKET).file(DATA_PATH);
+  settingsFile = storage.bucket(BUCKET).file(SETTINGS_PATH);
   console.log(`☁️  Veri deposu: gs://${BUCKET}/${DATA_PATH}`);
 } else {
   console.warn("⚠️  GCS kimlik bilgisi yok — başvurular yalnızca bellekte tutulur (geliştirme modu).");
 }
 
 let memory: Basvuru[] = [];
+let memorySettings: Ayarlar = { ...DEFAULT_SETTINGS };
+
+async function readSettings(): Promise<Ayarlar> {
+  if (!settingsFile) return memorySettings;
+  try {
+    const [buf] = await settingsFile.download();
+    const parsed = JSON.parse(buf.toString("utf8")) as Partial<Ayarlar>;
+    return { aktivasyonKodu: typeof parsed.aktivasyonKodu === "string" ? parsed.aktivasyonKodu : DEFAULT_SETTINGS.aktivasyonKodu };
+  } catch (e: unknown) {
+    if ((e as { code?: number }).code === 404) return { ...DEFAULT_SETTINGS };
+    throw e;
+  }
+}
+
+async function saveSettings(next: Ayarlar): Promise<Ayarlar> {
+  if (!settingsFile) {
+    memorySettings = next;
+    return next;
+  }
+  await settingsFile.save(JSON.stringify(next, null, 2), {
+    contentType: "application/json; charset=utf-8",
+    resumable: false,
+    metadata: { cacheControl: "no-store" },
+  });
+  return next;
+}
+
+/** Telefon numarasını 10 haneli Türk GSM formatına (5xxxxxxxxx) normalize eder */
+function normPhone(v: string): string {
+  const digits = v.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("905")) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("05")) return digits.slice(1);
+  if (digits.length === 10 && digits.startsWith("5")) return digits;
+  return "";
+}
 
 async function readAll(): Promise<{ list: Basvuru[]; generation: number }> {
   if (!file) return { list: memory, generation: 0 };
@@ -184,6 +230,58 @@ async function api(req: Request, url: URL, ip: string): Promise<Response> {
     return json({ ok: true, id: kayit.id }, 201);
   }
 
+  if (pathname === "/api/student/verify" && req.method === "POST") {
+    if (rateLimited(`student:${ip}`, 25, 15 * 60_000)) {
+      return json({ ok: false, hata: "Çok fazla deneme yapıldı. Lütfen biraz sonra tekrar deneyin." }, 429);
+    }
+    const { code } = (await req.json().catch(() => ({}))) as { code?: string };
+    const raw = clean(code, 40);
+    if (!raw) return json({ ok: false, hata: "Lütfen aktivasyon kodunuzu veya kayıtlı telefon numaranızı girin." }, 422);
+
+    const normalizedCode = raw.replace(/\s+/g, "").toUpperCase();
+    const phone = normPhone(raw);
+
+    // 1. Ortak aktivasyon kodu (yönetim panelinden ayarlanabilir veya boş bırakılarak kapatılabilir)
+    const settings = await readSettings();
+    const sharedCode = settings.aktivasyonKodu.trim().replace(/\s+/g, "").toUpperCase();
+    if (sharedCode && safeEqual(normalizedCode, sharedCode)) {
+      return json({ ok: true, name: "Kayıtlı Kursiyer", method: "code" });
+    }
+
+    // 2. Google Cloud'daki kayıtlı ("kayit-oldu") kursiyer telefonları ve özel şifreleri
+    const { list } = await readAll();
+    const approved = list.filter((b) => b.durum === "kayit-oldu");
+
+    if (phone) {
+      const matchByPhone = approved.find((b) => normPhone(b.telefon) === phone);
+      if (matchByPhone) {
+        return json({ ok: true, name: matchByPhone.adSoyad, method: "phone" });
+      }
+      const pending = list.find((b) => b.durum !== "kayit-oldu" && b.durum !== "iptal" && normPhone(b.telefon) === phone);
+      if (pending) {
+        return json(
+          {
+            ok: false,
+            hata: "Ön kaydınız görünüyor ancak kesin kayıt onayı henüz yapılmamış. Kurs yönetimi onayladığında telefon numaranızla giriş yapabilirsiniz.",
+          },
+          403,
+        );
+      }
+    }
+
+    const matchByCustom = approved.find(
+      (b) => b.ozelSifre && safeEqual(normalizedCode, b.ozelSifre.trim().replace(/\s+/g, "").toUpperCase()),
+    );
+    if (matchByCustom) {
+      return json({ ok: true, name: matchByCustom.adSoyad, method: "custom" });
+    }
+
+    return json(
+      { ok: false, hata: "Bu telefon numarası veya aktivasyon kodu kayıtlı kursiyerler arasında bulunamadı." },
+      401,
+    );
+  }
+
   if (pathname === "/api/admin/login" && req.method === "POST") {
     if (!ADMIN_PASSWORD) return json({ ok: false, hata: "Yönetim paneli için ADMIN_PASSWORD tanımlanmamış" }, 503);
     if (rateLimited(`login:${ip}`, 8, 15 * 60_000)) return json({ ok: false, hata: "Çok fazla deneme" }, 429);
@@ -195,15 +293,59 @@ async function api(req: Request, url: URL, ip: string): Promise<Response> {
   if (pathname.startsWith("/api/admin/")) {
     if (!verifyToken(req)) return json({ ok: false, hata: "Yetkisiz" }, 401);
 
+    if (pathname === "/api/admin/ayarlar" && req.method === "GET") {
+      const ayarlar = await readSettings();
+      return json({ ok: true, ayarlar });
+    }
+    if (pathname === "/api/admin/ayarlar" && req.method === "PUT") {
+      const body = (await req.json().catch(() => ({}))) as { aktivasyonKodu?: string };
+      const kod = clean(body.aktivasyonKodu ?? "", 32).replace(/\s+/g, "");
+      const ayarlar = await saveSettings({ aktivasyonKodu: kod });
+      return json({ ok: true, ayarlar });
+    }
+    if (pathname === "/api/admin/kursiyer" && req.method === "POST") {
+      const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+      const adSoyad = clean(body.adSoyad, 80);
+      const telefon = clean(body.telefon, 20).replace(/[^\d+]/g, "");
+      const ozelSifre = clean(body.ozelSifre, 32).replace(/\s+/g, "") || undefined;
+      if (adSoyad.length < 3 || !normPhone(telefon)) {
+        return json({ ok: false, hata: "Geçerli ad soyad ve cep telefonu girin." }, 422);
+      }
+      const kayit: Basvuru = {
+        id: randomUUID(),
+        tarih: new Date().toISOString(),
+        tur: "on-kayit",
+        adSoyad,
+        telefon,
+        sinif: clean(body.sinif, 60) || undefined,
+        kaynak: "yonetim",
+        ozelSifre,
+        durum: "kayit-oldu",
+      };
+      await mutate((list) => [kayit, ...list].slice(0, 5000));
+      return json({ ok: true, kayit }, 201);
+    }
+
     if (pathname === "/api/admin/basvurular" && req.method === "GET") {
       const { list } = await readAll();
       return json({ ok: true, list, depolama: file ? "gcs" : "bellek" });
     }
     const m = pathname.match(/^\/api\/admin\/basvurular\/([\w-]+)$/);
     if (m && req.method === "PATCH") {
-      const { durum } = (await req.json().catch(() => ({}))) as { durum?: Basvuru["durum"] };
-      if (!durum || !["yeni", "arandi", "kayit-oldu", "iptal"].includes(durum)) return json({ ok: false }, 422);
-      await mutate((list) => list.map((b) => (b.id === m[1] ? { ...b, durum } : b)));
+      const body = (await req.json().catch(() => ({}))) as { durum?: Basvuru["durum"]; ozelSifre?: string };
+      if (body.durum && !["yeni", "arandi", "kayit-oldu", "iptal"].includes(body.durum)) return json({ ok: false }, 422);
+      await mutate((list) =>
+        list.map((b) => {
+          if (b.id !== m[1]) return b;
+          const updated: Basvuru = { ...b };
+          if (body.durum) updated.durum = body.durum;
+          if (typeof body.ozelSifre === "string") {
+            const cleaned = clean(body.ozelSifre, 32).replace(/\s+/g, "");
+            updated.ozelSifre = cleaned || undefined;
+          }
+          return updated;
+        }),
+      );
       return json({ ok: true });
     }
     if (m && req.method === "DELETE") {

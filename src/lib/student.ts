@@ -5,21 +5,8 @@ const KEY = "batu:student:access:v1";
 export interface StudentAccess {
   isUnlocked: boolean;
   unlockedAt?: number;
-  code?: string;
   name?: string;
 }
-
-const DEFAULT_PASSCODES = [
-  "BATU4455",
-  "BATU40",
-  "BATU2026",
-  "BATU2024",
-  "4455",
-  "BATUEHLIYET",
-  "BATU",
-  "4040",
-  "KIRSEHIR40",
-];
 
 function loadAccess(): StudentAccess {
   if (typeof localStorage === "undefined") return { isUnlocked: false };
@@ -71,27 +58,42 @@ export function useStudentAccess() {
   return {
     isUnlocked: state.isUnlocked,
     studentInfo: state,
-    unlock: (inputCode: string): { success: boolean; message?: string } => {
-      const clean = inputCode.trim().toUpperCase().replace(/[\s-]/g, "");
-      
-      // Standart kursiyer kodları veya 10-11 haneli geçerli telefon / TC
-      const isKnownPasscode = DEFAULT_PASSCODES.includes(clean);
-      const isPhoneOrTc = /^(0?5\d{9}|\d{11})$/.test(clean);
-
-      if (isKnownPasscode || isPhoneOrTc) {
-        commit({
-          isUnlocked: true,
-          unlockedAt: Date.now(),
-          code: clean,
-          name: isKnownPasscode ? "Kayıtlı Kursiyer" : "Kursiyer",
-        });
-        return { success: true };
+    unlock: async (inputCode: string): Promise<{ success: boolean; name?: string; message?: string }> => {
+      const trimmed = inputCode.trim();
+      if (!trimmed) {
+        return { success: false, message: "Lütfen aktivasyon kodunuzu veya kayıtlı telefon numaranızı girin." };
       }
 
-      return {
-        success: false,
-        message: "Girdiğiniz kod veya telefon numarası eşleşmedi. Lütfen kurs yönetiminden aldığınız şifreyi giriniz.",
-      };
+      try {
+        const res = await fetch("/api/student/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: trimmed }),
+        });
+        const data = (await res.json().catch(() => ({}))) as { ok?: boolean; name?: string; hata?: string };
+
+        if (res.ok && data.ok) {
+          const name = data.name || "Kayıtlı Kursiyer";
+          commit({
+            isUnlocked: true,
+            unlockedAt: Date.now(),
+            name,
+          });
+          return { success: true, name };
+        }
+
+        return {
+          success: false,
+          message:
+            data.hata ||
+            "Girdiğiniz telefon numarası veya aktivasyon kodu kayıtlı kursiyerler arasında bulunamadı.",
+        };
+      } catch {
+        return {
+          success: false,
+          message: "Sunucuya bağlanılamadı. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.",
+        };
+      }
     },
     lock: () => {
       commit({ isUnlocked: false });
