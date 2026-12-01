@@ -25,6 +25,7 @@ const NAV = [
   { to: "/kurumsal", label: "Kurumsal" },
   { to: "/ehliyet-siniflari", label: "Ehliyet Sınıfları" },
   { to: "/sinav", label: "e-Sınav Çöz" },
+  { to: "/trafik-levhalari", label: "Trafik Levhaları" },
   { to: "/iletisim", label: "İletişim" },
 ];
 
@@ -305,7 +306,7 @@ function Footer() {
           <ul className="flex flex-col gap-3 text-sm text-white/70">
             <li><Link className="hover:text-white" to="/sinav">Deneme Sınavları</Link></li>
             <li><Link className="hover:text-white" to="/sinav/hizli">Hızlı Test</Link></li>
-            <li><Link className="hover:text-white" to="/sinav/konu/trafik">Trafik İşaretleri</Link></li>
+            <li><Link className="hover:text-white" to="/trafik-levhalari">Trafik Levhaları & Kartlar</Link></li>
             <li><Link className="hover:text-white" to="/sinav/yanlislarim">Yanlışlarım</Link></li>
           </ul>
         </div>

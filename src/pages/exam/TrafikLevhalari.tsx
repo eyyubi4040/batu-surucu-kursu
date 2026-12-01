@@ -1,0 +1,833 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  ClipboardList,
+  Eye,
+  Flame,
+  Layers,
+  RotateCcw,
+  Search,
+  Shuffle,
+  Sparkles,
+  X,
+  XCircle,
+  Zap,
+} from "lucide-react";
+import {
+  SIGN_GROUP_META,
+  TRAFFIC_SIGNS,
+  signImageUrl,
+  type SignGroup,
+  type TrafficSignInfo,
+} from "../../data/traffic-signs";
+import { Button, ButtonLink, PageHero, cx, spring, usePageMeta } from "../../components/ui";
+
+type Mode = "kart" | "test" | "katalog";
+type GroupFilter = "all" | SignGroup;
+
+const STORAGE_KEY = "batu:learned-signs:v1";
+
+function loadLearned(): Set<string> {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr.filter((x) => typeof x === "string")) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function saveLearned(set: Set<string>) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+  } catch {
+    // depolama devre dışıysa sessiz geç
+  }
+}
+
+const GROUPS: SignGroup[] = ["tehlike", "tanzim", "bilgi", "park"];
+
+function shuffleList<T>(list: T[]): T[] {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function GroupPill({ group }: { group: SignGroup }) {
+  const m = SIGN_GROUP_META[group];
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold"
+      style={{ background: `${m.color}1f`, color: m.color, boxShadow: `inset 0 0 0 1px ${m.color}40` }}
+    >
+      <span className="size-1.5 rounded-full" style={{ background: m.color }} aria-hidden />
+      {m.short}
+    </span>
+  );
+}
+
+// ───────────────────── 1. İNTERAKTİF KART ÇALIŞMASI (FLASHCARD) ─────────────────────
+function FlashcardStudy({
+  items,
+  learned,
+  onMarkLearned,
+  onResetLearned,
+}: {
+  items: TrafficSignInfo[];
+  learned: Set<string>;
+  onMarkLearned: (slug: string, isLearned: boolean) => void;
+  onResetLearned: () => void;
+}) {
+  const [onlyUnlearned, setOnlyUnlearned] = useState(false);
+  const [deck, setDeck] = useState<TrafficSignInfo[]>(items);
+  const [idx, setIdx] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const filtered = onlyUnlearned ? items.filter((s) => !learned.has(s.slug)) : items;
+    setDeck(filtered);
+    setIdx(0);
+    setRevealed(false);
+  }, [items, onlyUnlearned]);
+
+  const current = deck[idx];
+  const learnedInGroup = useMemo(() => items.filter((s) => learned.has(s.slug)).length, [items, learned]);
+  const pct = items.length ? Math.round((learnedInGroup / items.length) * 100) : 0;
+
+  const go = useCallback(
+    (delta: number) => {
+      if (!deck.length) return;
+      setRevealed(false);
+      setIdx((i) => (i + delta + deck.length) % deck.length);
+    },
+    [deck.length],
+  );
+
+  const handleDecision = useCallback(
+    (know: boolean) => {
+      if (!current) return;
+      onMarkLearned(current.slug, know);
+      setRevealed(false);
+      if (onlyUnlearned && know) {
+        const nextDeck = deck.filter((s) => s.slug !== current.slug);
+        setDeck(nextDeck);
+        setIdx((i) => (nextDeck.length ? i % nextDeck.length : 0));
+      } else {
+        setIdx((i) => (deck.length ? (i + 1) % deck.length : 0));
+      }
+    },
+    [current, deck, onMarkLearned, onlyUnlearned],
+  );
+
+  // Klavye kısayolları: Space = anlamını göster/gizle, ←/→ = önceki/sonraki
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        setRevealed((r) => !r);
+      } else if (e.key === "ArrowRight") {
+        go(1);
+      } else if (e.key === "ArrowLeft") {
+        go(-1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go]);
+
+  return (
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
+      {/* İlerleme & Kontrol Çubuğu */}
+      <div className="surface flex flex-col gap-4 p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="text-sm font-bold text-white">
+              Öğrenilen: <span className="text-signal-green tabular-nums">{learnedInGroup}</span>
+              <span className="text-white/45 tabular-nums"> / {items.length}</span>
+            </span>
+            <span className="rounded-full bg-white/8 px-2.5 py-0.5 text-xs font-bold text-white/70 tabular-nums">
+              %{pct}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setOnlyUnlearned((v) => !v)}
+              className={cx(
+                "inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer",
+                onlyUnlearned
+                  ? "border-amber-brand/60 bg-amber-brand/15 text-amber-brand"
+                  : "border-white/10 bg-white/5 text-white/70 hover:text-white",
+              )}
+            >
+              <Sparkles className="size-3.5" aria-hidden />
+              <span>Sadece Bilmediklerim</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDeck((d) => shuffleList(d));
+                setIdx(0);
+                setRevealed(false);
+              }}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white/70 transition-colors hover:text-white cursor-pointer"
+            >
+              <Shuffle className="size-3.5" aria-hidden />
+              <span>Karıştır</span>
+            </button>
+            {learnedInGroup > 0 && (
+              <button
+                type="button"
+                onClick={onResetLearned}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 text-xs font-semibold text-white/55 transition-colors hover:text-brand-300 cursor-pointer"
+                title="Öğrenme ilerlemesini sıfırla"
+              >
+                <RotateCcw className="size-3.5" aria-hidden />
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-white/8">
+          <motion.div
+            className="h-full rounded-full bg-gradient-to-r from-brand-500 via-amber-brand to-signal-green"
+            initial={false}
+            animate={{ width: `${pct}%` }}
+            transition={spring}
+          />
+        </div>
+      </div>
+
+      {/* Ana Levha Kartı */}
+      {!current ? (
+        <div className="surface flex flex-col items-center gap-4 p-10 text-center">
+          <div className="grid size-16 place-items-center rounded-2xl border border-signal-green/30 bg-signal-green/15 text-signal-green">
+            <CheckCircle2 className="size-8" />
+          </div>
+          <h3 className="text-xl font-bold text-white">Harika! Bu kategorideki tüm levhaları öğrendin</h3>
+          <p className="max-w-md text-sm text-white/60">
+            İstersen tüm levhaları tekrar gözden geçirebilir veya Hızlı Levha Testi ile kendini sınayabilirsin.
+          </p>
+          <Button type="button" onClick={() => setOnlyUnlearned(false)}>
+            Tüm Levhaları Göster
+          </Button>
+        </div>
+      ) : (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.slug}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={spring}
+            className="surface relative overflow-hidden rounded-3xl border border-white/12 p-6 sm:p-8"
+          >
+            {/* Üst Bilgi Şeridi */}
+            <div className="mb-6 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="rounded-lg bg-white/8 px-2.5 py-1 text-xs font-bold text-white/80 tabular-nums">
+                  {idx + 1} / {deck.length}
+                </span>
+                <GroupPill group={current.group} />
+              </div>
+              {learned.has(current.slug) && (
+                <span className="inline-flex items-center gap-1 rounded-full border border-signal-green/35 bg-signal-green/15 px-2.5 py-1 text-[11px] font-bold text-signal-green">
+                  <Check className="size-3.5" aria-hidden /> Öğrenildi
+                </span>
+              )}
+            </div>
+
+            {/* Levha Görseli — Tıklayınca anlamı açılır */}
+            <button
+              type="button"
+              onClick={() => setRevealed((r) => !r)}
+              className="group mx-auto flex w-full flex-col items-center gap-5 rounded-2xl border border-white/8 bg-gradient-to-b from-[#161c27] to-[#0b0f16] px-6 py-8 transition-colors hover:border-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-brand cursor-pointer"
+            >
+              <img
+                src={signImageUrl(current.slug)}
+                alt={revealed ? current.name : "Trafik işaret levhası"}
+                width={200}
+                height={200}
+                className="size-44 object-contain transition-transform duration-300 group-hover:scale-105 sm:size-52"
+                style={{ filter: "drop-shadow(0 16px 28px rgba(0,0,0,.55))" }}
+              />
+              {!revealed && (
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-xs font-bold text-white/85">
+                  <Eye className="size-4 text-amber-brand" aria-hidden />
+                  Anlamını görmek için dokun <span className="hidden text-white/45 sm:inline">(Boşluk)</span>
+                </span>
+              )}
+            </button>
+
+            {/* Açılan Anlam Bölümü */}
+            <AnimatePresence initial={false}>
+              {revealed && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={spring}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-5 rounded-2xl border border-amber-brand/25 bg-amber-brand/[0.07] p-5 text-center">
+                    <span className="inline-block rounded-md bg-white/10 px-2 py-0.5 text-xs font-extrabold tracking-wider text-amber-brand">
+                      KGM {current.code}
+                    </span>
+                    <h3 className="mt-2 text-xl font-extrabold text-white sm:text-2xl">{current.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-[15px]">{current.meaning}</p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Alt Eylem Butonları */}
+            <div className="mt-6 flex flex-col gap-3">
+              {revealed ? (
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleDecision(false)}
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-brand-500/35 bg-brand-500/12 px-4 py-3 text-sm font-bold text-brand-300 transition-colors hover:bg-brand-500/20 cursor-pointer"
+                  >
+                    <RotateCcw className="size-4" aria-hidden />
+                    <span>Tekrar Et</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDecision(true)}
+                    className="flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-signal-green/40 bg-signal-green/18 px-4 py-3 text-sm font-bold text-signal-green transition-colors hover:bg-signal-green/28 cursor-pointer"
+                  >
+                    <CheckCircle2 className="size-4" aria-hidden />
+                    <span>Biliyorum</span>
+                  </button>
+                </div>
+              ) : (
+                <Button type="button" onClick={() => setRevealed(true)} className="w-full justify-center">
+                  <Eye className="size-4" aria-hidden /> Anlamını Göster
+                </Button>
+              )}
+
+              <div className="flex items-center justify-between pt-1">
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 text-xs font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                >
+                  <ArrowLeft className="size-4" aria-hidden /> Önceki
+                </button>
+                <span className="hidden text-[11px] text-white/35 sm:inline">Klavye: ← / → geçiş · Boşluk çevir</span>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 text-xs font-semibold text-white/75 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+                >
+                  Sonraki <ArrowRight className="size-4" aria-hidden />
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────── 2. HIZLI LEVHA TESTİ (MİNİ QUIZ) ─────────────────────
+interface QuizRound {
+  target: TrafficSignInfo;
+  options: TrafficSignInfo[];
+}
+
+function makeRound(pool: TrafficSignInfo[], prevSlug?: string): QuizRound {
+  const candidates = pool.length > 1 ? pool.filter((s) => s.slug !== prevSlug) : pool;
+  const target = candidates[Math.floor(Math.random() * candidates.length)];
+  // Çeldiricileri tercihen aynı KGM grubundan seç ki gerçekten öğretici olsun
+  const sameGroup = TRAFFIC_SIGNS.filter((s) => s.slug !== target.slug && s.group === target.group && s.name !== target.name);
+  const others = TRAFFIC_SIGNS.filter((s) => s.slug !== target.slug && s.group !== target.group && s.name !== target.name);
+  const distractors: TrafficSignInfo[] = [];
+  const usedNames = new Set([target.name]);
+  for (const s of [...shuffleList(sameGroup), ...shuffleList(others)]) {
+    if (!usedNames.has(s.name)) {
+      usedNames.add(s.name);
+      distractors.push(s);
+      if (distractors.length === 3) break;
+    }
+  }
+  return { target, options: shuffleList([target, ...distractors]) };
+}
+
+function SignQuickQuiz({ items }: { items: TrafficSignInfo[] }) {
+  const [round, setRound] = useState<QuizRound>(() => makeRound(items));
+  const [picked, setPicked] = useState<string | null>(null);
+  const [stats, setStats] = useState({ correct: 0, total: 0, streak: 0, best: 0 });
+
+  useEffect(() => {
+    setRound(makeRound(items));
+    setPicked(null);
+  }, [items]);
+
+  const choose = (slug: string) => {
+    if (picked) return;
+    setPicked(slug);
+    const ok = slug === round.target.slug;
+    setStats((s) => {
+      const nextStreak = ok ? s.streak + 1 : 0;
+      return {
+        correct: s.correct + (ok ? 1 : 0),
+        total: s.total + 1,
+        streak: nextStreak,
+        best: Math.max(s.best, nextStreak),
+      };
+    });
+  };
+
+  const next = () => {
+    setRound((r) => makeRound(items, r.target.slug));
+    setPicked(null);
+  };
+
+  const LETTERS = ["A", "B", "C", "D"] as const;
+
+  return (
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
+      {/* Skor Çubuğu */}
+      <div className="grid grid-cols-3 gap-3">
+        <div className="surface flex flex-col items-center gap-1 p-3.5 text-center">
+          <span className="text-[11px] font-semibold text-white/50">Doğru</span>
+          <span className="text-xl font-extrabold text-signal-green tabular-nums">
+            {stats.correct} <span className="text-sm font-semibold text-white/40">/ {stats.total}</span>
+          </span>
+        </div>
+        <div className="surface flex flex-col items-center gap-1 p-3.5 text-center">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/50">
+            <Flame className="size-3.5 text-amber-brand" aria-hidden /> Seri
+          </span>
+          <span className="text-xl font-extrabold text-amber-brand tabular-nums">{stats.streak}</span>
+        </div>
+        <div className="surface flex flex-col items-center gap-1 p-3.5 text-center">
+          <span className="text-[11px] font-semibold text-white/50">En İyi Seri</span>
+          <span className="text-xl font-extrabold text-white tabular-nums">{stats.best}</span>
+        </div>
+      </div>
+
+      {/* Soru Kartı */}
+      <div className="surface flex flex-col gap-5 rounded-3xl border border-white/12 p-6 sm:p-8">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold tracking-wider text-white/55 uppercase">Bu trafik levhasının anlamı nedir?</span>
+          <GroupPill group={round.target.group} />
+        </div>
+
+        <div className="mx-auto grid size-44 place-items-center rounded-3xl border border-white/10 bg-gradient-to-b from-[#161c27] to-[#0b0f16] p-5 sm:size-48">
+          <img
+            src={signImageUrl(round.target.slug)}
+            alt="Trafik levhası"
+            width={160}
+            height={160}
+            className="size-36 object-contain sm:size-40"
+            style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,.5))" }}
+          />
+        </div>
+
+        <div className="flex flex-col gap-2.5">
+          {round.options.map((opt, i) => {
+            const isTarget = opt.slug === round.target.slug;
+            const isPicked = picked === opt.slug;
+            const state = !picked
+              ? "idle"
+              : isTarget
+                ? "correct"
+                : isPicked
+                  ? "wrong"
+                  : "dim";
+
+            return (
+              <motion.button
+                key={opt.slug}
+                type="button"
+                disabled={Boolean(picked)}
+                onClick={() => choose(opt.slug)}
+                whileTap={!picked ? { scale: 0.98 } : undefined}
+                transition={spring}
+                className={cx(
+                  "flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-colors sm:text-[15px]",
+                  state === "idle" && "border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06] cursor-pointer",
+                  state === "correct" && "border-signal-green/70 bg-signal-green/15 text-white",
+                  state === "wrong" && "border-brand-400/70 bg-brand-500/15 text-white",
+                  state === "dim" && "border-white/5 bg-transparent opacity-45",
+                )}
+              >
+                <span
+                  className={cx(
+                    "grid size-8 shrink-0 place-items-center rounded-xl text-xs font-extrabold",
+                    state === "correct"
+                      ? "bg-signal-green text-white"
+                      : state === "wrong"
+                        ? "bg-brand-500 text-white"
+                        : "bg-white/10 text-white/80",
+                  )}
+                >
+                  {LETTERS[i]}
+                </span>
+                <span className="flex-1">{opt.name}</span>
+                {state === "correct" && <CheckCircle2 className="size-5 shrink-0 text-signal-green" />}
+                {state === "wrong" && <XCircle className="size-5 shrink-0 text-brand-400" />}
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {picked && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={spring}
+            className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4"
+          >
+            <div className="text-sm leading-relaxed text-white/80">
+              <span className="mr-2 rounded bg-white/10 px-1.5 py-0.5 text-xs font-extrabold text-amber-brand">
+                {round.target.code}
+              </span>
+              {round.target.meaning}
+            </div>
+            <Button type="button" onClick={next} className="w-full justify-center">
+              Sonraki Levha <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          </motion.div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ───────────────────── 3. TÜM LEVHALAR KATALOĞU ─────────────────────
+function SignCatalog({
+  items,
+  learned,
+  onToggleLearned,
+}: {
+  items: TrafficSignInfo[];
+  learned: Set<string>;
+  onToggleLearned: (slug: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<TrafficSignInfo | null>(null);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLocaleLowerCase("tr");
+    if (!q) return items;
+    return items.filter(
+      (s) =>
+        s.name.toLocaleLowerCase("tr").includes(q) ||
+        s.code.toLocaleLowerCase("tr").includes(q) ||
+        s.meaning.toLocaleLowerCase("tr").includes(q),
+    );
+  }, [items, query]);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="relative mx-auto w-full max-w-md">
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-white/40" aria-hidden />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Levha adı veya KGM kodu ara (örn: viraj, TT-2, park)..."
+          className="h-12 w-full rounded-2xl border border-white/12 bg-white/[0.04] pr-4 pl-11 text-sm text-white placeholder:text-white/40 focus:border-amber-brand focus:outline-none focus:ring-1 focus:ring-amber-brand"
+        />
+      </div>
+
+      <p className="text-center text-xs text-white/50">
+        {filtered.length} resmî KGM trafik işaret levhası gösteriliyor · Detaylı anlam için levhaya dokunun
+      </p>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {filtered.map((s) => {
+          const isLearned = learned.has(s.slug);
+          return (
+            <motion.button
+              key={s.slug}
+              type="button"
+              whileHover={{ y: -3 }}
+              transition={spring}
+              onClick={() => setSelected(s)}
+              className={cx(
+                "surface group relative flex flex-col items-center gap-3 rounded-2xl border p-4 text-center transition-colors cursor-pointer",
+                isLearned ? "border-signal-green/35" : "border-white/10 hover:border-white/25",
+              )}
+            >
+              <span className="absolute top-2.5 left-2.5 rounded-md bg-white/8 px-1.5 py-0.5 text-[10px] font-bold text-white/60">
+                {s.code}
+              </span>
+              {isLearned && (
+                <span
+                  className="absolute top-2.5 right-2.5 grid size-5 place-items-center rounded-full bg-signal-green/20 text-signal-green"
+                  title="Öğrenildi"
+                >
+                  <Check className="size-3" />
+                </span>
+              )}
+              <div className="mt-3 grid size-24 place-items-center sm:size-28">
+                <img
+                  src={signImageUrl(s.slug)}
+                  alt={s.name}
+                  width={112}
+                  height={112}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-24 object-contain transition-transform duration-300 group-hover:scale-105 sm:size-26"
+                  style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.4))" }}
+                />
+              </div>
+              <span className="line-clamp-2 text-xs font-bold leading-snug text-white/90 sm:text-[13px]">{s.name}</span>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {/* Levha Detay Modalı */}
+      <AnimatePresence>
+        {selected && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelected(null)}
+              className="absolute inset-0 bg-black/80 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={spring}
+              className="surface relative z-10 flex w-full max-w-md flex-col items-center gap-5 rounded-3xl border border-white/15 bg-ink-900 p-6 text-center shadow-2xl sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Kapat"
+                className="absolute top-4 right-4 grid size-9 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/65 hover:text-white cursor-pointer"
+              >
+                <X className="size-4" />
+              </button>
+
+              <div className="flex items-center gap-2">
+                <span className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-extrabold text-amber-brand">
+                  KGM {selected.code}
+                </span>
+                <GroupPill group={selected.group} />
+              </div>
+
+              <div className="grid size-44 place-items-center rounded-3xl border border-white/10 bg-gradient-to-b from-[#161c27] to-[#0b0f16] p-4">
+                <img
+                  src={signImageUrl(selected.slug)}
+                  alt={selected.name}
+                  width={160}
+                  height={160}
+                  className="size-36 object-contain"
+                  style={{ filter: "drop-shadow(0 12px 24px rgba(0,0,0,.5))" }}
+                />
+              </div>
+
+              <div>
+                <h3 className="text-xl font-extrabold text-white">{selected.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{selected.meaning}</p>
+              </div>
+
+              <div className="flex w-full gap-2.5">
+                <Button
+                  type="button"
+                  variant={learned.has(selected.slug) ? "secondary" : "primary"}
+                  onClick={() => onToggleLearned(selected.slug)}
+                  className="flex-1 justify-center"
+                >
+                  <CheckCircle2 className="size-4" aria-hidden />
+                  {learned.has(selected.slug) ? "Öğrenildi İşaretli" : "Öğrendim Olarak İşaretle"}
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// ───────────────────── ANA SAYFA ─────────────────────
+export default function TrafikLevhalari() {
+  usePageMeta(
+    "Trafik İşaret Levhaları ve Anlamları — Kart Çalışması & Test",
+    "Karayolları Genel Müdürlüğü (KGM) standartlarına göre 122 resmî trafik işaret levhasını tek tek bilgi kartları, hızlı levha testi ve tam rehber ile öğrenin.",
+  );
+
+  const [mode, setMode] = useState<Mode>("kart");
+  const [group, setGroup] = useState<GroupFilter>("all");
+  const [learned, setLearned] = useState<Set<string>>(loadLearned);
+
+  const markLearned = useCallback((slug: string, isLearned: boolean) => {
+    setLearned((prev) => {
+      const next = new Set(prev);
+      if (isLearned) next.add(slug);
+      else next.delete(slug);
+      saveLearned(next);
+      return next;
+    });
+  }, []);
+
+  const toggleLearned = useCallback((slug: string) => {
+    setLearned((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
+      saveLearned(next);
+      return next;
+    });
+  }, []);
+
+  const resetLearned = useCallback(() => {
+    const empty = new Set<string>();
+    setLearned(empty);
+    saveLearned(empty);
+  }, []);
+
+  const items = useMemo(
+    () => (group === "all" ? TRAFFIC_SIGNS : TRAFFIC_SIGNS.filter((s) => s.group === group)),
+    [group],
+  );
+
+  const counts = useMemo(
+    () => ({
+      all: TRAFFIC_SIGNS.length,
+      tehlike: TRAFFIC_SIGNS.filter((s) => s.group === "tehlike").length,
+      tanzim: TRAFFIC_SIGNS.filter((s) => s.group === "tanzim").length,
+      bilgi: TRAFFIC_SIGNS.filter((s) => s.group === "bilgi").length,
+      park: TRAFFIC_SIGNS.filter((s) => s.group === "park").length,
+    }),
+    [],
+  );
+
+  return (
+    <>
+      <PageHero
+        eyebrow={`Resmî KGM Standart Seti · ${TRAFFIC_SIGNS.length} Levha`}
+        title={
+          <>
+            Trafik İşaret <span className="text-gradient">Levhaları</span> & Kart Çalışması
+          </>
+        }
+        description="Karayolları Genel Müdürlüğü standart trafik levhalarını tek tek karşınıza çıkan bilgi kartlarıyla ezberleyin, hızlı testle pekiştirin."
+      >
+        {/* Çalışma Modu Seçici */}
+        <div className="mt-2 inline-flex flex-wrap justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md">
+          {[
+            { id: "kart" as const, label: "Kart Çalışması", icon: Layers },
+            { id: "test" as const, label: "Hızlı Levha Testi", icon: Zap },
+            { id: "katalog" as const, label: `Tüm Levhalar (${TRAFFIC_SIGNS.length})`, icon: BookOpen },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setMode(tab.id)}
+              className={cx(
+                "inline-flex h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-all cursor-pointer",
+                mode === tab.id
+                  ? "bg-brand-500 text-white shadow-lg shadow-brand-500/25"
+                  : "text-white/70 hover:bg-white/8 hover:text-white",
+              )}
+            >
+              <tab.icon className="size-4" aria-hidden />
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
+      </PageHero>
+
+      <div className="container-x flex flex-col gap-10 pb-20">
+        {/* Kategori Filtresi */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setGroup("all")}
+            className={cx(
+              "h-10 rounded-xl border px-3.5 text-xs font-bold transition-colors cursor-pointer sm:text-sm",
+              group === "all"
+                ? "border-white/30 bg-white/12 text-white"
+                : "border-white/10 bg-white/[0.03] text-white/65 hover:text-white",
+            )}
+          >
+            Tümü ({counts.all})
+          </button>
+          {GROUPS.map((g) => {
+            const m = SIGN_GROUP_META[g];
+            const active = group === g;
+            return (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setGroup(g)}
+                className={cx(
+                  "inline-flex h-10 items-center gap-2 rounded-xl border px-3.5 text-xs font-bold transition-colors cursor-pointer sm:text-sm",
+                  active ? "text-white" : "border-white/10 bg-white/[0.03] text-white/65 hover:text-white",
+                )}
+                style={
+                  active
+                    ? { background: `${m.color}24`, borderColor: `${m.color}70` }
+                    : undefined
+                }
+              >
+                <span className="size-2 rounded-full" style={{ background: m.color }} aria-hidden />
+                <span>
+                  {m.short} ({counts[g]})
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Aktif Mod İçeriği */}
+        {mode === "kart" && (
+          <FlashcardStudy
+            items={items}
+            learned={learned}
+            onMarkLearned={markLearned}
+            onResetLearned={resetLearned}
+          />
+        )}
+        {mode === "test" && <SignQuickQuiz items={items} />}
+        {mode === "katalog" && (
+          <SignCatalog items={items} learned={learned} onToggleLearned={toggleLearned} />
+        )}
+
+        {/* Alt Yönlendirme CTA */}
+        <section className="surface mx-auto mt-4 flex w-full max-w-4xl flex-col items-center justify-between gap-6 rounded-3xl border border-white/12 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+          <div>
+            <span className="text-xs font-bold tracking-wider text-amber-brand uppercase">Sınav Provasına Hazır mısın?</span>
+            <h2 className="mt-1 text-xl font-extrabold text-white sm:text-2xl">
+              Levhaları öğrendiysen MEB Deneme Sınavı ile test et
+            </h2>
+            <p className="mt-1 text-sm text-white/60">
+              50 soru, 45 dakika ve çözümlü analizlerle gerçek e-sınav deneyimi.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap justify-center gap-3">
+            <ButtonLink to="/sinav/deneme/1">
+              <ClipboardList className="size-4" aria-hidden /> Deneme Başlat
+            </ButtonLink>
+            <ButtonLink to="/sinav" variant="secondary">
+              e-Sınav Merkezi
+            </ButtonLink>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

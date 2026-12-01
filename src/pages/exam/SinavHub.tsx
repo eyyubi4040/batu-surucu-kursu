@@ -78,12 +78,15 @@ export default function SinavHub() {
         title={<>e-Sınav <span className="text-gradient">Soru Bankası</span> & Deneme Merkezi</>}
         description={`MEB e-sınav formatında ${ALL_QUESTIONS.length} çözümlü soru. ${EXAM_RULES.totalQuestions} soru, ${EXAM_RULES.durationMinutes} dakika, ${EXAM_RULES.passScore} baraj puanı — gerçek sınavın birebir provası.`}
       >
-        <div className="mt-2 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+        <div className="mt-2 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
           <ButtonLink to="/sinav/deneme/1" size="lg">
             <ClipboardList className="size-5" aria-hidden /> Deneme Sınavı Başlat
           </ButtonLink>
           <ButtonLink to="/sinav/hizli" size="lg" variant="secondary">
             <Zap className="size-5 text-amber-brand" aria-hidden /> 20 Soruluk Hızlı Test
+          </ButtonLink>
+          <ButtonLink to="/trafik-levhalari" size="lg" variant="secondary">
+            <TrafficCone className="size-5 text-brand-400" aria-hidden /> 122 Trafik Levhası (Kartlar)
           </ButtonLink>
         </div>
       </PageHero>

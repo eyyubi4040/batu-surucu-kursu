@@ -1,5 +1,6 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { SignKey } from "../data/types";
+import { EXAM_SIGN_SLUG, signImageUrl } from "../data/traffic-signs";
 
 /**
  * Karayolları Genel Müdürlüğü (KGM) standartlarına birebir uyumlu,
@@ -620,8 +621,27 @@ export function TrafficSign({
   decorative?: boolean;
 }) {
   const uid = useId().replace(/:/g, "");
+  const [imgFailed, setImgFailed] = useState(false);
   const meta = SIGN_META[name];
   if (!meta) return null;
+
+  const slug = EXAM_SIGN_SLUG[name];
+  if (slug && !imgFailed) {
+    return (
+      <img
+        src={signImageUrl(slug)}
+        width={size}
+        height={size}
+        alt={decorative ? "" : "Trafik işareti görseli"}
+        aria-hidden={decorative || undefined}
+        loading="eager"
+        decoding="async"
+        onError={() => setImgFailed(true)}
+        className={`object-contain select-none ${className ?? ""}`}
+        style={{ width: size, height: size, filter: "drop-shadow(0 10px 20px rgba(0,0,0,.42))" }}
+      />
+    );
+  }
 
   return (
     <svg

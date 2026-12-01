@@ -9,6 +9,7 @@ const EhliyetSiniflari = lazy(() => import("./pages/EhliyetSiniflari"));
 const SinavHub = lazy(() => import("./pages/exam/SinavHub"));
 const ExamRunner = lazy(() => import("./pages/exam/ExamRunner"));
 const Yanlislarim = lazy(() => import("./pages/exam/Yanlislarim"));
+const TrafikLevhalari = lazy(() => import("./pages/exam/TrafikLevhalari"));
 const Iletisim = lazy(() => import("./pages/Iletisim"));
 const OnKayit = lazy(() => import("./pages/OnKayit"));
 const Yonetim = lazy(() => import("./pages/Yonetim"));
@@ -24,6 +25,8 @@ export default function App() {
           <Route path="ehliyet-siniflari" element={<EhliyetSiniflari />} />
           <Route path="sinav" element={<SinavHub />} />
           <Route path="sinav/yanlislarim" element={<Yanlislarim />} />
+          <Route path="sinav/levhalar" element={<TrafikLevhalari />} />
+          <Route path="trafik-levhalari" element={<TrafikLevhalari />} />
           <Route path="iletisim" element={<Iletisim />} />
           <Route path="on-kayit" element={<OnKayit />} />
           <Route path="*" element={<NotFound />} />
