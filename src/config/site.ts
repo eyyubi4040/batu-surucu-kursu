@@ -12,7 +12,7 @@ export const SITE = {
   phoneHref: "tel:+905550000000",
   whatsapp: "905550000000",
   email: "info@batusurucukursu.com",
-  address: "Cumhuriyet Mah. Ankara Cad. No: 24, Merkez / Kırşehir",
+  address: "Nasuhdede Mah. Ankara Cad. No: 24, Merkez / Kırşehir",
   mapsQuery: "Batu Sürücü Kursu Kırşehir",
   hours: [
     { day: "Pazartesi – Cuma", time: "08:30 – 19:00" },
