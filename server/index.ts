@@ -14,8 +14,8 @@ const PORT = Number(process.env.PORT ?? 3000);
 const DIST = join(import.meta.dir, "..", "dist");
 const BUCKET = process.env.GCS_BUCKET ?? "eycodex";
 const DATA_PATH = process.env.GCS_DATA_PATH ?? "batu-surucu-kursu/data/basvurular.json";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "";
-const ADMIN_SECRET = process.env.ADMIN_SECRET ?? (ADMIN_PASSWORD ? `batu:${ADMIN_PASSWORD}` : randomUUID());
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "batu4455";
+const ADMIN_SECRET = process.env.ADMIN_SECRET || `batu:${ADMIN_PASSWORD}`;
 const LOCAL_KEY = "C:/Users/EyCodex/.gemini/config/gcp-key.json";
 
 // ───────────────────────── Depolama ─────────────────────────
