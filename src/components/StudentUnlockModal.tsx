@@ -98,7 +98,7 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = 
                   <h3 id="unlock-title" className="text-2xl font-bold text-white">
                     {studentInfo.name && studentInfo.name !== "Kayıtlı Kursiyer"
                       ? `Hoş geldiniz, ${studentInfo.name} 🎉`
-                      : "Kursiyer Erişimi Aktif 🎉"}
+                      : "Elit Kursiyer Erişimi Aktif 🎉"}
                   </h3>
                   <p className="mt-1 text-sm text-white/60">
                     Tüm deneme sınavları (2-20), 122 resmî KGM trafik levhası ve çıkmış soru havuzu kullanımınıza açıktır.

@@ -949,7 +949,7 @@ export default function TrafikLevhalari() {
           <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 rounded-2xl border border-signal-green/30 bg-signal-green/10 px-4 py-3 text-xs sm:text-sm">
             <div className="flex items-center gap-2.5 font-semibold text-signal-green">
               <Unlock className="size-4 shrink-0" aria-hidden />
-              <span>Kursiyer Erişimi Aktif · {TRAFFIC_SIGNS.length} resmî KGM levhasının tamamı açık</span>
+              <span>Elit Kursiyer Aktif · {TRAFFIC_SIGNS.length} resmî KGM levhasının tamamı açık</span>
             </div>
             <button
               type="button"

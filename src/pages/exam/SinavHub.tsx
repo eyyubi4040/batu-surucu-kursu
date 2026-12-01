@@ -237,7 +237,7 @@ export default function SinavHub() {
             {isUnlocked ? (
               <div className="flex shrink-0 items-center gap-2 rounded-2xl border border-signal-green/30 bg-signal-green/15 px-3.5 py-2 text-xs font-bold text-signal-green">
                 <CheckCircle2 className="size-4" />
-                <span>Kursiyer Erişimi Aktif (20 Deneme Açık)</span>
+                <span>Elit Kursiyer Aktif (20 Deneme Açık)</span>
               </div>
             ) : (
               <div className="flex shrink-0 items-center gap-2">
