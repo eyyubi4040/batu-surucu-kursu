@@ -513,12 +513,93 @@ function WhyUs() {
   return (
     <section className="container-x pt-28">
       <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-        <SectionHeading
-          align="left"
-          eyebrow="Neden Batu?"
-          title={<>Direksiyona <span className="text-gradient">güvenle</span> otur</>}
-          description={`${SITE.stats.years} yıldır ${SITE.city}'de binlerce sürücü yetiştirdik. Fark; sabırlı eğitmenler, sınav odaklı program ve teknolojiyle destekli hazırlık.`}
-        />
+        <div className="flex flex-col gap-6">
+          <SectionHeading
+            align="left"
+            eyebrow="Neden Batu?"
+            title={<>Direksiyona <span className="text-gradient">güvenle</span> otur</>}
+            description={`${SITE.stats.years} yıldır ${SITE.city}'de binlerce sürücü yetiştirdik. Fark; sabırlı eğitmenler, sınav odaklı program ve teknolojiyle destekli hazırlık.`}
+          />
+
+          {/* Şık İnteraktif Spor Direksiyon Vitrini */}
+          <Reveal className="surface group relative flex items-center gap-5 overflow-hidden rounded-3xl border border-white/10 p-5">
+            <div
+              className="pointer-events-none absolute -top-12 -left-12 size-44 rounded-full bg-brand-500/18 blur-3xl transition-opacity group-hover:opacity-100"
+              aria-hidden
+            />
+            <motion.div
+              whileHover={{ rotate: -18, scale: 1.04 }}
+              animate={{ rotate: [0, -7, 0, 7, 0] }}
+              transition={{
+                rotate: { duration: 7, repeat: Infinity, ease: "easeInOut" },
+                scale: spring,
+              }}
+              className="relative grid size-24 shrink-0 place-items-center"
+              aria-hidden
+            >
+              <svg viewBox="0 0 120 120" className="size-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.65)]" fill="none">
+                <defs>
+                  <linearGradient id="wheel-rim" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#475569" />
+                    <stop offset="45%" stopColor="#1e293b" />
+                    <stop offset="100%" stopColor="#0f172a" />
+                  </linearGradient>
+                  <linearGradient id="wheel-spoke" x1="20" y1="50" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#64748b" />
+                    <stop offset="100%" stopColor="#1e293b" />
+                  </linearGradient>
+                  <radialGradient id="wheel-hub" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stopColor="#334155" />
+                    <stop offset="100%" stopColor="#0b0f17" />
+                  </radialGradient>
+                </defs>
+
+                {/* Dış direksiyon simidi */}
+                <circle cx="60" cy="60" r="48" stroke="url(#wheel-rim)" strokeWidth="12" />
+                <circle cx="60" cy="60" r="53.5" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="1" />
+                <circle cx="60" cy="60" r="42.5" stroke="#ffffff" strokeOpacity="0.08" strokeWidth="1" />
+
+                {/* 12 yönü kırmızı spor merkez şeridi */}
+                <path d="M56.5 12.2 A48 48 0 0 1 63.5 12.2" stroke="#e11d2e" strokeWidth="12" strokeLinecap="butt" />
+
+                {/* 9 ve 3 yönü güvenli tutuş vurguları */}
+                <path d="M12.5 52 A48 48 0 0 0 12.5 68" stroke="#f59e0b" strokeOpacity="0.65" strokeWidth="4" strokeLinecap="round" />
+                <path d="M107.5 52 A48 48 0 0 1 107.5 68" stroke="#f59e0b" strokeOpacity="0.65" strokeWidth="4" strokeLinecap="round" />
+
+                {/* 3 kollu metalik iskelet */}
+                <path d="M18 57 H44 L48 64 H18 Z" fill="url(#wheel-spoke)" />
+                <path d="M102 57 H76 L72 64 H102 Z" fill="url(#wheel-spoke)" />
+                <path d="M54 74 L56 104 H64 L66 74 Z" fill="url(#wheel-spoke)" />
+
+                {/* Orta airbag göbeği */}
+                <circle cx="60" cy="60" r="18" fill="url(#wheel-hub)" stroke="#ffffff" strokeOpacity="0.2" strokeWidth="1.5" />
+                <circle cx="60" cy="60" r="12" stroke="#e11d2e" strokeOpacity="0.55" strokeWidth="1.5" />
+                <text
+                  x="60"
+                  y="62.5"
+                  fill="#ffffff"
+                  fontSize="6.5"
+                  fontWeight="900"
+                  letterSpacing="0.8"
+                  textAnchor="middle"
+                  fontFamily="system-ui, sans-serif"
+                >
+                  BATU
+                </text>
+              </svg>
+            </motion.div>
+
+            <div className="relative flex flex-col gap-1">
+              <span className="text-[11px] font-bold tracking-wider text-amber-brand uppercase">
+                9:15 Güvenli Tutuş
+              </span>
+              <p className="text-sm font-bold text-white">Çift pedallı, klimalı yeni model eğitim araçları</p>
+              <p className="text-xs leading-relaxed text-white/55">
+                İlk dersten sınav gününe kadar gerçek sınav parkurunda sakin ve birebir direksiyon eğitimi.
+              </p>
+            </div>
+          </Reveal>
+        </div>
         <motion.ul
           variants={staggerParent}
           initial="hidden"
