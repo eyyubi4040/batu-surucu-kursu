@@ -33,6 +33,7 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
+    (document.activeElement as HTMLElement | null)?.blur?.();
     setError(null);
     if (!code.trim()) {
       setError("Lütfen kursiyer kodunuzu veya kayıtlı telefon numaranızı giriniz.");
@@ -176,8 +177,11 @@ export function StudentUnlockModal({ isOpen, onClose, targetDenemeNo, context = 
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
                       placeholder="Aktivasyon kodu"
-                      className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/35 focus:border-amber-brand focus:outline-none focus:ring-1 focus:ring-amber-brand"
-                      autoFocus
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="none"
+                      spellCheck={false}
+                      className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-base text-white placeholder:text-white/35 focus:border-amber-brand focus:outline-none focus:ring-1 focus:ring-amber-brand"
                     />
                   </div>
 

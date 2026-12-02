@@ -63,8 +63,8 @@ export default function Yonetim() {
   const [storage, setStorage] = useState("");
 
   // Ortak aktivasyon kodu ayarları
-  const [sharedCode, setSharedCode] = useState("Batu4455");
-  const [codeDraft, setCodeDraft] = useState("Batu4455");
+  const [sharedCode, setSharedCode] = useState("");
+  const [codeDraft, setCodeDraft] = useState("");
   const [savingCode, setSavingCode] = useState(false);
   const [codeSaved, setCodeSaved] = useState(false);
 
@@ -114,6 +114,7 @@ export default function Yonetim() {
 
   async function login(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    (document.activeElement as HTMLElement | null)?.blur?.();
     setErr("");
     setLoading(true);
     const sifre = String(new FormData(e.currentTarget).get("sifre") ?? "");
@@ -254,7 +255,7 @@ export default function Yonetim() {
           </h1>
           <label className="flex flex-col gap-2 text-sm font-semibold">
             Şifre
-            <input name="sifre" type="password" required autoComplete="current-password" className="field" autoFocus />
+            <input name="sifre" type="password" required autoComplete="current-password" className="field" />
           </label>
           {err && <p role="alert" className="text-sm text-brand-300">{err}</p>}
           <Button type="submit" disabled={loading}>

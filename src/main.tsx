@@ -14,8 +14,12 @@ if ("serviceWorker" in navigator) {
     reloading = true;
     window.location.reload();
   });
-  window.addEventListener("load", () => {
+  const checkUpdate = () => {
     navigator.serviceWorker.getRegistration().then((reg) => reg?.update().catch(() => {}));
+  };
+  window.addEventListener("load", checkUpdate);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkUpdate();
   });
 }
 
