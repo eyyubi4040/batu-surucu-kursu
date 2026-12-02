@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ZoomIn } from "lucide-react";
 import { CDN } from "../config/site";
+import { EXAM_SIGN_SLUG, signImageUrl } from "../data/traffic-signs";
 import type { SignKey, VisualKey } from "../data/types";
 import { SIGN_KEYS } from "../data/types";
 import { TrafficSign } from "./TrafficSign";
@@ -72,6 +73,17 @@ const ILLUSTRATION_VISUALS: Partial<Record<VisualKey, { alt: string; file: strin
 
 export function isWideVisual(name: VisualKey): boolean {
   return Boolean(ILLUSTRATION_VISUALS[name]);
+}
+
+/** Sonraki soruların görsellerini arka planda önceden önbelleğe almak için CDN URL'sini döndürür */
+export function getVisualImageUrl(name?: VisualKey): string | null {
+  if (!name) return null;
+  if (SIGN_KEYS.includes(name as SignKey)) {
+    const slug = EXAM_SIGN_SLUG[name as SignKey];
+    return slug ? signImageUrl(slug) : null;
+  }
+  const illus = ILLUSTRATION_VISUALS[name];
+  return illus ? `${CDN}/exam/${illus.file}?v=2` : null;
 }
 
 interface IndicatorDef {
@@ -496,7 +508,7 @@ export function ExamVisual({ name, className = "" }: ExamVisualProps) {
   // 2. Profesyonel 3D / Medikal / Teknik Eğitim İllüstrasyonları (GCS CDN)
   const illus = ILLUSTRATION_VISUALS[name];
   if (illus) {
-    return <IllustrationCard src={`${CDN}/exam/${illus.file}`} alt={illus.alt} className={className} />;
+    return <IllustrationCard src={`${CDN}/exam/${illus.file}?v=2`} alt={illus.alt} className={className} />;
   }
 
   // 3. ISO 2575 Dijital Kokpit Gösterge İkaz Lambaları

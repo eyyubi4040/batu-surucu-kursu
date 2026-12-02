@@ -4,11 +4,13 @@ import { BrowserRouter } from "react-router";
 import "./index.css";
 import App from "./App";
 
-// Yüklü PWA uygulamasının yeni sürüm yayınlandığında önbellekte takılı kalmadan otomatik güncellenmesini sağlar
+// Yüklü PWA uygulamasının yeni sürüm yayınlandığında önbellekte takılı kalmadan otomatik güncellenmesini sağlar.
+// İlk ziyarette (hadController === false) gereksiz ikinci yükleme yapmaz.
 if ("serviceWorker" in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
   let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (reloading) return;
+    if (!hadController || reloading) return;
     reloading = true;
     window.location.reload();
   });

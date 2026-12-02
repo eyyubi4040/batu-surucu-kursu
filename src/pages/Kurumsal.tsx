@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { Award, Car, Eye, HeartHandshake, Rocket, ShieldCheck, Users } from "lucide-react";
 import { IMAGES, LOGO, SITE } from "../config/site";
 import { PageHero, Reveal, SectionHeading, spring, staggerChild, staggerParent, usePageMeta } from "../components/ui";
-import { CtaBanner } from "./Home";
+import { CtaBanner } from "../components/CtaBanner";
 
 export default function Kurumsal() {
   usePageMeta("Kurumsal", `${SITE.name} hakkında: misyonumuz, vizyonumuz, eğitim anlayışımız ve araç filomuz.`);
@@ -23,19 +23,23 @@ export default function Kurumsal() {
       <div className="container-x grid items-center gap-10 lg:grid-cols-2">
         <Reveal className="group relative flex flex-col gap-4">
           <div className="surface relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-2xl">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink-850">
               <img
                 src={IMAGES.drivingClassroom}
                 alt="Batu Sürücü Kursu Akıllı Sınıfı"
-                width={1200}
-                height={750}
+                width={960}
+                height={644}
+                decoding="async"
                 className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
               <Link to="/" className="absolute top-4 left-4 z-10 transition-transform hover:scale-105" aria-label="Batu Sürücü Kursu ana sayfa">
                 <img
-                  src={LOGO.md}
+                  src={LOGO.sm}
                   alt="Batu Sürücü Kursu"
+                  width={140}
+                  height={73}
+                  decoding="async"
                   className="h-9 w-auto drop-shadow-md"
                 />
               </Link>
@@ -45,12 +49,14 @@ export default function Kurumsal() {
             </div>
           </div>
           <div className="surface relative overflow-hidden rounded-3xl border border-white/10 p-2">
-            <div className="relative aspect-[21/9] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[21/9] overflow-hidden rounded-2xl bg-ink-850">
               <img
                 src={IMAGES.trainingFleet}
                 alt="Batu Sürücü Kursu Eğitim Filosu"
-                width={1400}
-                height={600}
+                width={960}
+                height={644}
+                loading="lazy"
+                decoding="async"
                 className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />

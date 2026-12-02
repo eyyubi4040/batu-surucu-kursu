@@ -5,7 +5,7 @@ import { LICENSES } from "../data/licenses";
 import { useStudentAccess } from "../lib/student";
 import { ButtonLink, PageHero, Reveal, spring, staggerChild, staggerParent, usePageMeta } from "../components/ui";
 import { RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
-import { CtaBanner } from "./Home";
+import { CtaBanner } from "../components/CtaBanner";
 
 export default function EhliyetSiniflari() {
   usePageMeta("Ehliyet Sınıfları", "B, B otomatik, A, A1, A2, M, BE, C ve D sınıfı ehliyet kursu. Yaş şartları ve eğitim içerikleri.");
@@ -21,14 +21,14 @@ export default function EhliyetSiniflari() {
         {/* Görsel Sınıf Vitrini */}
         <div className="mb-10 grid gap-6 md:grid-cols-2">
           <div className="surface group relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-ink-850">
               <img
                 src={IMAGES.trainingFleet}
                 alt="B Sınıfı Otomobil Eğitimi"
-                width={1400}
-                height={780}
+                width={960}
+                height={644}
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                decoding="async"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
               <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between">
@@ -44,14 +44,14 @@ export default function EhliyetSiniflari() {
           </div>
 
           <div className="surface group relative overflow-hidden rounded-3xl border border-white/10 p-2 shadow-xl">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-ink-850">
               <img
                 src={IMAGES.motorcycleCourse}
                 alt="A ve A2 Motosiklet Eğitimi"
-                width={1200}
-                height={675}
+                width={960}
+                height={644}
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
+                decoding="async"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
               <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between">

@@ -45,14 +45,41 @@
     <meta name="twitter:image" content="https://storage.googleapis.com/eycodex/batu-surucu-kursu/assets/og-share.jpg" />
     <meta name="twitter:image:alt" content="Batu Sürücü Kursu Logo" />
 
+    <link rel="dns-prefetch" href="https://storage.googleapis.com" />
     <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="https://storage.googleapis.com/eycodex/batu-surucu-kursu/assets/images/hero-bg-cockpit.webp?v=2"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="https://storage.googleapis.com/eycodex/batu-surucu-kursu/assets/logo-280.webp?v=2"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     />
-    <link rel="preload" as="image" href="https://storage.googleapis.com/eycodex/batu-surucu-kursu/assets/logo-560.webp" fetchpriority="high" />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      />
+    </noscript>
 
     <script type="application/ld+json">
       {

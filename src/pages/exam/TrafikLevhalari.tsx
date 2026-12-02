@@ -127,6 +127,18 @@ function FlashcardStudy({
   const learnedInGroup = useMemo(() => items.filter((s) => learned.has(s.slug)).length, [items, learned]);
   const pct = items.length ? Math.round((learnedInGroup / items.length) * 100) : 0;
 
+  // Sonraki 3 levha görselini arka planda önceden yükle (anında kart geçişi)
+  useEffect(() => {
+    if (!deck.length) return;
+    for (let offset = 1; offset <= 3; offset++) {
+      const next = deck[(idx + offset) % deck.length];
+      if (!next || isSignLocked(next.slug, isUnlocked)) continue;
+      const img = new Image();
+      img.decoding = "async";
+      img.src = signImageUrl(next.slug);
+    }
+  }, [deck, idx, isUnlocked]);
+
   const go = useCallback(
     (delta: number) => {
       if (!deck.length) return;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -19,10 +19,13 @@ import {
 } from "lucide-react";
 import { LOGO, SITE, whatsappLink } from "../config/site";
 import { useStudentAccess } from "../lib/student";
-import { StudentUnlockModal } from "./StudentUnlockModal";
 import { ButtonLink, cx, spring } from "./ui";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 import { StoreBadges } from "./StoreBadges";
+
+const StudentUnlockModal = lazy(() =>
+  import("./StudentUnlockModal").then((m) => ({ default: m.StudentUnlockModal })),
+);
 
 const NAV = [
   { to: "/", label: "Ana Sayfa" },
@@ -33,7 +36,7 @@ const NAV = [
   { to: "/iletisim", label: "İletişim" },
 ];
 
-export function Logo({ className = "h-11" }: { className?: string }) {
+export function Logo({ className = "h-11", eager = false }: { className?: string; eager?: boolean }) {
   return (
     <img
       src={LOGO.sm}
@@ -42,6 +45,8 @@ export function Logo({ className = "h-11" }: { className?: string }) {
       alt="Batu Sürücü Kursu"
       width={280}
       height={146}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       className={cx("w-auto object-contain", className)}
       decoding="async"
     />
@@ -87,7 +92,7 @@ function Header() {
           className="flex items-center cursor-pointer transition-opacity hover:opacity-90"
           aria-label="Batu Sürücü Kursu ana sayfa"
         >
-          <Logo className="h-9 sm:h-12" />
+          <Logo className="h-9 sm:h-12" eager />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Ana menü">
@@ -214,7 +219,11 @@ function Header() {
           </motion.nav>
         )}
       </AnimatePresence>
-      <StudentUnlockModal isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
+      {accountOpen && (
+        <Suspense fallback={null}>
+          <StudentUnlockModal isOpen={accountOpen} onClose={() => setAccountOpen(false)} />
+        </Suspense>
+      )}
     </header>
   );
 }
@@ -393,11 +402,13 @@ function Footer() {
               title="Kırşehir Web Design — Web Tasarım & Dijital Çözümler"
             >
               <img
-                src="/kirsehirwebdesign-logo-trans.png"
+                src={LOGO.agency}
                 alt="Kırşehir Web Design"
                 className="h-6 sm:h-7 w-auto object-contain brightness-125 drop-shadow"
                 width={135}
                 height={28}
+                loading="lazy"
+                decoding="async"
               />
             </a>
           </div>

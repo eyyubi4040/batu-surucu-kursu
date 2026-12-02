@@ -25,11 +25,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { Link } from "react-router";
-import { IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
+import { CDN, IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
-import { TrafficSign } from "../components/TrafficSign";
 import { StoreBadges } from "../components/StoreBadges";
 import { DriverLicenseVisual, RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
+import { CtaBanner } from "../components/CtaBanner";
 import { useStudentAccess } from "../lib/student";
 import {
   ButtonLink,
@@ -68,7 +68,15 @@ function SampleQuestion() {
         </div>
 
         <div className="mb-5 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">
-          <TrafficSign name="dur" size={64} />
+          <img
+            src={`${CDN}/signs/tt-2.webp?v=4`}
+            alt="Dur trafik levhası"
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
+            className="size-16 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]"
+          />
           <p className="text-sm font-semibold leading-snug text-white sm:text-base">{SAMPLE.text}</p>
         </div>
 
@@ -146,9 +154,10 @@ function Hero() {
           <img
             src={IMAGES.heroBgCockpit}
             alt="Batu Sürücü Kursu Direksiyon Eğitimi ve Sürüş Deneyimi"
-            width={2000}
-            height={1200}
+            width={1280}
+            height={714}
             fetchPriority="high"
+            decoding="async"
             className="size-full object-cover object-center scale-105"
           />
         </motion.div>
@@ -243,7 +252,7 @@ function Stats() {
 
 function FleetAndFacilities() {
   return (
-    <section className="container-x pt-28" aria-labelledby="filo-tesisler">
+    <section className="container-x cv-auto pt-28" aria-labelledby="filo-tesisler">
       <SectionHeading
         eyebrow="Donanım & Tesislerimiz"
         title={<>Direksiyon sınavına <span className="text-gradient">en modern araçlarla</span> hazırlan</>}
@@ -252,14 +261,15 @@ function FleetAndFacilities() {
       <div className="grid gap-6 md:grid-cols-3">
         {/* Card 1: Filo */}
         <div className="surface group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-2 transition-colors hover:border-white/20">
-          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink-850">
             <img
               src={IMAGES.trainingFleet}
               alt="Batu Sürücü Kursu Eğitim Araç Filosu"
-              width={1400}
-              height={960}
+              width={960}
+              height={644}
               className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
             <span className="absolute bottom-3 left-3 rounded-full bg-brand-500/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
@@ -276,14 +286,15 @@ function FleetAndFacilities() {
 
         {/* Card 2: Özel Pist */}
         <div className="surface group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-2 transition-colors hover:border-white/20">
-          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink-850">
             <img
               src={IMAGES.motorcycleCourse}
               alt="Motosiklet ve Araç Direksiyon Eğitim Parkuru"
-              width={1200}
-              height={825}
+              width={960}
+              height={644}
               className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
             <span className="absolute bottom-3 left-3 rounded-full bg-amber-brand/90 px-3 py-1 text-xs font-bold text-ink-950 backdrop-blur-xs">
@@ -300,14 +311,15 @@ function FleetAndFacilities() {
 
         {/* Card 3: Akıllı Sınıflar */}
         <div className="surface group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 p-2 transition-colors hover:border-white/20">
-          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
+          <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-ink-850">
             <img
               src={IMAGES.drivingClassroom}
               alt="Teknolojik Akıllı Teori Sınıfı"
-              width={1200}
-              height={825}
+              width={960}
+              height={644}
               className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
+              decoding="async"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
             <span className="absolute bottom-3 left-3 rounded-full bg-signal-green/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
@@ -367,13 +379,14 @@ function ExamFeature() {
             <p className="text-sm text-white/60 sm:text-base">{c.d}</p>
             {c.big && (
               <div className="relative mt-auto flex flex-col gap-5 pt-4">
-                <div className="relative aspect-[16/8] overflow-hidden rounded-2xl border border-white/10">
+                <div className="relative aspect-[16/8] overflow-hidden rounded-2xl border border-white/10 bg-ink-850">
                   <img
                     src={IMAGES.examStudy}
                     alt="Batu Sürücü Kursu e-Sınav Çalışma Deneyimi"
-                    width={1200}
-                    height={600}
+                    width={960}
+                    height={644}
                     loading="lazy"
+                    decoding="async"
                     className="size-full object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/85 via-transparent to-transparent" />
@@ -689,7 +702,18 @@ function AppPromo() {
                 <span>Deneme 3</span><span className="rounded-full bg-brand-500/20 px-2 py-0.5 font-bold text-brand-300">31:08</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full w-[46%] rounded-full bg-brand-500" /></div>
-              <div className="flex justify-center py-2"><TrafficSign name="kontrolsuz-demiryolu" size={84} decorative /></div>
+              <div className="flex justify-center py-2">
+                <img
+                  src={`${CDN}/signs/t-26.webp?v=4`}
+                  alt=""
+                  aria-hidden
+                  width={84}
+                  height={84}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-[84px] object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.45)]"
+                />
+              </div>
               <p className="text-[13px] font-semibold leading-snug">Şekildeki trafik işaretinin anlamı nedir?</p>
               {["Kontrollü demiryolu geçidi", "Kontrolsüz demiryolu geçidi", "Tünel", "Yol çalışması"].map((o, i) => (
                 <div key={o} className={cx("flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12px]", i === 1 ? "border-signal-green/60 bg-signal-green/15" : "border-white/10 bg-white/[0.03]")}>
@@ -785,25 +809,6 @@ function InteractiveQuiz() {
               <SampleQuestion />
             </div>
           </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-export function CtaBanner() {
-  const { isUnlocked } = useStudentAccess();
-  if (isUnlocked) return null;
-  return (
-    <section className="container-x pt-28">
-      <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-brand-500 to-[#ff6a00] p-8 text-center sm:p-14">
-        <div className="road-lines animate-road pointer-events-none absolute inset-y-0 left-8 w-1 opacity-20" aria-hidden />
-        <div className="road-lines animate-road pointer-events-none absolute inset-y-0 right-8 w-1 opacity-20" aria-hidden />
-        <h2 className="mx-auto max-w-2xl text-3xl font-extrabold sm:text-5xl">Yeni dönem kayıtları başladı</h2>
-        <p className="mx-auto mt-4 max-w-xl text-white/85 sm:text-lg">Kontenjan dolmadan yerini ayırt. Ön kaydını bırak, 1 iş günü içinde seni arayalım.</p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink to="/on-kayit" size="lg" variant="amber">Hemen Ön Kayıt Ol <ArrowRight className="size-4" aria-hidden /></ButtonLink>
-          <ButtonLink to={SITE.phoneHref} size="lg" variant="secondary">{SITE.phone}</ButtonLink>
         </div>
       </Reveal>
     </section>

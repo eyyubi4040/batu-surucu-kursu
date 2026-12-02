@@ -26,6 +26,7 @@ import { useStudentAccess, isExamLocked } from "../../lib/student";
 import { StudentUnlockModal } from "../../components/StudentUnlockModal";
 import { Button, ButtonLink, cx, softSpring, spring, usePageMeta } from "../../components/ui";
 import { Logo } from "../../components/Layout";
+import { getVisualImageUrl } from "../../components/ExamVisual";
 import { QuestionView, LETTERS } from "./QuestionView";
 
 type Props = { mode: Mode };
@@ -118,6 +119,20 @@ export default function ExamRunner({ mode }: Props) {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, [finished]);
+
+  // Sonraki 2 sorunun görselini arka planda önceden önbelleğe al (0ms geçiş)
+  useEffect(() => {
+    if (finished || isLocked || !questions.length) return;
+    const nextSlices = [questions[index + 1], questions[index + 2]];
+    for (const q of nextSlices) {
+      const url = getVisualImageUrl(q?.visual);
+      if (url) {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = url;
+      }
+    }
+  }, [index, questions, finished, isLocked]);
 
   // Deneme oturumunu sakla
   useEffect(() => {

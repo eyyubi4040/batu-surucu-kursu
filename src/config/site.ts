@@ -31,23 +31,24 @@ export const SITE = {
 } as const;
 
 export const LOGO = {
-  sm: `${CDN}/logo-280.webp`,
-  md: `${CDN}/logo-560.webp`,
+  sm: `${CDN}/logo-280.webp?v=2`,
+  md: `${CDN}/logo-560.webp?v=2`,
   lg: `${CDN}/logo.webp`,
   png: `${CDN}/logo.png`,
   og: `${CDN}/og-share.jpg`,
+  agency: `${CDN}/kirsehirwebdesign-logo.webp?v=2`,
 };
 
 export const IMAGES = {
-  heroBgCockpit: `${CDN}/images/hero-bg-cockpit.webp`,
-  heroBgHighway: `${CDN}/images/hero-bg-highway.webp`,
-  heroCampus: `${CDN}/images/hero-campus.webp`,
-  heroAction: `${CDN}/images/hero-action.webp`,
-  heroDriver: `${CDN}/images/hero-driver.webp`,
-  trainingFleet: `${CDN}/images/training-fleet.webp`,
-  motorcycleCourse: `${CDN}/images/motorcycle-course.webp`,
-  drivingClassroom: `${CDN}/images/driving-classroom.webp`,
-  examStudy: `${CDN}/images/exam-study.webp`,
+  heroBgCockpit: `${CDN}/images/hero-bg-cockpit.webp?v=2`,
+  heroBgHighway: `${CDN}/images/hero-bg-highway.webp?v=2`,
+  heroCampus: `${CDN}/images/hero-campus.webp?v=2`,
+  heroAction: `${CDN}/images/hero-action.webp?v=2`,
+  heroDriver: `${CDN}/images/hero-driver.webp?v=2`,
+  trainingFleet: `${CDN}/images/training-fleet.webp?v=2`,
+  motorcycleCourse: `${CDN}/images/motorcycle-course.webp?v=2`,
+  drivingClassroom: `${CDN}/images/driving-classroom.webp?v=2`,
+  examStudy: `${CDN}/images/exam-study.webp?v=2`,
 } as const;
 
 export const whatsappLink = (text = "Merhaba, ehliyet kursu hakkında bilgi almak istiyorum.") =>
