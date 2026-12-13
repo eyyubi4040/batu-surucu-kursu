@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -142,30 +142,87 @@ function SampleQuestion() {
   );
 }
 
+const HERO_SLIDES = [
+  {
+    src: IMAGES.heroBgCockpit,
+    alt: "Batu Sürücü Kursu Modern Kokpit ve Gün Batımı Sürüş Deneyimi",
+    label: "Modern Kokpit",
+    objectPosition: "object-center",
+  },
+  {
+    src: IMAGES.heroDriver,
+    alt: "Batu Sürücü Kursu Birebir Direksiyon Eğitimi ve Uzman Eğitmen",
+    label: "Birebir Eğitim",
+    objectPosition: "object-[70%_center] sm:object-center",
+  },
+  {
+    src: IMAGES.heroBgHighway,
+    alt: "Batu Sürücü Kursu Özel Eğitim Parkuru ve Trafik Dubaları",
+    label: "Özel Parkur",
+    objectPosition: "object-[65%_center] sm:object-center",
+  },
+] as const;
+
+const HERO_SLIDE_MS = 5500;
+
 function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 80]);
   const { isUnlocked, studentInfo } = useStudentAccess();
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  // İlk çizimi (LCP) hiç yavaşlatmadan diğer 2 hero görselini arka planda önceden önbelleğe al
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      HERO_SLIDES.slice(1).forEach((s) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = s.src;
+      });
+    }, 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Otomatik sinematik geçiş (5.5 saniyede bir)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, HERO_SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [slideIdx]);
+
+  const activeSlide = HERO_SLIDES[slideIdx];
+
   return (
-    <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(8.5rem+env(safe-area-inset-top,0px))] pb-20 sm:pt-36 sm:pb-24">
-      {/* 1. Tüm üst kısmı kapsayan sinematik arka plan görseli */}
-      <div className="absolute inset-0 z-0">
-        <motion.div style={{ y }} className="size-full">
-          <img
-            src={IMAGES.heroBgCockpit}
-            alt="Batu Sürücü Kursu Direksiyon Eğitimi ve Sürüş Deneyimi"
-            width={1280}
-            height={714}
-            fetchPriority="high"
-            decoding="async"
-            className="size-full object-cover object-center scale-105"
-          />
+    <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(8.5rem+env(safe-area-inset-top,0px))] pb-24 sm:pt-36 sm:pb-28">
+      {/* 1. Tüm üst kısmı kapsayan 3 görselli sinematik Ken Burns arka plan geçişi */}
+      <div className="absolute inset-0 z-0 bg-ink-950">
+        <motion.div style={{ y }} className="relative size-full">
+          <AnimatePresence initial={false} mode="sync">
+            <motion.img
+              key={activeSlide.src}
+              src={activeSlide.src}
+              alt={activeSlide.alt}
+              width={1280}
+              height={714}
+              fetchPriority={slideIdx === 0 ? "high" : "auto"}
+              decoding="async"
+              initial={{ opacity: 0, scale: 1.09 }}
+              animate={{ opacity: 1, scale: 1.03 }}
+              exit={{ opacity: 0, scale: 1.0 }}
+              transition={{
+                opacity: { duration: 1.15, ease: "easeInOut" },
+                scale: { duration: 6.2, ease: "easeOut" },
+              }}
+              className={cx("absolute inset-0 size-full object-cover", activeSlide.objectPosition)}
+            />
+          </AnimatePresence>
         </motion.div>
-        {/* Karartma degrade katmanları - Metin okunabilirliği ve sinematik derinlik */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-ink-950/70" />
-        <div className="absolute inset-0 bg-ink-950/25" />
-        <div className="grid-bg pointer-events-none absolute inset-0 opacity-20" aria-hidden />
+        {/* Dengeli karartma degrade katmanları — sol metin ultra net, sağ görsel canlı */}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/70 to-ink-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-ink-950/65" />
+        <div className="absolute inset-0 bg-ink-950/15" />
+        <div className="grid-bg pointer-events-none absolute inset-0 opacity-15" aria-hidden />
       </div>
 
       {/* 2. Hero İçerik Alanı */}
@@ -178,7 +235,7 @@ function Hero() {
           <motion.h1 variants={staggerChild} className="text-[2.6rem] font-extrabold sm:text-6xl lg:text-7xl drop-shadow-md">
             Ehliyetini <span className="text-gradient">ilk denemede</span> al.
           </motion.h1>
-          <motion.p variants={staggerChild} className="max-w-xl text-base text-white/75 sm:text-lg drop-shadow-sm">
+          <motion.p variants={staggerChild} className="max-w-xl text-base text-white/80 sm:text-lg drop-shadow-sm">
             Uzman eğitmenler, yeni model eğitim araçları ve cebindeki <b className="text-white">ücretsiz e-sınav simülatörü</b>
             {" "}ile sınava hazır hissetmeden direksiyona oturmazsın.
           </motion.p>
@@ -196,7 +253,7 @@ function Hero() {
               <BookOpenCheck className="size-5 text-amber-brand" aria-hidden /> e-Sınav Çöz
             </ButtonLink>
           </motion.div>
-          <motion.ul variants={staggerChild} className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/70">
+          <motion.ul variants={staggerChild} className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/75">
             <li className="flex items-center gap-2">
               <span className="flex text-amber-brand" aria-hidden>
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}
@@ -217,6 +274,47 @@ function Hero() {
         >
           <DriverLicenseVisual size="lg" holderName={isUnlocked ? studentInfo.name : undefined} />
         </motion.div>
+      </div>
+
+      {/* 3. Alt İnteraktif Slayt Seçici & İlerleme Çubuğu */}
+      <div className="container-x relative z-10 mt-10 sm:mt-14">
+        <div
+          className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-white/12 bg-ink-950/60 p-1.5 backdrop-blur-xl"
+          role="tablist"
+          aria-label="Hero görsel seçici"
+        >
+          {HERO_SLIDES.map((s, i) => {
+            const active = i === slideIdx;
+            return (
+              <button
+                key={s.label}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSlideIdx(i)}
+                className={cx(
+                  "relative flex items-center gap-2 overflow-hidden rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                  active ? "bg-white/12 text-white" : "text-white/55 hover:text-white/85",
+                )}
+              >
+                <span className={cx("tabular-nums text-[10px] font-bold", active ? "text-amber-brand" : "text-white/35")}>
+                  0{i + 1}
+                </span>
+                <span>{s.label}</span>
+                {active && (
+                  <motion.span
+                    key={`bar-${slideIdx}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: HERO_SLIDE_MS / 1000, ease: "linear" }}
+                    style={{ transformOrigin: "0% 50%" }}
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-brand-400 to-amber-brand"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
