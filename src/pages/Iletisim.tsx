@@ -9,6 +9,7 @@ export default function Iletisim() {
   return (
     <>
       <PageHero
+        theme="iletisim"
         eyebrow="İletişim"
         title={<>Sorularını <span className="text-gradient">yanıtlamaya hazırız</span></>}
         description="Ara, yaz ya da kursumuza uğra. Ehliyet sınıfları, fiyatlar ve dönem tarihleri hakkında tüm bilgileri paylaşalım."

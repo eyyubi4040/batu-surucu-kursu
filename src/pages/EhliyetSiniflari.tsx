@@ -13,6 +13,7 @@ export default function EhliyetSiniflari() {
   return (
     <>
       <PageHero
+        theme="ehliyet"
         eyebrow="Ehliyet Sınıfları"
         title={<>İhtiyacına uygun <span className="text-gradient">ehliyet sınıfını</span> seç</>}
         description="Tüm sınıflarda MEB müfredatına uygun teorik eğitim, sınav güzergâhında direksiyon dersleri ve ücretsiz e-sınav hazırlık sistemi."

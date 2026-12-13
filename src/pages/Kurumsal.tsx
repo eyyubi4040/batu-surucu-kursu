@@ -16,6 +16,7 @@ export default function Kurumsal() {
   return (
     <>
       <PageHero
+        theme="kurumsal"
         eyebrow="Kurumsal"
         title={<>{SITE.stats.years} yıldır <span className="text-gradient">{SITE.city}'in yollarında</span></>}
         description={`${SITE.name}, MEB onaylı özel motorlu taşıt sürücüleri kursu olarak binlerce kursiyeri güvenli sürücü olarak trafiğe kazandırdı.`}

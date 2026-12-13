@@ -20,6 +20,7 @@ export default function Yanlislarim() {
   return (
     <>
       <PageHero
+        theme="yanlislarim"
         eyebrow="Yanlış Defteri"
         title={<>Yanlışların, <span className="text-gradient">en iyi öğretmenin</span></>}
         description="Deneme ve testlerde yanlış yaptığın ya da boş bıraktığın sorular burada toplanır. Tekrar testinde doğru cevapladığında listeden düşer."

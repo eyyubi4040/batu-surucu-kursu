@@ -2,6 +2,7 @@ import { motion, type HTMLMotionProps } from "motion/react";
 import { Link } from "react-router";
 import { useEffect, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
+import { HeroFloatingVisuals, HeroMobileVisualStrip, type HeroVisualTheme } from "./PageHeroVisuals";
 
 export const spring = { type: "spring", stiffness: 300, damping: 25 } as const;
 export const softSpring = { type: "spring", stiffness: 150, damping: 20 } as const;
@@ -161,34 +162,50 @@ export function usePageMeta(title: string, description?: string) {
   }, [title, description]);
 }
 
-export function PageHero({ eyebrow, title, description, children }: { eyebrow: string; title: ReactNode; description?: ReactNode; children?: ReactNode }) {
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  theme,
+  children,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  description?: ReactNode;
+  theme?: HeroVisualTheme;
+  children?: ReactNode;
+}) {
   return (
     <section className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
       <div className="pointer-events-none absolute -top-32 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]" aria-hidden />
-      <div className="container-x relative flex flex-col items-center gap-6 text-center">
-        <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={softSpring} className="eyebrow">
-          {eyebrow}
-        </motion.span>
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...softSpring, delay: 0.05 }}
-          className="max-w-4xl text-4xl font-extrabold sm:text-5xl lg:text-6xl"
-        >
-          {title}
-        </motion.h1>
-        {description && (
-          <motion.p
+      <div className="container-x relative">
+        {theme && <HeroFloatingVisuals theme={theme} />}
+        <div className={cx("relative z-10 mx-auto flex flex-col items-center gap-6 text-center", theme ? "max-w-2xl" : "max-w-4xl")}>
+          {theme && <HeroMobileVisualStrip theme={theme} />}
+          <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={softSpring} className="eyebrow">
+            {eyebrow}
+          </motion.span>
+          <motion.h1
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ ...softSpring, delay: 0.1 }}
-            className="max-w-2xl text-base text-white/60 sm:text-lg"
+            transition={{ ...softSpring, delay: 0.05 }}
+            className="max-w-4xl text-4xl font-extrabold sm:text-5xl lg:text-6xl"
           >
-            {description}
-          </motion.p>
-        )}
-        {children}
+            {title}
+          </motion.h1>
+          {description && (
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ ...softSpring, delay: 0.1 }}
+              className="max-w-2xl text-base text-white/60 sm:text-lg"
+            >
+              {description}
+            </motion.p>
+          )}
+          {children}
+        </div>
       </div>
     </section>
   );

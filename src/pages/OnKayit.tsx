@@ -9,6 +9,7 @@ export default function OnKayit() {
   return (
     <>
       <PageHero
+        theme="onkayit"
         eyebrow="1 dakikada başvur"
         title={<>Ehliyet yolculuğun <span className="text-gradient">burada başlıyor</span></>}
         description="Formu doldur, eğitim danışmanımız seni arayıp ders programı, belgeler ve ödeme seçenekleri hakkında bilgi versin. Ön kayıt ücretsizdir, hiçbir yükümlülük doğurmaz."

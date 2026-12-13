@@ -74,6 +74,7 @@ export default function SinavHub() {
   return (
     <>
       <PageHero
+        theme="sinav"
         eyebrow="Ücretsiz · Kayıt gerektirmez"
         title={<>e-Sınav <span className="text-gradient">Soru Bankası</span> & Deneme Merkezi</>}
         description={`MEB e-sınav formatında ${ALL_QUESTIONS.length} çözümlü soru. ${EXAM_RULES.totalQuestions} soru, ${EXAM_RULES.durationMinutes} dakika, ${EXAM_RULES.passScore} baraj puanı — gerçek sınavın birebir provası.`}
