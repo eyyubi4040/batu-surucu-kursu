@@ -28,7 +28,7 @@ import { Link } from "react-router";
 import { CDN, IMAGES, MEB_LINKS, QUESTION_COUNT_LABEL, SITE } from "../config/site";
 import { LICENSES } from "../data/licenses";
 import { StoreBadges } from "../components/StoreBadges";
-import { DriverLicenseVisual, RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
+import { RequiredDocumentsCard } from "../components/RequiredDocumentsCard";
 import { CtaBanner } from "../components/CtaBanner";
 import { useStudentAccess } from "../lib/student";
 import {
@@ -156,10 +156,10 @@ const HERO_SLIDES = [
     objectPosition: "object-[70%_center] sm:object-center",
   },
   {
-    src: IMAGES.heroBgHighway,
-    alt: "Batu Sürücü Kursu Özel Eğitim Parkuru ve Trafik Dubaları",
-    label: "Özel Parkur",
-    objectPosition: "object-[65%_center] sm:object-center",
+    src: IMAGES.heroBgTrafficSigns,
+    alt: "Batu Sürücü Kursu Trafik İşaretleri, Dur Levhası ve Akşam Bulvar Sürüşü",
+    label: "Trafik İşaretleri",
+    objectPosition: "object-[78%_center] sm:object-center",
   },
 ] as const;
 
@@ -168,7 +168,7 @@ const HERO_SLIDE_MS = 5500;
 function Hero() {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 600], [0, 80]);
-  const { isUnlocked, studentInfo } = useStudentAccess();
+  const { isUnlocked } = useStudentAccess();
   const [slideIdx, setSlideIdx] = useState(0);
 
   // İlk çizimi (LCP) hiç yavaşlatmadan diğer 2 hero görselini arka planda önceden önbelleğe al
@@ -226,8 +226,8 @@ function Hero() {
       </div>
 
       {/* 2. Hero İçerik Alanı */}
-      <div className="container-x relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-        {/* Sol: Güçlü Başlık & Değer Önerisi */}
+      <div className="container-x relative z-10">
+        {/* Sol: Güçlü Başlık & Değer Önerisi (Sağ taraf sinematik sürüş & trafik işaretleri görsellerine açık) */}
         <motion.div variants={staggerParent} initial="hidden" animate="show" className="flex max-w-2xl flex-col items-start gap-6">
           <motion.span variants={staggerChild} className="eyebrow border-white/20 bg-ink-950/60 backdrop-blur-md">
             <BadgeCheck className="size-3.5" aria-hidden /> {SITE.city} · MEB onaylı sürücü kursu
@@ -263,16 +263,6 @@ function Hero() {
             <li className="flex items-center gap-2"><TrendingUp className="size-4 text-signal-green" aria-hidden /><b className="text-white">%{SITE.stats.passRate}</b> sınav başarısı</li>
             <li className="flex items-center gap-2"><Users className="size-4 text-brand-400" aria-hidden /><b className="text-white">{SITE.stats.graduates.toLocaleString("tr-TR")}+</b> mezun</li>
           </motion.ul>
-        </motion.div>
-
-        {/* Sağ: 3D Yüzen Yeni Nesil T.C. Sürücü Belgesi Vitrini */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ ...softSpring, delay: 0.2 }}
-          className="flex justify-center lg:justify-end"
-        >
-          <DriverLicenseVisual size="lg" holderName={isUnlocked ? studentInfo.name : undefined} />
         </motion.div>
       </div>
 

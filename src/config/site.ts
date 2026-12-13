@@ -42,6 +42,7 @@ export const LOGO = {
 export const IMAGES = {
   heroBgCockpit: `${CDN}/images/hero-bg-cockpit.webp?v=2`,
   heroBgHighway: `${CDN}/images/hero-bg-highway.webp?v=2`,
+  heroBgTrafficSigns: `${CDN}/images/hero-bg-traffic-signs.webp`,
   heroCampus: `${CDN}/images/hero-campus.webp?v=2`,
   heroAction: `${CDN}/images/hero-action.webp?v=2`,
   heroDriver: `${CDN}/images/hero-driver.webp?v=2`,
