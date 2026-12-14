@@ -277,7 +277,7 @@ export default function ExamRunner({ mode }: Props) {
   return (
     <div className="flex min-h-[100svh] flex-col bg-ink-900">
       {/* Üst bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink-900/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-ink-950/96 lg:bg-ink-900/85 lg:backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-5xl items-center gap-3 px-4">
           <button
             type="button"
@@ -347,7 +347,7 @@ export default function ExamRunner({ mode }: Props) {
       </div>
 
       {/* Alt kontrol çubuğu */}
-      <footer className="safe-bottom sticky bottom-0 z-30 border-t border-white/10 bg-ink-900/90 backdrop-blur-xl">
+      <footer className="safe-bottom sticky bottom-0 z-30 border-t border-white/10 bg-ink-950/96 lg:bg-ink-900/90 lg:backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3">
           <Button type="button" variant="secondary" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Önceki soru">
             <ArrowLeft className="size-4" aria-hidden /> <span className="hidden sm:inline">Önceki</span>

@@ -1,21 +1,26 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes } from "react-router";
 import { Layout } from "./components/Layout";
 import { PageLoader } from "./components/ui";
 import Home from "./pages/Home";
+import { prefetchCoreRoutes, routeLoaders } from "./lib/routePrefetch";
 
-const Kurumsal = lazy(() => import("./pages/Kurumsal"));
-const EhliyetSiniflari = lazy(() => import("./pages/EhliyetSiniflari"));
-const SinavHub = lazy(() => import("./pages/exam/SinavHub"));
-const ExamRunner = lazy(() => import("./pages/exam/ExamRunner"));
-const Yanlislarim = lazy(() => import("./pages/exam/Yanlislarim"));
-const TrafikLevhalari = lazy(() => import("./pages/exam/TrafikLevhalari"));
-const Iletisim = lazy(() => import("./pages/Iletisim"));
-const OnKayit = lazy(() => import("./pages/OnKayit"));
-const Yonetim = lazy(() => import("./pages/Yonetim"));
-const NotFound = lazy(() => import("./pages/NotFound"));
+const Kurumsal = lazy(routeLoaders["/kurumsal"]);
+const EhliyetSiniflari = lazy(routeLoaders["/ehliyet-siniflari"]);
+const SinavHub = lazy(routeLoaders["/sinav"]);
+const ExamRunner = lazy(routeLoaders["/sinav/runner"]);
+const Yanlislarim = lazy(routeLoaders["/sinav/yanlislarim"]);
+const TrafikLevhalari = lazy(routeLoaders["/trafik-levhalari"]);
+const Iletisim = lazy(routeLoaders["/iletisim"]);
+const OnKayit = lazy(routeLoaders["/on-kayit"]);
+const Yonetim = lazy(routeLoaders["/yonetim"]);
+const NotFound = lazy(routeLoaders["/not-found"]);
 
 export default function App() {
+  useEffect(() => {
+    prefetchCoreRoutes();
+  }, []);
+
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>

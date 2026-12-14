@@ -73,25 +73,23 @@ export function DriverLicenseVisual({
   const displayName = holderName && holderName !== "Kayıtlı Kursiyer" ? holderName.toUpperCase() : null;
 
   return (
-    <motion.div
+    <div
       aria-hidden
-      animate={{ y: [0, isLg ? -10 : -5, 0] }}
-      transition={{ duration: isLg ? 6 : 5.5, repeat: Infinity, ease: "easeInOut" }}
       className={cx(
-        "relative shrink-0 select-none",
+        "animate-float relative shrink-0 select-none",
         isLg ? "h-56 w-[340px] sm:h-64 sm:w-[400px]" : "h-32 w-60 sm:h-34 sm:w-64",
         className,
       )}
     >
       {/* Arkadaki Yumuşak Işık Haznesi */}
       {isLg && (
-        <div className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-brand-500/30 via-amber-brand/25 to-sky-500/30 blur-3xl" />
+        <div className="hero-glow-amber pointer-events-none absolute inset-0 rounded-full" />
       )}
 
       {/* Arkadaki Onaylı Evrak Sayfası */}
       <div
         className={cx(
-          "absolute top-0 right-1 rotate-6 rounded-2xl border border-white/15 bg-gradient-to-br from-white/14 to-white/[0.04] backdrop-blur-md shadow-2xl",
+          "absolute top-0 right-1 rotate-6 rounded-2xl border border-white/15 bg-gradient-to-br from-white/14 to-white/[0.04] shadow-2xl",
           isLg ? "h-48 w-68 p-5" : "h-28 w-44 p-3",
         )}
       >
@@ -117,7 +115,7 @@ export function DriverLicenseVisual({
       {/* Öndeki Yeni Nesil T.C. Sürücü Belgesi Kartı */}
       <div
         className={cx(
-          "absolute bottom-0 left-0 -rotate-3 overflow-hidden border border-white/25 bg-gradient-to-br from-[#f472b6]/30 via-[#1e293b]/95 to-[#38bdf8]/30 shadow-[0_22px_50px_-12px_rgba(0,0,0,0.92),0_0_40px_-8px_rgba(245,158,11,0.32)] backdrop-blur-xl",
+          "absolute bottom-0 left-0 -rotate-3 overflow-hidden border border-white/25 bg-gradient-to-br from-[#f472b6]/30 via-[#1e293b]/95 to-[#38bdf8]/30 shadow-[0_22px_50px_-12px_rgba(0,0,0,0.92),0_0_40px_-8px_rgba(245,158,11,0.32)]",
           isLg ? "h-[196px] w-[320px] rounded-3xl p-5 sm:h-[212px] sm:w-[348px]" : "h-[116px] w-[204px] rounded-2xl p-3",
         )}
       >
@@ -210,14 +208,14 @@ export function DriverLicenseVisual({
 
       {/* Büyük Hero Modunda Yüzen Onay Rozeti */}
       {isLg && (
-        <div className="absolute -right-2 -bottom-3 flex items-center gap-2 rounded-2xl border border-signal-green/40 bg-ink-950/90 px-3.5 py-2 text-xs font-bold text-signal-green shadow-xl backdrop-blur-md">
+        <div className="absolute -right-2 -bottom-3 flex items-center gap-2 rounded-2xl border border-signal-green/40 bg-ink-950/95 px-3.5 py-2 text-xs font-bold text-signal-green shadow-xl">
           <span className="grid size-5 place-items-center rounded-full bg-signal-green/20">
             <Check className="size-3.5" />
           </span>
           <span>MEB Onaylı Yeni Nesil Ehliyet</span>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 
@@ -242,11 +240,11 @@ export function RequiredDocumentsCard({ className = "" }: { className?: string }
     >
       {/* Yumuşak radyal ışık haznesi */}
       <div
-        className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-amber-brand/12 blur-[90px]"
+        className="hero-glow-amber pointer-events-none absolute -top-24 -right-24 size-72 rounded-full"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-brand-500/10 blur-[90px]"
+        className="hero-glow-red pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full"
         aria-hidden
       />
 

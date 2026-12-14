@@ -18,6 +18,7 @@ import {
   TrafficCone,
 } from "lucide-react";
 import { LOGO, SITE, whatsappLink } from "../config/site";
+import { prefetchRoute } from "../lib/routePrefetch";
 import { useStudentAccess } from "../lib/student";
 import { ButtonLink, cx, spring } from "./ui";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
@@ -62,23 +63,23 @@ function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
+    const on = () => {
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-  }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] sm:pt-4 transition-all">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] sm:pt-4">
       <div
         className={cx(
-          "mx-auto flex h-14 sm:h-[72px] max-w-7xl items-center justify-between rounded-2xl border px-3 transition-all duration-300 sm:px-4",
+          "mx-auto flex h-14 sm:h-[72px] max-w-7xl items-center justify-between rounded-2xl border px-3 transition-colors duration-200 sm:px-4",
           scrolled || open
-            ? "border-white/10 bg-ink-900/85 shadow-[0_16px_48px_-16px_rgba(0,0,0,.8)] backdrop-blur-xl"
-            : "border-white/10 bg-ink-950/50 backdrop-blur-md shadow-lg",
+            ? "border-white/12 bg-ink-950/96 shadow-[0_16px_40px_-16px_rgba(0,0,0,.85)] lg:bg-ink-900/85 lg:backdrop-blur-xl"
+            : "border-white/10 bg-ink-950/90 shadow-lg lg:bg-ink-950/55 lg:backdrop-blur-md",
         )}
       >
         <Link
@@ -101,6 +102,8 @@ function Header() {
               key={n.to}
               to={n.to}
               end={n.to === "/"}
+              onMouseEnter={() => prefetchRoute(n.to)}
+              onPointerDown={() => prefetchRoute(n.to)}
               onClick={(e) => {
                 if (n.to === "/" && pathname === "/") {
                   e.preventDefault();
@@ -164,11 +167,11 @@ function Header() {
         {open && (
           <motion.nav
             id="mobil-menu"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={spring}
-            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/10 bg-ink-900/95 p-3 backdrop-blur-xl lg:hidden"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.14, ease: "easeOut" }}
+            className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/12 bg-ink-950/98 p-3 shadow-2xl lg:hidden"
             aria-label="Mobil menü"
           >
             <ul className="flex flex-col">
@@ -177,6 +180,7 @@ function Header() {
                   <NavLink
                     to={n.to}
                     end={n.to === "/"}
+                    onPointerDown={() => prefetchRoute(n.to)}
                     onClick={(e) => {
                       setOpen(false);
                       if (n.to === "/" && pathname === "/") {
@@ -247,7 +251,7 @@ function MobileTabBar() {
     : TABS;
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink-950/95 shadow-[0_-8px_24px_rgba(0,0,0,0.7)] backdrop-blur-xl lg:hidden pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))]"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-ink-950/98 shadow-[0_-8px_24px_rgba(0,0,0,0.75)] lg:hidden pb-[max(0.5rem,env(safe-area-inset-bottom,0.5rem))]"
       aria-label="Hızlı erişim"
     >
       <ul className="mx-auto grid h-14 max-w-md grid-cols-5 items-center">
@@ -256,6 +260,7 @@ function MobileTabBar() {
             <NavLink
               to={t.to}
               end={t.end}
+              onPointerDown={() => prefetchRoute(t.to)}
               onClick={(e) => {
                 if (t.to === "/" && pathname === "/") {
                   e.preventDefault();
@@ -372,7 +377,7 @@ function Footer() {
 
       {/* Mobil Uygulama & Mağaza Rozetleri Vitrini */}
       <div className="container-x pb-12">
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-ink-900/90 via-ink-850/80 to-ink-900/90 p-6 sm:p-8 backdrop-blur-xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-r from-ink-900 via-ink-850 to-ink-900 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="flex flex-col gap-1.5 text-center md:text-left">
             <span className="text-xs font-bold uppercase tracking-wider text-amber-brand flex items-center justify-center md:justify-start gap-1.5">
               <Smartphone className="size-3.5" /> Batu Kurs Mobil Deneyimi

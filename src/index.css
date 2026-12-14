@@ -75,6 +75,14 @@
     text-wrap: balance;
   }
 
+  a,
+  button,
+  summary,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -119,8 +127,20 @@
   }
 
   .surface {
-    @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl;
-    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+    @apply rounded-3xl border border-white/10 bg-ink-850/92 lg:bg-white/[0.03] lg:backdrop-blur-xl;
+    box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.06) inset, 0 20px 40px -24px rgb(0 0 0 / 0.65);
+  }
+
+  .hero-glow-red {
+    background: radial-gradient(circle, rgb(225 29 46 / 0.22) 0%, rgb(225 29 46 / 0.06) 42%, transparent 72%);
+  }
+
+  .hero-glow-amber {
+    background: radial-gradient(circle, rgb(255 180 0 / 0.16) 0%, rgb(255 180 0 / 0.04) 45%, transparent 72%);
+  }
+
+  .hero-glow-sky {
+    background: radial-gradient(circle, rgb(56 189 248 / 0.16) 0%, rgb(56 189 248 / 0.04) 45%, transparent 72%);
   }
 
   .eyebrow {

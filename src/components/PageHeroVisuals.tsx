@@ -693,51 +693,45 @@ export function HeroFloatingVisuals({ theme }: { theme: HeroVisualTheme }) {
   const { left, right } = THEME_VISUALS[theme];
   return (
     <>
-      {/* Sol Yüzen Görseller (Masaüstü) */}
+      {/* Sol Yüzen Görseller (Yalnızca Masaüstü · Saf CSS GPU animasyonu, 0 JS döngüsü) */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-64 lg:block xl:w-72" aria-hidden>
         {left.map((item) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, scale: 0.82, rotate: item.rotate - 4 }}
-            animate={{ opacity: 1, scale: 1, rotate: item.rotate, y: [0, -9, 0] }}
-            transition={{
-              opacity: { duration: 0.6, delay: item.delay * 0.35 },
-              scale: { ...heroSpring, delay: item.delay * 0.35 },
-              y: { duration: item.dur, repeat: Infinity, ease: "easeInOut", delay: item.delay },
-            }}
-            className={cls(
-              "absolute grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md",
-              item.pos,
-              item.size,
-            )}
-            style={{ boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${item.glow}` }}
-          >
-            {item.content}
-          </motion.div>
+          <div key={item.id} className={cls("absolute", item.pos)} style={{ transform: `rotate(${item.rotate}deg)` }}>
+            <div
+              className={cls(
+                "animate-float grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md",
+                item.size,
+              )}
+              style={{
+                animationDuration: `${item.dur}s`,
+                animationDelay: `${item.delay}s`,
+                boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${item.glow}`,
+              }}
+            >
+              {item.content}
+            </div>
+          </div>
         ))}
       </div>
 
-      {/* Sağ Yüzen Görseller (Masaüstü) */}
+      {/* Sağ Yüzen Görseller (Yalnızca Masaüstü · Saf CSS GPU animasyonu, 0 JS döngüsü) */}
       <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-64 lg:block xl:w-72" aria-hidden>
         {right.map((item) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, scale: 0.82, rotate: item.rotate + 4 }}
-            animate={{ opacity: 1, scale: 1, rotate: item.rotate, y: [0, -9, 0] }}
-            transition={{
-              opacity: { duration: 0.6, delay: item.delay * 0.35 },
-              scale: { ...heroSpring, delay: item.delay * 0.35 },
-              y: { duration: item.dur, repeat: Infinity, ease: "easeInOut", delay: item.delay },
-            }}
-            className={cls(
-              "absolute grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md",
-              item.pos,
-              item.size,
-            )}
-            style={{ boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${item.glow}` }}
-          >
-            {item.content}
-          </motion.div>
+          <div key={item.id} className={cls("absolute", item.pos)} style={{ transform: `rotate(${item.rotate}deg)` }}>
+            <div
+              className={cls(
+                "animate-float grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md",
+                item.size,
+              )}
+              style={{
+                animationDuration: `${item.dur}s`,
+                animationDelay: `${item.delay}s`,
+                boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${item.glow}`,
+              }}
+            >
+              {item.content}
+            </div>
+          </div>
         ))}
       </div>
     </>
@@ -749,25 +743,23 @@ export function HeroMobileVisualStrip({ theme }: { theme: HeroVisualTheme }) {
   const picks = [left[0], left[1], right[0], left[2]];
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={heroSpring}
       className="flex items-center justify-center gap-2.5 lg:hidden"
       aria-hidden
     >
       {picks.map((item, idx) => (
-        <motion.div
+        <div
           key={item.id}
-          animate={{ y: [0, -4, 0] }}
-          transition={{ duration: 4.4 + idx * 0.5, repeat: Infinity, ease: "easeInOut", delay: idx * 0.35 }}
-          className="grid size-13 place-items-center rounded-2xl border border-white/12 bg-white/[0.05] p-2 backdrop-blur-md shadow-lg"
+          className="grid size-13 place-items-center rounded-2xl border border-white/12 bg-ink-850/90 p-2 shadow-lg"
           style={{
             transform: `rotate(${idx % 2 === 0 ? -4 : 4}deg)`,
-            boxShadow: `0 12px 24px -10px rgba(0,0,0,0.75), 0 0 22px -8px ${item.glow}`,
+            boxShadow: `0 10px 22px -10px rgba(0,0,0,0.8), 0 0 18px -8px ${item.glow}`,
           }}
         >
           {item.mobileContent ?? item.content}
-        </motion.div>
+        </div>
       ))}
     </motion.div>
   );

@@ -27,9 +27,9 @@ export function FloatingWhatsApp() {
         className="group relative flex items-center gap-3 rounded-full bg-gradient-to-tr from-[#1ea952] to-[#25D366] p-3.5 text-white shadow-[0_12px_32px_-4px_rgba(37,211,102,0.6)] ring-2 ring-white/20 transition-shadow hover:shadow-[0_16px_40px_-2px_rgba(37,211,102,0.8)] focus:outline-none focus:ring-4 focus:ring-signal-green/50"
         aria-label="WhatsApp üzerinden mesaj gönderin"
       >
-        {/* Radar ping animasyonu */}
+        {/* Radar ping animasyonu (yalnızca masaüstünde; mobilde sabit katman yeniden çizimini önler) */}
         <span
-          className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#25D366] opacity-30 animate-ping"
+          className="pointer-events-none absolute inset-0 -z-10 hidden rounded-full bg-[#25D366] opacity-30 animate-ping lg:block"
           aria-hidden="true"
         />
 

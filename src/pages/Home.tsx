@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -53,7 +53,7 @@ const SAMPLE = {
 function SampleQuestion() {
   const [picked, setPicked] = useState<number | null>(null);
   return (
-    <div className="surface group relative w-full max-w-md rounded-3xl border border-white/20 bg-ink-950/80 p-6 sm:p-7 backdrop-blur-2xl shadow-[0_30px_90px_rgba(0,0,0,0.85)]">
+    <div className="surface group relative w-full max-w-md rounded-3xl border border-white/20 bg-ink-950/92 p-6 sm:p-7 lg:bg-ink-950/80 lg:backdrop-blur-xl shadow-[0_30px_90px_rgba(0,0,0,0.85)]">
       {/* Glow ambient highlight */}
       <div className="pointer-events-none absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500/20 to-amber-brand/20 blur-xl opacity-50 group-hover:opacity-80 transition-opacity" />
 
@@ -166,8 +166,6 @@ const HERO_SLIDES = [
 const HERO_SLIDE_MS = 5500;
 
 function Hero() {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 600], [0, 80]);
   const { isUnlocked } = useStudentAccess();
   const [slideIdx, setSlideIdx] = useState(0);
 
@@ -197,7 +195,7 @@ function Hero() {
     <section className="relative min-h-[92svh] sm:min-h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(8.5rem+env(safe-area-inset-top,0px))] pb-24 sm:pt-36 sm:pb-28">
       {/* 1. Tüm üst kısmı kapsayan 3 görselli sinematik Ken Burns arka plan geçişi */}
       <div className="absolute inset-0 z-0 bg-ink-950">
-        <motion.div style={{ y }} className="relative size-full">
+        <div className="relative size-full">
           <AnimatePresence initial={false} mode="sync">
             <motion.img
               key={activeSlide.src}
@@ -207,17 +205,17 @@ function Hero() {
               height={714}
               fetchPriority={slideIdx === 0 ? "high" : "auto"}
               decoding="async"
-              initial={{ opacity: 0, scale: 1.09 }}
-              animate={{ opacity: 1, scale: 1.03 }}
+              initial={{ opacity: 0, scale: 1.08 }}
+              animate={{ opacity: 1, scale: 1.02 }}
               exit={{ opacity: 0, scale: 1.0 }}
               transition={{
-                opacity: { duration: 1.15, ease: "easeInOut" },
-                scale: { duration: 6.2, ease: "easeOut" },
+                opacity: { duration: 1.0, ease: "easeInOut" },
+                scale: { duration: 6.0, ease: "easeOut" },
               }}
               className={cx("absolute inset-0 size-full object-cover", activeSlide.objectPosition)}
             />
           </AnimatePresence>
-        </motion.div>
+        </div>
         {/* Dengeli karartma degrade katmanları — sol metin ultra net, sağ görsel canlı */}
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/70 to-ink-950/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-transparent to-ink-950/65" />
@@ -630,11 +628,7 @@ function WhyUs() {
             />
             <motion.div
               whileHover={{ rotate: -18, scale: 1.04 }}
-              animate={{ rotate: [0, -7, 0, 7, 0] }}
-              transition={{
-                rotate: { duration: 7, repeat: Infinity, ease: "easeInOut" },
-                scale: spring,
-              }}
+              transition={spring}
               className="relative grid size-24 shrink-0 place-items-center"
               aria-hidden
             >
@@ -765,7 +759,7 @@ function AppPromo() {
   return (
     <section className="container-x pt-28">
       <div className="surface relative grid items-center gap-10 overflow-hidden p-8 sm:p-12 lg:grid-cols-2">
-        <div className="pointer-events-none absolute -top-24 -left-24 size-96 rounded-full bg-brand-500/25 blur-[100px]" aria-hidden />
+        <div className="hero-glow-red pointer-events-none absolute -top-24 -left-24 size-96 rounded-full" aria-hidden />
         <Reveal className="relative flex flex-col items-start gap-5">
           <span className="eyebrow">Mobil Uygulama</span>
           <h2 className="text-3xl font-extrabold sm:text-4xl lg:text-5xl">Ehliyet hazırlığın artık cebinde</h2>
@@ -851,8 +845,8 @@ function InteractiveQuiz() {
       <Reveal>
         <div className="surface relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-ink-850 via-ink-900 to-ink-950 p-6 sm:p-12 shadow-2xl">
           {/* Ambient glow */}
-          <div className="pointer-events-none absolute -top-20 -right-20 size-80 rounded-full bg-amber-brand/10 blur-[100px]" aria-hidden />
-          <div className="pointer-events-none absolute -bottom-20 -left-20 size-80 rounded-full bg-brand-500/15 blur-[100px]" aria-hidden />
+          <div className="hero-glow-amber pointer-events-none absolute -top-20 -right-20 size-80 rounded-full" aria-hidden />
+          <div className="hero-glow-red pointer-events-none absolute -bottom-20 -left-20 size-80 rounded-full" aria-hidden />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             {/* Sol Taraf: Tanıtım ve Çağrı */}

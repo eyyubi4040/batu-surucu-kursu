@@ -4,8 +4,8 @@ import { useEffect, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { HeroFloatingVisuals, HeroMobileVisualStrip, type HeroVisualTheme } from "./PageHeroVisuals";
 
-export const spring = { type: "spring", stiffness: 300, damping: 25 } as const;
-export const softSpring = { type: "spring", stiffness: 150, damping: 20 } as const;
+export const spring = { type: "spring" as const, stiffness: 360, damping: 28 } as const;
+export const softSpring = { type: "spring" as const, stiffness: 260, damping: 28 } as const;
 
 const MotionLink = motion.create(Link);
 
@@ -104,9 +104,9 @@ export function Reveal({
   const C = motion[as];
   return (
     <C
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{ ...softSpring, delay }}
       className={className}
     >
@@ -117,10 +117,10 @@ export function Reveal({
 
 export const staggerParent = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
+  show: { transition: { staggerChildren: 0.04 } },
 };
 export const staggerChild = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: softSpring },
 };
 
@@ -178,7 +178,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
       <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-      <div className="pointer-events-none absolute -top-32 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]" aria-hidden />
+      <div className="hero-glow-red pointer-events-none absolute -top-36 left-1/2 size-[680px] -translate-x-1/2 rounded-full" aria-hidden />
       <div className="container-x relative">
         {theme && <HeroFloatingVisuals theme={theme} />}
         <div className={cx("relative z-10 mx-auto flex flex-col items-center gap-6 text-center", theme ? "max-w-2xl" : "max-w-4xl")}>

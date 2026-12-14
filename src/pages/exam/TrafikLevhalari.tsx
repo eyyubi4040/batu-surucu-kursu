@@ -937,68 +937,60 @@ export default function TrafikLevhalari() {
     <>
       <section className="relative overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-24">
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden />
-        <div className="pointer-events-none absolute -top-32 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]" aria-hidden />
-        <div className="pointer-events-none absolute top-24 left-[12%] hidden size-72 rounded-full bg-amber-brand/10 blur-[100px] lg:block" aria-hidden />
-        <div className="pointer-events-none absolute top-24 right-[12%] hidden size-72 rounded-full bg-sky-500/12 blur-[100px] lg:block" aria-hidden />
+        <div className="hero-glow-red pointer-events-none absolute -top-36 left-1/2 size-[680px] -translate-x-1/2 rounded-full" aria-hidden />
+        <div className="hero-glow-amber pointer-events-none absolute top-24 left-[12%] hidden size-72 rounded-full lg:block" aria-hidden />
+        <div className="hero-glow-sky pointer-events-none absolute top-24 right-[12%] hidden size-72 rounded-full lg:block" aria-hidden />
 
         <div className="container-x relative">
-          {/* Sol Yüzen KGM Levhaları (Masaüstü) */}
+          {/* Sol Yüzen KGM Levhaları (Yalnızca Masaüstü · Saf CSS GPU animasyonu) */}
           <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-64 lg:block xl:w-72" aria-hidden>
             {HERO_SIGNS_LEFT.map((s) => (
-              <motion.div
-                key={s.slug}
-                initial={{ opacity: 0, scale: 0.82, rotate: s.rotate - 4 }}
-                animate={{ opacity: 1, scale: 1, rotate: s.rotate, y: [0, -9, 0] }}
-                transition={{
-                  opacity: { duration: 0.6, delay: s.delay * 0.35 },
-                  scale: { ...softSpring, delay: s.delay * 0.35 },
-                  y: { duration: s.dur, repeat: Infinity, ease: "easeInOut", delay: s.delay },
-                }}
-                className={cx(
-                  "absolute grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)]",
-                  s.pos,
-                )}
-                style={{ boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${s.glow}` }}
-              >
-                <img
-                  src={signImageUrl(s.slug)}
-                  alt=""
-                  width={96}
-                  height={96}
-                  className={cx("object-contain select-none", s.size)}
-                  style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.45))" }}
-                />
-              </motion.div>
+              <div key={s.slug} className={cx("absolute", s.pos)} style={{ transform: `rotate(${s.rotate}deg)` }}>
+                <div
+                  className="animate-float grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md"
+                  style={{
+                    animationDuration: `${s.dur}s`,
+                    animationDelay: `${s.delay}s`,
+                    boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${s.glow}`,
+                  }}
+                >
+                  <img
+                    src={signImageUrl(s.slug)}
+                    alt=""
+                    width={96}
+                    height={96}
+                    decoding="async"
+                    className={cx("object-contain select-none", s.size)}
+                    style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.45))" }}
+                  />
+                </div>
+              </div>
             ))}
           </div>
 
-          {/* Sağ Yüzen KGM Levhaları (Masaüstü) */}
+          {/* Sağ Yüzen KGM Levhaları (Yalnızca Masaüstü · Saf CSS GPU animasyonu) */}
           <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-64 lg:block xl:w-72" aria-hidden>
             {HERO_SIGNS_RIGHT.map((s) => (
-              <motion.div
-                key={s.slug}
-                initial={{ opacity: 0, scale: 0.82, rotate: s.rotate + 4 }}
-                animate={{ opacity: 1, scale: 1, rotate: s.rotate, y: [0, -9, 0] }}
-                transition={{
-                  opacity: { duration: 0.6, delay: s.delay * 0.35 },
-                  scale: { ...softSpring, delay: s.delay * 0.35 },
-                  y: { duration: s.dur, repeat: Infinity, ease: "easeInOut", delay: s.delay },
-                }}
-                className={cx(
-                  "absolute grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)]",
-                  s.pos,
-                )}
-                style={{ boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${s.glow}` }}
-              >
-                <img
-                  src={signImageUrl(s.slug)}
-                  alt=""
-                  width={96}
-                  height={96}
-                  className={cx("object-contain select-none", s.size)}
-                  style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.45))" }}
-                />
-              </motion.div>
+              <div key={s.slug} className={cx("absolute", s.pos)} style={{ transform: `rotate(${s.rotate}deg)` }}>
+                <div
+                  className="animate-float grid place-items-center rounded-3xl border border-white/12 bg-white/[0.04] p-3 backdrop-blur-md"
+                  style={{
+                    animationDuration: `${s.dur}s`,
+                    animationDelay: `${s.delay}s`,
+                    boxShadow: `0 20px 50px -15px rgba(0,0,0,0.85), 0 0 36px -10px ${s.glow}`,
+                  }}
+                >
+                  <img
+                    src={signImageUrl(s.slug)}
+                    alt=""
+                    width={96}
+                    height={96}
+                    decoding="async"
+                    className={cx("object-contain select-none", s.size)}
+                    style={{ filter: "drop-shadow(0 8px 16px rgba(0,0,0,.45))" }}
+                  />
+                </div>
+              </div>
             ))}
           </div>
 
@@ -1006,7 +998,7 @@ export default function TrafikLevhalari() {
           <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center gap-6 text-center">
             {/* Mobil Canlı Levha Vitrini */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={softSpring}
               className="flex items-center justify-center gap-2.5 lg:hidden"
@@ -1015,10 +1007,10 @@ export default function TrafikLevhalari() {
               {MOBILE_HERO_SIGNS.map((slug, idx) => (
                 <div
                   key={slug}
-                  className="grid size-13 place-items-center rounded-2xl border border-white/12 bg-white/[0.05] p-2 backdrop-blur-md shadow-lg"
+                  className="grid size-13 place-items-center rounded-2xl border border-white/12 bg-ink-850/90 p-2 shadow-lg"
                   style={{ transform: `rotate(${idx % 2 === 0 ? -4 : 4}deg)` }}
                 >
-                  <img src={signImageUrl(slug)} alt="" width={40} height={40} className="size-9 object-contain" />
+                  <img src={signImageUrl(slug)} alt="" width={40} height={40} decoding="async" className="size-9 object-contain" />
                 </div>
               ))}
             </motion.div>
